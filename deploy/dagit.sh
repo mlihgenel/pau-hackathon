@@ -26,5 +26,5 @@ rsync -az --delete -e "$SSH" "$PAKET/" "$SUNUCU:/opt/kapikolu/uygulama/"
 rsync -az -e "$SSH" "$KOK/deploy/compose.yaml" "$SUNUCU:/opt/kapikolu/compose.yaml"
 
 echo "→ Yeniden başlatılıyor"
-$SSH "$SUNUCU" 'cd /opt/kapikolu && docker compose up -d --force-recreate && sleep 8 && docker compose ps && docker exec kapikolu-app wget -qO- http://127.0.0.1:3000/api/state | head -c 120; echo'
+$SSH "$SUNUCU" 'cd /opt/kapikolu && docker compose up -d --force-recreate && sleep 8 && docker compose ps && docker exec kapikolu-app wget -qO- http://127.0.0.1:3000/api/auth/me; echo'
 echo "✓ Bitti"
