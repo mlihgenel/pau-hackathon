@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Bell, Calendar, Check, List, Loader2 } from "lucide-react";
-import { AcademicConfirm, type ParseOk } from "@/components/AcademicConfirm";
+import { AcademicConfirm, type ParseItem, type ParseOk } from "@/components/AcademicConfirm";
 import { AcademicHeader, StatusCard, academicCtx } from "@/components/AcademicCommon";
 import { AcademicToday } from "@/components/AcademicToday";
 import { NlStatusBox } from "@/components/NlStatusBox";
@@ -113,9 +113,11 @@ export function AcademicPanel({ snap, userId }: { snap: Snapshot; userId?: strin
     setView("confirm");
   }
 
-  async function confirm() {
+  async function confirm(consentItems: ParseItem[] = []) {
     if (!parsed) return;
-    const { result, items } = parsed;
+    const { result } = parsed;
+    // Onay ekranındaki izin tercihleri (derste/toplantıdayken girilsin mi) aralıklara eklenir.
+    const items = [...parsed.items, ...consentItems];
     setSaving(true);
     // Sözleşme: tek çağrı, bütün aralıklar + not. Metin boş olsa bile acil/görev tipi kaybolmasın.
     const note =

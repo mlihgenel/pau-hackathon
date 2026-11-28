@@ -166,4 +166,28 @@ describe.skipIf(!HAS_KEY)("parseStatusText (canlı, Haiku)", () => {
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.unavailable).toBe(true);
   });
+  it("İZİN: '15:20-16:00 arası dersteyim, 16:00 sonrası müsaitim' → ders aralığı sorulur, CLEAN_OK 16:00'dan başlar", async () => {
+    const r = mustOk(await parse("15:20-16:00 arası dersteyim, 16:00 sonrası müsaitim"));
+    validateAll(r);
+    console.log(`  [izin] away: ${r.away.map((w) => w.label).join(" | ") || "(yok)"}`);
+    expect(r.away.length, "ders aralığı izin sorusu olarak dönmeli").toBeGreaterThanOrEqual(1);
+    near(r.away[0].from, T("15:20"), "izin sorusu başlangıcı");
+    near(r.away[0].until, T("16:00"), "izin sorusu bitişi");
+    // Hoca açıkça izin vermediği için derste olduğu aralıkta CLEAN_OK OLMAMALI.
+    for (const it of byStatus(r.items, "CLEAN_OK"))
+      expect(it.until <= T("15:20") || it.from >= T("16:00"), `izinsiz CLEAN_OK: ${it.label}`).toBe(true);
+    const ok = byStatus(r.items, "CLEAN_OK");
+    expect(ok.length).toBeGreaterThanOrEqual(1);
+    near(ok[0].from, T("16:00"), "CLEAN_OK başlangıcı");
+  });
+
+  it("İZİN: açık izin '15:20-16:00 dersteyim, o sırada odam temizlenebilir' → soru yok, ders aralığı CLEAN_OK", async () => {
+    const r = mustOk(await parse("15:20-16:00 arası dersteyim, o sırada odam temizlenebilir"));
+    validateAll(r);
+    expect(r.away, "açık izin varken tekrar sorulmamalı").toHaveLength(0);
+    const ok = byStatus(r.items, "CLEAN_OK");
+    expect(ok.length).toBeGreaterThanOrEqual(1);
+    near(ok[0].from, T("15:20"), "CLEAN_OK başlangıcı");
+    near(ok[0].until, T("16:00"), "CLEAN_OK bitişi");
+  });
 });

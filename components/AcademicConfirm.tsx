@@ -1,5 +1,6 @@
 "use client";
-import { Check, ChevronLeft, Info, List, Loader2, MessageSquare, Sparkles } from "lucide-react";
+import { Check, ChevronLeft, DoorClosed, DoorOpen, Info, List, Loader2, MessageSquare, ShieldQuestion, Sparkles } from "lucide-react";
+import { useState } from "react";
 import { StatusDot } from "@/components/Primitives";
 import { MANUAL_LABEL, TASK_TYPE_LABEL, VISUAL, manualVisual } from "@/lib/status";
 import { DAY_END, DAY_START, at, dayIndex, fmtDateTR, fmtHHMM, weekdayName } from "@/lib/time";
@@ -13,6 +14,7 @@ export interface ParseResult {
   urgent: boolean;
   summary_tr: string;
   needs_clarification: string | null;
+  away_windows?: { date: string; start: string; end: string; activity: string }[];
 }
 export interface ParseItem {
   status: ManualStatus;
@@ -20,6 +22,15 @@ export interface ParseItem {
   until: SimTime;
   label?: string;
 }
+/** Hocanın odada olmadığı, girilip girilmeyeceği ayrıca sorulan aralık */
+export interface AwayItem {
+  from: SimTime;
+  until: SimTime;
+  activity: string;
+  label?: string;
+}
+/** Hocanın izin tercihi: "yes" → yokken temizlenebilir (CLEAN_OK), "no" → girilmesin (DND) */
+export type AwayChoice = "yes" | "no";
 export interface ParseNote {
   text: string;
   taskType: TaskType | null;
@@ -29,6 +40,8 @@ export interface ParseOk {
   ok: true;
   result: ParseResult;
   items: ParseItem[];
+  /** İzin sorulacak aralıklar (derste/toplantıda vb.) */
+  away?: AwayItem[];
   warnings: string[];
   /** Sunucu hazır not gövdesi verirse /api/status'a aynen gönderilir */
   note?: ParseNote | null;
@@ -83,13 +96,21 @@ export function AcademicConfirm({
   simNow: SimTime;
   saving: boolean;
   onBack: () => void;
-  onConfirm: () => void;
+  onConfirm: (consentItems: ParseItem[]) => void;
 }) {
   const { result, items, warnings } = parsed;
+  const away = parsed.away ?? [];
+  const [choices, setChoices] = useState<Record<number, AwayChoice>>({});
+  const unanswered = away.filter((_, i) => !choices[i]).length;
+  // Onaylanan tercihler kayda gidecek aralıklara dönüşür: evet → Temizlenebilir, hayır → Rahatsız Etmeyin (izinsiz girilmez).
+  const consentItems: ParseItem[] = away.flatMap((w, i) =>
+    choices[i] ? [{ status: choices[i] === "yes" ? ("CLEAN_OK" as const) : ("DND" as const), from: w.from, until: w.until }] : [],
+  );
+  const allItems = [...items, ...consentItems].sort((a, b) => a.from - b.from);
   const today = dayIndex(simNow);
   const day = items.length ? dayIndex(Math.min(...items.map((i) => i.from))) : today;
   const dayLabel = day === today ? "Bugün" : day === today + 1 ? "Yarın" : fmtDateTR(day * 1440);
-  const canConfirm = items.length > 0 || !!result.staff_note || !!parsed.note || result.urgent || result.task_type !== "normal";
+  const canConfirm = unanswered === 0 && (allItems.length > 0 || !!result.staff_note) || !!parsed.note || result.urgent || result.task_type !== "normal";
 
   return (
     <div className="flex h-full flex-col">
@@ -111,10 +132,10 @@ export function AcademicConfirm({
             </span>
           </div>
           <p className="text-sm leading-[21px] text-ink-soft">{result.summary_tr}</p>
-          {items.length > 0 && <Timeline items={items.filter((i) => dayIndex(i.from) === day)} day={day} />}
+          {allItems.length > 0 && <Timeline items={allItems.filter((i) => dayIndex(i.from) === day)} day={day} />}
 
           <div className="flex flex-col border-t border-line-soft">
-            {items.map((it, i) => {
+            {allItems.map((it, i) => {
               const v = manualVisual(it.status);
               return (
                 <div key={i} className="flex items-center gap-3 border-b border-line-soft py-3" title={it.label}>
@@ -127,7 +148,7 @@ export function AcademicConfirm({
                 </div>
               );
             })}
-            {items.length === 0 && (
+            {allItems.length === 0 && away.length === 0 && (
               <p className="border-b border-line-soft py-3 text-sm text-subtle">Zaman aralığı yok. Yalnızca personele not kaydedilecek.</p>
             )}
             {result.staff_note && (
@@ -145,6 +166,17 @@ export function AcademicConfirm({
               </span>
             </div>
           </div>
+
+          {away.map((w, i) => (
+            <ConsentCard
+              key={i}
+              w={w}
+              today={today}
+              laterFrom={items.find((it) => it.status === "CLEAN_OK" && it.from >= w.until)?.from ?? null}
+              choice={choices[i]}
+              onChoose={(c) => setChoices((prev) => ({ ...prev, [i]: c }))}
+            />
+          ))}
 
           {warnings.length > 0 && (
             <ul className={cn("flex flex-col gap-1 rounded-tile px-3 py-2 text-[13px]", VISUAL.unknown.pill)}>
@@ -167,7 +199,7 @@ export function AcademicConfirm({
         <div className="flex flex-col gap-2">
           <button
             type="button"
-            onClick={onConfirm}
+            onClick={() => onConfirm(consentItems)}
             disabled={saving || !canConfirm}
             className="flex h-14 items-center justify-center gap-2 rounded-btn bg-ink text-base font-semibold text-white disabled:opacity-50"
           >
@@ -182,6 +214,11 @@ export function AcademicConfirm({
           >
             Düzelt
           </button>
+          {unanswered > 0 && (
+            <p className="text-center text-[13px] font-medium text-ai-text">
+              Devam etmek için yukarıdaki izin sorusunu yanıtlayın.
+            </p>
+          )}
           <p className="mt-1 text-center text-xs leading-[18px] text-subtle">
             Onaylamadan hiçbir şey kaydedilmez. Durumlar gün sonunda kendiliğinden kalkar.
           </p>
@@ -191,3 +228,60 @@ export function AcademicConfirm({
   );
 }
 
+
+/** Hoca odadayken değil, ama derste/toplantıdayken odaya girilip girilmeyeceğini açıkça soran tercih kartı */
+function ConsentCard({
+  w,
+  today,
+  laterFrom,
+  choice,
+  onChoose,
+}: {
+  w: AwayItem;
+  today: number;
+  laterFrom: SimTime | null;
+  choice: AwayChoice | undefined;
+  onChoose: (c: AwayChoice) => void;
+}) {
+  const d = dayIndex(w.from);
+  const dayTxt = d === today ? "Bugün" : d === today + 1 ? "Yarın" : fmtDateTR(w.from);
+  const range = `${fmtHHMM(w.from)}–${fmtHHMM(w.until)}`;
+  const opt = (c: AwayChoice, title: string, sub: string, Icon: typeof DoorOpen) => (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={choice === c}
+      onClick={() => onChoose(c)}
+      className={cn(
+        "flex items-start gap-3 rounded-tile border px-3 py-2.5 text-left transition-colors",
+        choice === c ? "border-ink bg-ink text-white" : "border-line-strong bg-white hover:bg-ai-tint",
+      )}
+    >
+      <Icon aria-hidden="true" className="mt-0.5 size-[18px] shrink-0" />
+      <span className="flex flex-col">
+        <span className="text-sm font-semibold">{title}</span>
+        <span className={cn("text-xs leading-[17px]", choice === c ? "text-white/80" : "text-subtle")}>{sub}</span>
+      </span>
+    </button>
+  );
+  return (
+    <div className="flex flex-col gap-2.5 rounded-card border border-ai-text/30 bg-ai-tint p-3.5">
+      <div className="flex items-start gap-2">
+        <ShieldQuestion aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-ai-text" />
+        <p className="text-sm leading-5 text-ink">
+          {dayTxt} <b className="tabular-nums">{range}</b> arasında <b>{w.activity}</b> olduğunuzu anladım.
+          Bu sürede siz yokken odanıza girilip temizlenebilir mi?
+        </p>
+      </div>
+      <div role="radiogroup" aria-label={`${range} izin tercihi`} className="flex flex-col gap-2">
+        {opt("yes", "Evet, ben yokken temizlensin", `${range} arası temizlenebilir olarak kaydedilir.`, DoorOpen)}
+        {opt(
+          "no",
+          laterFrom !== null ? `Hayır, ${fmtHHMM(laterFrom)} sonrasını tercih ederim` : "Hayır, ben yokken girilmesin",
+          `${range} arası "Rahatsız Etmeyin" olur; bu sürede odanıza girilmez.`,
+          DoorClosed,
+        )}
+      </div>
+    </div>
+  );
+}
