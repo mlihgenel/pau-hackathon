@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Sunucu dağıtımı için tek başına çalışan paket (deploy/dagit.sh NEXT_OUTPUT=standalone ile build alır).
+  // Lokal geliştirmede ve `next start`ta etkisizdir.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

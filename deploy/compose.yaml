@@ -1,0 +1,47 @@
+# =====================================================================
+# KapıKolu — üretim. Sunucuda /opt/kapikolu altında koşar:
+#
+#     docker compose -f /opt/kapikolu/compose.yaml up -d
+#
+# Uygulama sunucuda DERLENMEZ (2 GB RAM'de next build nisaba'yı boğar).
+# deploy/dagit.sh laptopta standalone paketi üretir ve ./uygulama'ya gönderir.
+# Port dışarı YAYINLANMAZ: yalnız nisaba'nın Caddy'si, ortak Docker ağı
+# üzerinden kapikolu-app:3000'e erişir.
+# Sırlar .env dosyasından gelir (chmod 600, git'te YOK — bkz. deploy/ornek.env).
+# =====================================================================
+services:
+  app:
+    image: node:22-alpine
+    container_name: kapikolu-app
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /uygulama
+    command: ["node", "server.js"]
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      DB_PATH: /veri/kapikolu.db
+      NODE_OPTIONS: "--max-old-space-size=256"
+    volumes:
+      - ./uygulama:/uygulama:ro
+      - ./veri:/veri
+    mem_limit: 350m
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/state"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    networks: [nisaba]
+
+networks:
+  nisaba:
+    external: true
+    name: nisaba_ic   # `docker network ls` ile doğrula; nisaba compose projesinin "ic" ağı
