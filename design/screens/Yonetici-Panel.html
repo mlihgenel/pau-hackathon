@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetici paneli</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div style="min-height: 1100px; box-sizing: border-box; background: #F2F3F5; font-family: Inter, system-ui, sans-serif; color: #111418; padding: 24px 20px 48px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><circle cx="12" cy="7.5" r="2.2"></circle></svg>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 700">KapıKolu</span>
+    </div>
+    <span style="font-size: 15px; color: #5A6170">Mühendislik Fakültesi · A Blok</span>
+    <div style="flex: 1 1 auto"></div>
+    <span style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 0 12px; height: 44px; font-size: 14px; font-weight: 600">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      Salı · 11:05
+    </span>
+    <button type="button" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 10px; border: none; background: #111418; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+      Gün özeti oluştur
+    </button>
+  </header>
+
+  <section aria-label="Göstergeler" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+    <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5A6170; font-weight: 500">Kapsama (bugün)</span>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 36px; line-height: 40px; font-weight: 700">%32</span>
+      <div style="height: 8px; border-radius: 8px; background: #ECEEF1; overflow: hidden"><div style="width: 32%; height: 100%; background: #22A05B"></div></div>
+      <span style="font-size: 13px; color: #5A6170">22 oda ve sınıfın 7'si temiz</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5A6170; font-weight: 500">Sürüyor / sırada</span>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 36px; line-height: 40px; font-weight: 700">2 / 6</span>
+      <span style="font-size: 13px; color: #5A6170">4 oda şu an "rahatsız etmeyin" ya da derste</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5A6170; font-weight: 500">Boşa giden ziyaret</span>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 36px; line-height: 40px; font-weight: 700">1</span>
+      <span style="font-size: 13px; color: #5A6170">A-210 · "Odada" bildirildi, ajan yeniden planladı</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5A6170; font-weight: 500">Geciken (3+ gün)</span>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 36px; line-height: 40px; font-weight: 700; color: #B42318">1</span>
+      <span style="font-size: 13px; color: #5A6170">A-205 ortak oda · hocalara zaman önerildi</span>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; font-weight: 700">Canlı kat planı</h2>
+          <div style="flex: 1 1 auto"></div>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #3A414D">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #22A05B"></span>Uygun</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E0442F"></span>Şimdi değil</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #9AA1AD"></span>Atla</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E3A008"></span>Bilinmiyor</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #3B6FE0"></span>Temizleniyor</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFFFFF; border: 1.5px solid #17663F; box-sizing: border-box"></span>Temiz</span>
+          </span>
+        </div>
+
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #5A6170">KAT 1</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px">
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-101</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 09:10</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E2F2E8; color: #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-102</span><span style="font-size: 11px; font-weight: 600">Uygun · sırada</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FCE7E4; color: #B42318; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-103</span><span style="font-size: 11px; font-weight: 600">Şimdi değil</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E3EBFC; color: #1E4FB8; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-104</span><span style="font-size: 11px; font-weight: 600">Zeynep temizliyor</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-105</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 09:35</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #ECEEF1; color: #4B5361; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-106</span><span style="font-size: 11px; font-weight: 600">Bugün gerek yok</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E2F2E8; color: #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-107</span><span style="font-size: 11px; font-weight: 600">Uygun · sırada</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FCF0D3; color: #7A4E00; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-108</span><span style="font-size: 11px; font-weight: 600">Bilinmiyor · ortak</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">B-102</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 08:30</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E2F2E8; color: #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">B-103</span><span style="font-size: 11px; font-weight: 600">Boş · 12:00'ye kadar</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">B-104</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 11:05 · Ali</span></div>
+        </div>
+
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #5A6170">KAT 2</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px">
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FCF0D3; color: #7A4E00; border: 2px solid #E3A008; padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-205</span><span style="font-size: 11px; font-weight: 700">3 gündür yapılamadı</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-206</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 09:20</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E2F2E8; color: #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-208</span><span style="font-size: 11px; font-weight: 600">Uygun · sırada</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FCE7E4; color: #B42318; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-210</span><span style="font-size: 11px; font-weight: 600">Odada · 13:00 sonrası</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FCE7E4; color: #B42318; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-212</span><span style="font-size: 11px; font-weight: 600">Rahatsız etmeyin · 13:00</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E3EBFC; color: #1E4FB8; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-214</span><span style="font-size: 11px; font-weight: 600">Fatma temizliyor</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E2F2E8; color: #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-215</span><span style="font-size: 11px; font-weight: 600">Uygun · sırada</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">A-216</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 10:15</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #E2F2E8; color: #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">B-201</span><span style="font-size: 11px; font-weight: 600">Boş · 12:00'ye kadar</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #17663F; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">B-202</span><span style="font-size: 11px; font-weight: 600; color: #17663F">Temiz 08:45</span></div>
+          <div style="height: 64px; box-sizing: border-box; border-radius: 12px; background: #FCE7E4; color: #B42318; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 15px; font-weight: 700">B-203</span><span style="font-size: 11px; font-weight: 600">Ders var · 11:50</span></div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px">
+        <section style="flex: 3 1 360px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+            <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 700">AI günlük özeti</h2>
+            <span style="margin-left: auto; font-size: 12px; color: #5A6170">11:05 itibarıyla</span>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 24px; color: #2B303A">22 alanın 7'si temizlendi (%32). Bir ziyaret boşa gitti: A-210'da ders iptal olmuş, hoca odadaydı; ajan odayı 13:00 sonrasına aldı. A-205 ortak odası 3 gündür temizlenemedi; ajan oda sakinlerine yarın 12:00–13:00 önerdi.</p>
+          <p style="margin: 0; font-size: 15px; line-height: 24px; color: #2B303A"><b>Öneri:</b> Ali'nin yükü en yüksek. Öğleden sonraki sınıf görevleri Zeynep'e kaydırılabilir.</p>
+          <span style="font-size: 12px; color: #5A6170">AI tarafından yazıldı · sayılar sistem verisiyle doğrulandı</span>
+        </section>
+        <section style="flex: 2 1 260px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 700">Personel yükü</h2>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Ali</span><span style="color: #5A6170">3 bitti / 5</span></div>
+            <div style="height: 10px; border-radius: 10px; background: #ECEEF1; display: flex; overflow: hidden"><div style="width: 60%; background: #17663F"></div><div style="width: 40%; background: #9DB8F0"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Fatma</span><span style="color: #5A6170">2 bitti / 4</span></div>
+            <div style="height: 10px; border-radius: 10px; background: #ECEEF1; display: flex; overflow: hidden"><div style="width: 40%; background: #17663F"></div><div style="width: 40%; background: #9DB8F0"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Zeynep</span><span style="color: #5A6170">2 bitti / 3</span></div>
+            <div style="height: 10px; border-radius: 10px; background: #ECEEF1; display: flex; overflow: hidden"><div style="width: 40%; background: #17663F"></div><div style="width: 20%; background: #9DB8F0"></div></div>
+          </div>
+          <span style="font-size: 12px; color: #5A6170">Koyu: biten · açık: atanmış, bekleyen</span>
+        </section>
+      </div>
+    </div>
+
+    <section style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; font-weight: 700">Ajan Günlüğü</h2>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #17663F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22A05B"></span>canlı</span>
+      </div>
+
+      <article style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid #EEF0F3">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">11:05</span>
+          <span style="font-size: 13px; color: #5A6170">görev bitti · B-104</span>
+          <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 21px">B-104 temiz. Ali'ye B-103 atandı: sınıf 12:00'ye kadar boş, hızlı temizlik.</p>
+        <code style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #3A414D">assign_task(ali, B-103, quick)</code>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid #EEF0F3">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">10:58</span>
+          <span style="font-size: 13px; color: #5A6170">"Odada" bildirimi · A-210</span>
+          <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 21px">A-210 13:00 sonrasına ertelendi. Fatma'ya A-214 atandı: aynı koridor, pencere 12:30'a kadar.</p>
+        <code style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #3A414D">defer(A-210, 13:00) · assign_task(fatma, A-214)</code>
+        <div style="display: flex; gap: 8px; align-items: flex-start; background: #FCE7E4; border-radius: 10px; padding: 8px 10px; margin-top: 4px">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+          <span style="font-size: 13px; line-height: 19px; color: #8E1C13"><b>Reddedildi (kural denetimi):</b> assign_task(fatma, A-212). Oda 13:00'e kadar "rahatsız etmeyin". Ajan kararını düzeltti.</span>
+        </div>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid #EEF0F3">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">10:50</span>
+          <span style="font-size: 13px; color: #5A6170">ders bitti · B-104</span>
+          <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 21px">B-104 11:30'a kadar boş. Ali'ye atandı: en yakın personel, pencere 40 dk.</p>
+        <code style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #3A414D">assign_task(ali, B-104, normal)</code>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid #EEF0F3">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">09:00</span>
+          <span style="font-size: 13px; color: #5A6170">periyodik tik · sabah planı</span>
+          <span style="margin-left: auto; background: #ECEEF1; color: #3A414D; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">fallback</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 21px">LLM zaman aşımı. Greedy algoritma 5 görevi en yakın, en az yüklü personele dağıttı.</p>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid #EEF0F3">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">08:41</span>
+          <span style="font-size: 13px; color: #5A6170">hoca durumu değişti · A-212</span>
+          <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 21px">A-212 13:00'e kadar kapalı. 15:00 için "kâğıtlara dokunmayın" talimatlı görev planlandı.</p>
+        <code style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #3A414D">defer(A-212, 15:00)</code>
+      </article>
+    </section>
+  </div>
+</div>
+</div>
+</body>
+</html>
