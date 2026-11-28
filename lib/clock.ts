@@ -1,0 +1,77 @@
+// Simüle saat: advanceTo(s, t1). emit() ÇAĞIRMAZ; dönen olayları route yayar.
+import type { AgentEvent, AppState, SimTime } from "./types";
+import { autoCompleteForJump, revalidateOpenTasks, syncPlannedTasks } from "./tasks";
+import { at, DAY, dayIndex, fmtHHMM, weekdayOf } from "./time";
+
+export const MORNING_PLAN_TIME = "09:00";
+export const TICK_MIN = 30;
+
+const STATUS_TR = { DND: "Rahatsız etmeyin", CLEAN_OK: "Temizlenebilir", SKIP: "Bugün gerek yok" } as const;
+
+export type AdvanceResult =
+  | { ok: true; events: AgentEvent[]; systemActions: string[] }
+  | { ok: false; error: string };
+
+/** (t0, t1] aralığındaki sınır olayları (zaman sırasına göre). */
+export function boundaryEvents(s: AppState, t0: SimTime, t1: SimTime): AgentEvent[] {
+  const evs: AgentEvent[] = [];
+  const seen = new Set<string>();
+  const push = (type: AgentEvent["type"], at_: SimTime, text: string) => {
+    if (at_ <= t0 || at_ > t1 || seen.has(text)) return;
+    seen.add(text);
+    evs.push({ type, at: at_, text });
+  };
+  const code = (roomId: string) => s.rooms.find((r) => r.id === roomId)?.code ?? roomId;
+  const name = (userId: string) => s.users.find((u) => u.id === userId)?.name ?? userId;
+
+  for (let d = dayIndex(t0); d <= dayIndex(t1); d++) {
+    const wd = weekdayOf(d * DAY);
+    const mp = at(d, MORNING_PLAN_TIME);
+    push("morning_plan", mp, `Sabah planı (${MORNING_PLAN_TIME})`);
+    for (const l of s.lectures) {
+      if (l.weekday !== wd) continue;
+      push("clock", at(d, l.start), `${code(l.roomId)}: ders başladı (${l.start})`);
+      push("clock", at(d, l.end), `${code(l.roomId)}: ders bitti (${l.end})`);
+    }
+    for (const r of s.rules) {
+      if (r.weekday !== wd) continue;
+      const office = s.users.find((u) => u.id === r.userId)?.roomIds.map(code).join(", ") || name(r.userId);
+      push("clock", at(d, r.start), `${office}: ofis saati başladı (${r.start})`);
+      push("clock", at(d, r.end), `${office}: ofis saati bitti (${r.end})`);
+    }
+  }
+  for (const o of s.overrides) {
+    push("clock", o.from, `${name(o.userId)}: "${STATUS_TR[o.status]}" başladı (${fmtHHMM(o.from)})`);
+    push("clock", o.until, `${name(o.userId)}: "${STATUS_TR[o.status]}" bitti (${fmtHHMM(o.until)})`);
+  }
+  for (const f of s.flags) push("clock", f.until, `${code(f.roomId)}: oda yeniden denenebilir (${fmtHHMM(f.until)})`);
+
+  return evs.sort((a, b) => a.at - b.at);
+}
+
+export function advanceTo(s: AppState, t1: SimTime): AdvanceResult {
+  const t0 = s.simNow;
+  if (!Number.isFinite(t1)) return { ok: false, error: "Geçersiz saat." };
+  t1 = Math.round(t1);
+  if (t1 <= t0) return { ok: false, error: `Saat yalnızca ileri alınabilir (şu an ${fmtHHMM(t0)}). Geri gitmek için Sıfırla.` };
+
+  const events = boundaryEvents(s, t0, t1);
+  const completed = autoCompleteForJump(s, t0, t1);
+  s.simNow = t1;
+  const cancelled = revalidateOpenTasks(s, t1);
+  const planned = syncPlannedTasks(s, t1);
+  const systemActions = [...completed, ...cancelled, ...planned];
+
+  // Sistem eylemleri ajan günlüğünde tetikleyici olarak görünsün diye tek satırlık özet olay.
+  const parts: string[] = [];
+  if (completed.length) parts.push(`${completed.length} görev simülasyonla tamamlandı`);
+  if (cancelled.length) parts.push(cancelled.join("; "));
+  if (planned.length) parts.push(planned.join("; "));
+  if (parts.length) events.push({ type: "clock", at: t1, text: `Sistem: ${parts.join(" · ")}` });
+
+  const last = s.agent.lastRunAt;
+  if (events.length === 0 && (last === null || t1 - last >= TICK_MIN))
+    events.push({ type: "tick", at: t1, text: `Periyodik kontrol (${fmtHHMM(t1)})` });
+
+  return { ok: true, events, systemActions };
+}

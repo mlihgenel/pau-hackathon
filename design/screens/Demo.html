@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · üç ekran</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div style="min-height: 1040px; box-sizing: border-box; background: #E6E8EC; font-family: Inter, system-ui, sans-serif; color: #111418; display: flex; flex-direction: column">
+
+  <div style="background: #111418; color: #FFFFFF; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><circle cx="12" cy="7.5" r="2.2"></circle></svg>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 700">KapıKolu</span>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #AFC4F5; border: 1px solid #3A4A6E; border-radius: 6px; padding: 3px 8px">DEMO KONTROL</span>
+    </div>
+    <div style="display: flex; align-items: baseline; gap: 8px; margin-left: 8px">
+      <span style="font-size: 13px; color: #A9B0BC">Simüle saat</span>
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 700">Salı 10:52</span>
+    </div>
+    <div style="flex: 1 1 auto"></div>
+    <button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #3A414D; background: #1E232B; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">+15 dk</button>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A9B0BC">Saate atla
+      <select style="height: 44px; border-radius: 10px; border: 1px solid #3A414D; background: #1E232B; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; padding: 0 10px">
+        <option>09:00 · sabah planı</option>
+        <option selected>10:50 · B-104 boşalır</option>
+        <option>15:00 · Dr. Ayşe derste</option>
+      </select>
+    </label>
+    <button type="button" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: 1px solid #3A414D; background: #1E232B; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l12 8-12 8z"></path></svg>Oynat
+    </button>
+    <button type="button" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: none; background: #3B6FE0; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Ajanı tetikle
+    </button>
+    <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #3A414D; font-size: 14px; font-weight: 600; cursor: pointer">
+      <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #3B6FE0">LLM açık
+    </label>
+    <button type="button" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: 1px solid #3A414D; background: transparent; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Seed'e sıfırla
+    </button>
+  </div>
+
+  <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; padding: 24px">
+
+    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+      <span style="font-size: 14px; font-weight: 600"><span style="color: #5A6170; font-weight: 500">Akademisyen ·</span> Dr. Ayşe, A-212</span>
+      <div style="padding: 8px; background: #111418; border-radius: 46px">
+        <div style="width: 390px; height: 844px; border-radius: 38px; overflow: hidden; background: #F2F3F5">
+          <iframe src="Akademisyen-1-Durum.html" title="Akademisyen-1-Durum" width="390" height="844" style="border:0;display:block"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+      <span style="font-size: 14px; font-weight: 600"><span style="color: #5A6170; font-weight: 500">Personel ·</span> Fatma, Kat 2</span>
+      <div style="padding: 8px; background: #111418; border-radius: 46px">
+        <div style="width: 390px; height: 844px; border-radius: 38px; overflow: hidden; background: #F2F3F5">
+          <iframe src="Personel-1-Gorevler.html" title="Personel-1-Gorevler" width="390" height="844" style="border:0;display:block"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 440px; max-width: 620px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; font-weight: 600"><span style="color: #5A6170; font-weight: 500">Yönetici ·</span> canlı görünüm</span>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #F2F3F5; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5A6170">Kapsama</span><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700">%27</span></div>
+          <div style="background: #F2F3F5; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5A6170">Sürüyor</span><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700">2</span></div>
+          <div style="background: #F2F3F5; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5A6170">Boşa ziyaret</span><span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700">0</span></div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 700">Ajan Günlüğü</h2>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #17663F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22A05B"></span>2 sn'de bir güncellenir</span>
+        </div>
+
+        <article style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: #F2F5FD; border: 1px solid #D6E0F5">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">10:50</span>
+            <span style="font-size: 13px; color: #5A6170">ders bitti · B-104</span>
+            <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 21px">Ali'ye atandı: en yakın personel, pencere 40 dk.</p>
+          <code style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #3A414D">assign_task(ali, B-104, normal)</code>
+        </article>
+        <article style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid #E3E6EB">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">10:45</span>
+            <span style="font-size: 13px; color: #5A6170">periyodik tik</span>
+            <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 21px">Fatma'ya A-210 verildi: ders programına göre oda 11:50'ye kadar uygun.</p>
+        </article>
+        <article style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid #E3E6EB">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 700">08:41</span>
+            <span style="font-size: 13px; color: #5A6170">hoca durumu değişti · A-212</span>
+            <span style="margin-left: auto; background: #E3EBFC; color: #1E4FB8; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700">llm</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 21px">13:00'e kadar kapalı. 15:00 için talimatlı görev planlandı.</p>
+          <div style="display: flex; gap: 8px; align-items: flex-start; background: #FCE7E4; border-radius: 10px; padding: 8px 10px">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+            <span style="font-size: 13px; line-height: 19px; color: #8E1C13"><b>Reddedildi:</b> A-212'ye 09:30 ataması. Kural: "rahatsız etmeyin" odasına görev verilmez.</span>
+          </div>
+        </article>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEF0F3; padding-top: 14px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #5A6170">AKIŞ: OLAY → AJAN → EKRAN</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 600">
+            <span style="background: #F2F3F5; border-radius: 8px; padding: 6px 10px">Olay</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            <span style="background: #F2F3F5; border-radius: 8px; padding: 6px 10px">Algıla (kod)</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            <span style="background: #111418; color: #FFFFFF; border-radius: 8px; padding: 6px 10px">Karar ver (LLM)</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            <span style="background: #F2F3F5; border-radius: 8px; padding: 6px 10px">Doğrula (kod)</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            <span style="background: #F2F3F5; border-radius: 8px; padding: 6px 10px">Uygula + günlüğe yaz</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

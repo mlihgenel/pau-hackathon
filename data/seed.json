@@ -1,0 +1,88 @@
+{
+  "rooms": [
+    { "id": "r-a101", "code": "A-101", "type": "office", "floor": 1, "x": 0, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:30" } },
+    { "id": "r-a102", "code": "A-102", "type": "office", "floor": 1, "x": 1, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:40" } },
+    { "id": "r-a103", "code": "A-103", "type": "office", "floor": 1, "x": 2, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:50" } },
+    { "id": "r-a104", "code": "A-104", "type": "office", "floor": 1, "x": 3, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "17:00" } },
+    { "id": "r-a105", "code": "A-105", "type": "office", "floor": 1, "x": 4, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "15:30" } },
+    { "id": "r-a106", "code": "A-106", "type": "office", "floor": 1, "x": 5, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "15:40" } },
+    { "id": "r-a110", "code": "A-110", "type": "office", "floor": 1, "x": 6, "y": 1, "lastCleaned": { "daysAgo": 2, "time": "16:00" } },
+    { "id": "r-a120", "code": "A-120", "type": "office", "floor": 1, "x": 7, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "16:10" } },
+
+    { "id": "r-a201", "code": "A-201", "type": "office", "floor": 2, "x": 0, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:30" } },
+    { "id": "r-a202", "code": "A-202", "type": "office", "floor": 2, "x": 1, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:45" } },
+    { "id": "r-a203", "code": "A-203", "type": "office", "floor": 2, "x": 2, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "17:00" } },
+    { "id": "r-a205", "code": "A-205", "type": "office", "floor": 2, "x": 3, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:30" } },
+    { "id": "r-a207", "code": "A-207", "type": "office", "floor": 2, "x": 4, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "15:50" } },
+    { "id": "r-a212", "code": "A-212", "type": "office", "floor": 2, "x": 5, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "15:20" } },
+    { "id": "r-a214", "code": "A-214", "type": "office", "floor": 2, "x": 6, "y": 1, "lastCleaned": { "daysAgo": 3, "time": "16:00" } },
+    { "id": "r-a220", "code": "A-220", "type": "office", "floor": 2, "x": 7, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "16:20" } },
+
+    { "id": "r-b101", "code": "B-101", "type": "classroom", "floor": 1, "x": 0, "y": 2, "lastCleaned": { "daysAgo": 1, "time": "17:30" } },
+    { "id": "r-b102", "code": "B-102", "type": "classroom", "floor": 1, "x": 1, "y": 2, "lastCleaned": { "daysAgo": 1, "time": "17:30" } },
+    { "id": "r-b103", "code": "B-103", "type": "classroom", "floor": 1, "x": 2, "y": 2, "lastCleaned": { "daysAgo": 1, "time": "17:30" } },
+    { "id": "r-b104", "code": "B-104", "type": "classroom", "floor": 1, "x": 3, "y": 2, "lastCleaned": { "daysAgo": 1, "time": "17:30" } },
+    { "id": "r-b201", "code": "B-201", "type": "classroom", "floor": 2, "x": 0, "y": 2, "lastCleaned": { "daysAgo": 1, "time": "17:30" } },
+    { "id": "r-b202", "code": "B-202", "type": "classroom", "floor": 2, "x": 1, "y": 2, "lastCleaned": { "daysAgo": 1, "time": "17:30" } }
+  ],
+
+  "users": [
+    { "id": "u-kemal",  "name": "Prof. Dr. Kemal Aydın",          "role": "academic", "roomIds": ["r-a101"] },
+    { "id": "u-selin",  "name": "Doç. Dr. Selin Karaca",          "role": "academic", "roomIds": ["r-a102"] },
+    { "id": "u-burak",  "name": "Dr. Öğr. Üyesi Burak Şahinler",  "role": "academic", "roomIds": ["r-a103"] },
+    { "id": "u-elif",   "name": "Prof. Dr. Elif Demirtaş",        "role": "academic", "roomIds": ["r-a104"] },
+    { "id": "u-murat",  "name": "Doç. Dr. Murat Çelikkol",        "role": "academic", "roomIds": ["r-a105"] },
+    { "id": "u-zehra",  "name": "Dr. Öğr. Üyesi Zehra Koçak",     "role": "academic", "roomIds": ["r-a106"] },
+    { "id": "u-orhan",  "name": "Prof. Dr. Orhan Yalçınkaya",     "role": "academic", "roomIds": ["r-a201"] },
+    { "id": "u-gul",    "name": "Doç. Dr. Gül Arslantaş",         "role": "academic", "roomIds": ["r-a202"] },
+    { "id": "u-serkan", "name": "Prof. Dr. Serkan Doğanay",       "role": "academic", "roomIds": ["r-a203"] },
+    { "id": "u-ayse",   "name": "Dr. Öğr. Üyesi Ayşe Yıldırım",   "role": "academic", "roomIds": ["r-a205"] },
+    { "id": "u-cem",    "name": "Dr. Öğr. Üyesi Cem Öztürkmen",   "role": "academic", "roomIds": ["r-a207"] },
+    { "id": "u-mehmet", "name": "Doç. Dr. Mehmet Kurtuluş",       "role": "academic", "roomIds": ["r-a212"] },
+    { "id": "u-hakan",  "name": "Prof. Dr. Hakan Özdemirci",      "role": "academic", "roomIds": ["r-a214"] },
+
+    { "id": "u-ra1", "name": "Arş. Gör. Deniz Aksoylu", "role": "academic", "roomIds": ["r-a110"] },
+    { "id": "u-ra2", "name": "Arş. Gör. Emre Polatlı",  "role": "academic", "roomIds": ["r-a110"] },
+    { "id": "u-ra3", "name": "Arş. Gör. Buse Erdemli",  "role": "academic", "roomIds": ["r-a120"] },
+    { "id": "u-ra4", "name": "Arş. Gör. Can Yavuzer",   "role": "academic", "roomIds": ["r-a120"] },
+    { "id": "u-ra5", "name": "Arş. Gör. Ece Tekinalp",  "role": "academic", "roomIds": ["r-a220"] },
+    { "id": "u-ra6", "name": "Arş. Gör. Onur Güneşli",  "role": "academic", "roomIds": ["r-a220"] },
+    { "id": "u-ra7", "name": "Arş. Gör. Merve Aslanoğlu", "role": "academic", "roomIds": ["r-a220"] },
+
+    { "id": "s-fatma",  "name": "Fatma",  "role": "staff", "roomIds": [], "floor": 2 },
+    { "id": "s-ali",    "name": "Ali",    "role": "staff", "roomIds": [], "floor": 1 },
+    { "id": "s-zeynep", "name": "Zeynep", "role": "staff", "roomIds": [], "floor": 1 },
+
+    { "id": "u-admin", "name": "Nurcan Eroğlu (İdari İşler)", "role": "admin", "roomIds": [] }
+  ],
+
+  "rules": [
+    { "userId": "u-hakan", "weekday": 3, "start": "09:00", "end": "12:00", "status": "DND" },
+    { "userId": "u-zehra", "weekday": 3, "start": "09:00", "end": "11:00", "status": "DND" }
+  ],
+
+  "lectures": [
+    { "id": "l-1",  "course": "MAT101", "userId": "u-kemal",  "roomId": "r-b104", "weekday": 3, "start": "09:00", "end": "10:50" },
+    { "id": "l-2",  "course": "FIZ102", "userId": "u-selin",  "roomId": "r-b104", "weekday": 3, "start": "11:30", "end": "13:20" },
+    { "id": "l-3",  "course": "BIL201", "userId": "u-elif",   "roomId": "r-b101", "weekday": 3, "start": "09:00", "end": "10:50" },
+    { "id": "l-4",  "course": "EEM301", "userId": "u-serkan", "roomId": "r-b202", "weekday": 3, "start": "09:00", "end": "10:50" },
+    { "id": "l-5",  "course": "BIL211-LAB", "userId": "u-ra3", "roomId": "r-b102", "weekday": 3, "start": "09:00", "end": "12:00" },
+    { "id": "l-6",  "course": "EEM205-LAB", "userId": "u-ra4", "roomId": "r-b103", "weekday": 3, "start": "09:00", "end": "12:00" },
+    { "id": "l-7",  "course": "IST202", "userId": "u-mehmet", "roomId": "r-b201", "weekday": 3, "start": "10:30", "end": "12:20" },
+    { "id": "l-8",  "course": "MAT105", "userId": "u-ra6",    "roomId": "r-b202", "weekday": 3, "start": "11:00", "end": "12:50" },
+    { "id": "l-9",  "course": "FIZ101", "userId": "u-ra7",    "roomId": "r-b101", "weekday": 3, "start": "11:00", "end": "12:50" },
+    { "id": "l-10", "course": "BIL301", "userId": "u-orhan",  "roomId": "r-b202", "weekday": 3, "start": "13:30", "end": "15:20" },
+    { "id": "l-11", "course": "EEM101", "userId": "u-zehra",  "roomId": "r-b104", "weekday": 3, "start": "14:00", "end": "15:50" },
+    { "id": "l-12", "course": "MAT201", "userId": "u-ayse",   "roomId": "r-b201", "weekday": 3, "start": "15:00", "end": "16:50" },
+
+    { "id": "l-13", "course": "BIL101", "userId": "u-burak",  "roomId": "r-b101", "weekday": 4, "start": "09:00", "end": "10:50" },
+    { "id": "l-14", "course": "MAT202", "userId": "u-ayse",   "roomId": "r-b202", "weekday": 4, "start": "13:00", "end": "14:50" },
+    { "id": "l-15", "course": "KIM105", "userId": "u-gul",    "roomId": "r-b201", "weekday": 4, "start": "10:00", "end": "11:50" },
+    { "id": "l-16", "course": "EEM402", "userId": "u-hakan",  "roomId": "r-b104", "weekday": 4, "start": "09:00", "end": "10:50" },
+    { "id": "l-17", "course": "IST301", "userId": "u-cem",    "roomId": "r-b103", "weekday": 4, "start": "13:00", "end": "14:50" }
+  ],
+
+  "overrides": [
+    { "userId": "u-ra5", "status": "DND", "from": "08:00", "until": "18:00" }
+  ]
+}
