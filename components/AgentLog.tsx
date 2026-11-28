@@ -97,8 +97,8 @@ function LogEntry({ log, snap, highlight, boxed }: { log: AgentLogT; snap: Snaps
 }
 
 export function AgentLog({ snap, limit, boxed }: { snap: Snapshot; limit?: number; boxed?: boolean }) {
-  // Sunucu yeniden eskiye veriyor; kararlı sıralama aynı dakikadaki sırayı korur.
-  const logs = [...snap.agentLogs].sort((a, b) => b.ts - a.ts).slice(0, limit ?? undefined);
+  // Sunucu yeniden eskiye veriyor (sözleşme); sıra olduğu gibi kullanılır.
+  const logs = (snap.agentLogs ?? []).slice(0, limit ?? undefined);
   if (logs.length === 0) {
     return (
       <p className="rounded-tile border border-dashed border-line-strong p-4 text-center text-sm text-subtle">

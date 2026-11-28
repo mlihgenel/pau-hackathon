@@ -72,7 +72,7 @@ export function RoomTile({
         <div>{av?.publicLabel}</div>
         {audience === "admin" && av?.reason && <div className="opacity-80">Gerekçe: {av.reason}</div>}
         {isValidTime(av?.windowEnd) && <div className="opacity-80">Pencere: {untilTR(fmtHHMM(av.windowEnd))}</div>}
-        {av?.notes?.length ? <div className="opacity-80">Not: {av.notes.join(" · ")}</div> : null}
+        {audience === "admin" && av?.notes?.length ? <div className="opacity-80">Not: {av.notes.join(" · ")}</div> : null}
         {room.daysSinceClean ? <div className="opacity-80">{room.daysSinceClean} gündür temizlenmedi</div> : null}
       </TooltipContent>
     </Tooltip>

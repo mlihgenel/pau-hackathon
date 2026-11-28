@@ -215,4 +215,5 @@ export const MODE_BADGE: Record<AgentLog["mode"], { label: string; cls: string }
   llm: { label: "llm", cls: "bg-active-bg text-active-fg" },
   single: { label: "tek çağrı", cls: "bg-ai-tint text-ai-text border border-ai-border" },
   fallback: { label: "fallback", cls: "bg-skip-bg text-skip-fg" },
+  none: { label: "karar yok", cls: "bg-ground text-subtle" },
 };

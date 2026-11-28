@@ -10,7 +10,7 @@ import { PhoneScreen } from "@/components/PhoneFrame";
 import { Banner, Logo, SectionLabel, StatusDot, TabBar, type TabItem } from "@/components/Primitives";
 import { post, sfx, usersByRole } from "@/lib/client";
 import { MANUAL_LABEL, VISUAL, manualVisual } from "@/lib/status";
-import { at, dateToDay, dayIndex, endOfDay, fmtDateTR, fmtHHMM } from "@/lib/time";
+import { at, dateToDay, dayIndex, dayToDate, endOfDay, fmtDateTR, fmtHHMM, hhmmToMin } from "@/lib/time";
 import type { ManualStatus, Notification, SimTime, Snapshot } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -18,16 +18,25 @@ export type AcademicView = "status" | "confirm" | "today";
 type Dur = "60" | "eod" | "custom";
 
 const STATUS_ORDER: ManualStatus[] = ["CLEAN_OK", "DND", "SKIP"];
+/** Özel süre üst sınırı: 7 gün (sunucu da kalıcı DND kabul etmez) */
+const MAX_CUSTOM_MIN = 7 * 24 * 60;
 
 interface SlotPayload {
   date: string;
   start: string;
   end: string;
 }
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+/** Öneri yükünü doğrular: biçimsiz/ters aralıklı yükte "Evet" butonu hiç gösterilmez. */
 function slotOf(n: Notification): SlotPayload | null {
-  const p = n.payload as Partial<SlotPayload> | undefined;
-  if (n.kind !== "suggest_slot" || !p || typeof p.date !== "string" || typeof p.start !== "string" || typeof p.end !== "string") return null;
-  return p as SlotPayload;
+  if (n.kind !== "suggest_slot" || !n.payload || typeof n.payload !== "object") return null;
+  const p = n.payload as Record<string, unknown>;
+  const { date, start, end } = p;
+  if (typeof date !== "string" || typeof start !== "string" || typeof end !== "string") return null;
+  if (!ISO_DATE.test(date) || !HHMM.test(start) || !HHMM.test(end)) return null;
+  if (dayToDate(dateToDay(date)) !== date || hhmmToMin(end) <= hhmmToMin(start)) return null;
+  return { date, start, end };
 }
 
 const TABS: TabItem<"status" | "today" | "rules">[] = [
@@ -48,7 +57,8 @@ export function AcademicPanel({ snap, userId }: { snap: Snapshot; userId?: strin
   const [parsed, setParsed] = useState<ParseOk | null>(null);
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
-  const [dur, setDur] = useState<Dur>("eod");
+  // Varsayılan 1 saat: "Rahatsız Etmeyin" yanlışlıkla bütün gün odayı kilitlemesin.
+  const [dur, setDur] = useState<Dur>("60");
   const [customMin, setCustomMin] = useState("90");
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -77,7 +87,7 @@ export function AcademicPanel({ snap, userId }: { snap: Snapshot; userId?: strin
   function rangeUntil(): SimTime {
     let until: SimTime;
     if (dur === "eod") until = endOfDay(now);
-    else if (dur === "custom") until = now + Math.max(5, Math.min(600, Math.round(Number(customMin) || 60)));
+    else if (dur === "custom") until = now + Math.max(5, Math.min(MAX_CUSTOM_MIN, Math.round(Number(customMin) || 60)));
     else until = now + 60;
     return until > now ? until : now + 60; // mesai bittiyse en az 1 saat
   }
@@ -88,7 +98,7 @@ export function AcademicPanel({ snap, userId }: { snap: Snapshot; userId?: strin
     const r = await post("/api/status", { userId: user!.id, source: "button", items: [{ status, from: now, until }], note: null });
     setBusy(null);
     if (!r.ok) toast.error(r.error);
-    else toast.success(`${MANUAL_LABEL[status]} · ${sfx(fmtHHMM(until), "dat")} kadar`);
+    else toast.success(`${MANUAL_LABEL[status]} · ${dayIndex(until) !== dayIndex(now) ? `${fmtDateTR(until)} ` : ""}${sfx(fmtHHMM(until), "dat")} kadar`);
   }
 
   async function understand() {
@@ -107,12 +117,18 @@ export function AcademicPanel({ snap, userId }: { snap: Snapshot; userId?: strin
     if (!parsed) return;
     const { result, items } = parsed;
     setSaving(true);
-    // Sözleşme: tek çağrı, bütün aralıklar + not
+    // Sözleşme: tek çağrı, bütün aralıklar + not. Metin boş olsa bile acil/görev tipi kaybolmasın.
+    const note =
+      parsed.note !== undefined
+        ? parsed.note
+        : result.staff_note || result.urgent || result.task_type !== "normal"
+          ? { text: result.staff_note ?? "", taskType: result.task_type, urgent: result.urgent }
+          : null;
     const r = await post("/api/status", {
       userId: user!.id,
       source: "nl",
       items: items.map(({ status, from, until }) => ({ status, from, until })),
-      note: result.staff_note ? { text: result.staff_note, taskType: result.task_type, urgent: result.urgent } : null,
+      note,
     });
     setSaving(false);
     if (!r.ok) return void toast.error(`Kaydedilemedi: ${r.error}`);
@@ -284,7 +300,7 @@ export function AcademicPanel({ snap, userId }: { snap: Snapshot; userId?: strin
             <input
               type="number"
               min={5}
-              max={600}
+              max={MAX_CUSTOM_MIN}
               step={5}
               value={customMin}
               onChange={(e) => setCustomMin(e.target.value)}

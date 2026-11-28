@@ -15,7 +15,7 @@ export function StaffLoad({ snap, className }: { snap: Snapshot; className?: str
         t.staffId === u.id &&
         t.status !== "cancelled" &&
         t.status !== "planned" &&
-        dayIndex(t.doneAt ?? t.startedAt ?? t.createdAt) === today,
+        dayIndex(t.doneAt ?? t.startedAt ?? t.assignedAt ?? t.createdAt) === today,
     );
     const done = mine.filter((t) => t.status === "done").length;
     const pending = mine.filter((t) => PENDING.includes(t.status)).length;

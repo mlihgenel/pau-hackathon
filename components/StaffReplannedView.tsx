@@ -2,9 +2,9 @@
 import { ArrowRight, Check, Info, Sparkles } from "lucide-react";
 import { SectionLabel, StatusPill } from "@/components/Primitives";
 import { TaskRow, myOpenTasks, taskMeta, taskWindow } from "@/components/StaffTasksView";
-import { roomById, roomCode, shortName } from "@/lib/client";
+import { isValidTime, roomById, roomCode, sfx, shortName } from "@/lib/client";
 import { ROOM_TYPE_LABEL, availabilityVisual } from "@/lib/status";
-import { TASK_MIN, fmtHHMM, weekdayName } from "@/lib/time";
+import { TASK_MIN, dayIndex, fmtHHMM, weekdayName } from "@/lib/time";
 import type { AgentLog, Snapshot, User } from "@/lib/types";
 
 export interface Replan {
@@ -15,16 +15,25 @@ export interface Replan {
   logIds: string[];
 }
 
-/** Ajanın bu oda için verdiği erteleme saati ("13:00") */
-function deferUntil(logs: AgentLog[], roomId: string, code: string): string | null {
+const HHMM = /^([01]?\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * Odanın yeniden sıraya gireceği saat ("13:00"), yalnızca veriden: önce ajanın bu oda için
+ * BAŞARILI defer kararı, yoksa oda için bugüne planlanmış görev. Bilinmiyorsa null (saat yazılmaz).
+ */
+function retryAt(snap: Snapshot, logs: AgentLog[], roomId: string, code: string): string | null {
   for (const l of logs)
     for (const a of l.actions) {
-      if (a.tool !== "defer" || !a.input || typeof a.input !== "object") continue;
+      if (!a.ok || a.tool !== "defer" || !a.input || typeof a.input !== "object") continue;
       const i = a.input as Record<string, unknown>;
       const r = i.room_id ?? i.roomId;
-      if ((r === roomId || r === code) && typeof i.until === "string") return i.until;
+      if ((r === roomId || r === code) && typeof i.until === "string" && HHMM.test(i.until)) return i.until;
     }
-  return null;
+  const planned = snap.tasks
+    .filter((t) => t.roomId === roomId && t.status === "planned" && isValidTime(t.scheduledFor) && t.scheduledFor > snap.simNow)
+    .filter((t) => dayIndex(t.scheduledFor!) === dayIndex(snap.simNow))
+    .sort((a, b) => a.scheduledFor! - b.scheduledFor!)[0];
+  return planned ? fmtHHMM(planned.scheduledFor!) : null;
 }
 
 /** P3 · "Odada"/"Giremedim" sonrası ajanın yeniden planlaması */
@@ -43,13 +52,15 @@ export function StaffReplannedView({
   onOpen: (taskId: string) => void;
 }) {
   const code = roomCode(snap, replan.roomId);
-  const newLogs = snap.agentLogs.filter((l) => !replan.logIds.includes(l.id));
+  // Personel snapshot'ı günlükleri ayıklamış olabilir: o durumda yalnızca agentRunning'e bakılır.
+  const logsVisible = Array.isArray(snap.agentLogs);
+  const newLogs = (snap.agentLogs ?? []).filter((l) => !replan.logIds.includes(l.id));
   const open = myOpenTasks(snap, me.id);
   const fresh = open.find((t) => !replan.taskIds.includes(t.id) && t.roomId !== replan.roomId);
   const room = fresh ? roomById(snap, fresh.roomId) : undefined;
-  const waiting = !fresh && (snap.agentRunning || newLogs.length === 0) && !timedOut;
+  const waiting = !fresh && (snap.agentRunning || (logsVisible && newLogs.length === 0)) && !timedOut;
   const llm = newLogs[0]?.mode === "llm";
-  const until = deferUntil(newLogs, replan.roomId, code);
+  const until = retryAt(snap, newLogs, replan.roomId, code);
   const later = open.filter((t) => t.id !== fresh?.id);
 
   return (
@@ -66,8 +77,7 @@ export function StaffReplannedView({
         <div className="flex flex-col gap-0.5">
           <span className="text-[15px] font-semibold">Teşekkürler {shortName(me.name)}</span>
           <span className="text-[13px] leading-[19px] text-subtle">
-            {replan.kind === "occupied" ? `${code} sonraya alındı.` : `${code} için "giremedim" kaydedildi.`}{" "}
-            {until ? `${until} sonrasında kapı çalmadan tekrar sıraya girecek.` : "Ajan odayı uygun bir zamanda tekrar sıraya alacak."}
+            {replan.kind === "occupied" ? `${code} sonraya alındı.` : `${code} için "giremedim" kaydedildi.`}
           </span>
         </div>
       </div>
@@ -131,14 +141,14 @@ export function StaffReplannedView({
           code={code}
           dot="dnd"
           meta={`${ROOM_TYPE_LABEL[roomById(snap, replan.roomId)?.type ?? "office"]} · ertelendi`}
-          right={until ? `${until} sonrası` : "sonra"}
+          right={until ? `${until} sonrası` : ""}
         />
       </div>
 
       <div className="flex-1" />
       <p className="flex items-center gap-2 text-xs leading-[18px] text-subtle">
         <Info aria-hidden="true" className="size-4 shrink-0" />
-        {replan.kind === "occupied" ? "\"Odada\"" : "\"Giremedim\""} bildirimin müsaitlik tahminine veri olarak eklendi.
+        {until ? `Kaydedildi; oda ${sfx(until, "abl")} sonra yeniden sıraya girer.` : "Kaydedildi; oda uygun olunca yeniden sıraya girer."}
       </p>
     </>
   );

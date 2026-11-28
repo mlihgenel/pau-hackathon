@@ -2,10 +2,10 @@
 import { ArrowRight, Clock } from "lucide-react";
 import { AgentLog, AgentLogHeader } from "@/components/AgentLog";
 import { FloorGrid } from "@/components/FloorGrid";
-import { KpiCard, Legend, Logo } from "@/components/Primitives";
+import { KpiCard, Legend, Logo, SectionLabel } from "@/components/Primitives";
 import { StaffLoad } from "@/components/StaffLoad";
 import { SummaryButton, SummaryCard, useSummary } from "@/components/SummaryCard";
-import { roomCode } from "@/lib/client";
+import { roomCode, usersByRole } from "@/lib/client";
 import { dayIndex, fmtHHMM, weekdayName } from "@/lib/time";
 import type { Metrics, Snapshot } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ function useKpis(snap: Snapshot) {
   const queued = snap.tasks.filter((t) => t.status === "assigned").length;
   const notNow = snap.rooms.filter((r) => r.availability?.status === "NOT_NOW").length;
   const wasted = snap.tasks
-    .filter((t) => (t.status === "occupied" || t.status === "blocked") && dayIndex(t.doneAt ?? t.startedAt ?? t.createdAt) === today)
+    .filter((t) => (t.status === "occupied" || t.status === "blocked") && dayIndex(t.doneAt ?? t.startedAt ?? t.assignedAt ?? t.createdAt) === today)
     .sort((a, b) => (b.doneAt ?? b.createdAt) - (a.doneAt ?? a.createdAt))[0];
   const overdue = snap.rooms.filter((r) => r.type === "office" && (r.daysSinceClean ?? 0) >= 3).map((r) => r.code);
   return { m, cov: coverageOf(m), running, queued, notNow, wasted, overdue };
@@ -45,6 +45,53 @@ function FlowStrip() {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Yönetici bildirimleri (feedback, info, room_cleaned …): düz liste, bugün, yeniden eskiye */
+function AdminNotifs({ snap, limit = 5, className }: { snap: Snapshot; limit?: number; className?: string }) {
+  const admins = new Set(usersByRole(snap, "admin").map((u) => u.id));
+  const today = dayIndex(snap.simNow);
+  const list = (snap.notifications ?? [])
+    .filter((n) => admins.has(n.userId) && dayIndex(n.ts) === today)
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, limit);
+  if (list.length === 0) return null;
+  return (
+    <section className={cn("flex flex-col gap-2", className)}>
+      <SectionLabel>Bildirimler</SectionLabel>
+      <ul className="flex flex-col gap-1">
+        {list.map((n) => (
+          <li key={n.id} className="flex items-start gap-2 text-sm">
+            <span className="w-11 shrink-0 font-display font-semibold tabular-nums text-subtle">{fmtHHMM(n.ts)}</span>
+            <span className={cn("min-w-0", n.kind === "feedback" && "text-dnd-fg")}>{n.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** problem.txt: "hangi saatlerde hangi sınıf boş" → bugünün boş pencereleri (yalnızca tam panel) */
+function ClassroomWindows({ snap, className }: { snap: Snapshot; className?: string }) {
+  const rows = snap.classroomWindows ?? [];
+  if (rows.length === 0) return null;
+  return (
+    <section className={cn("flex flex-col gap-3 rounded-2xl border border-line bg-white p-5", className)}>
+      <h2 className="font-display text-lg font-bold">Sınıfların bugünkü boş pencereleri</h2>
+      <ul className="flex flex-col gap-1.5 text-sm">
+        {rows.map((r) => (
+          <li key={r.roomId} className="flex gap-3">
+            <span className="w-14 shrink-0 font-display font-bold">{r.code}</span>
+            <span className="min-w-0 tabular-nums text-subtle-strong">
+              {r.windows.length
+                ? r.windows.map((w) => `${fmtHHMM(w.start)}–${fmtHHMM(w.end)}`).join(" · ")
+                : "Boş pencere yok"}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -75,6 +122,7 @@ export function AdminPanelCompact({ snap }: { snap: Snapshot }) {
             <Legend className="text-[11px]" />
             <FloorGrid snap={snap} audience="admin" minTile={78} size="mini" />
           </section>
+          <AdminNotifs snap={snap} limit={3} />
           <SummaryCard s={summary} showButton className="p-4" />
         </div>
       </div>
@@ -142,8 +190,10 @@ export function AdminPanel({ snap }: { snap: Snapshot }) {
             <SummaryCard s={summary} className="flex-[3_1_360px]" />
             <StaffLoad snap={snap} className="flex-[2_1_260px]" />
           </div>
+          <ClassroomWindows snap={snap} />
         </div>
         <section className="flex min-w-0 flex-[1_1_380px] flex-col gap-1 rounded-2xl border border-line bg-white p-5">
+          <AdminNotifs snap={snap} className="mb-3" />
           <div className="mb-2">
             <AgentLogHeader />
           </div>

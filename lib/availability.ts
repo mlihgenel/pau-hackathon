@@ -52,6 +52,19 @@ export function hhmmDative(t: SimTime): string {
   return `${hhmm}'${endsVowel ? "y" : ""}${back ? "a" : "e"}`;
 }
 
+// Ayrılma eki: "11:30'dan", "15:00'ten", "10:50'den", "12:40'tan".
+const ABL: Record<number, string> = { 0: "dan", 1: "den", 2: "den", 3: "ten", 4: "ten", 5: "ten", 6: "dan", 7: "den", 8: "den", 9: "dan" };
+const ABL_TENS: Record<number, string> = { 1: "dan", 2: "den", 3: "dan", 4: "tan", 5: "den" };
+
+/** Ayrılma ekli saat: "11:30'dan", "15:00'ten". */
+export function hhmmAblative(t: SimTime): string {
+  const hhmm = fmtHHMM(t);
+  const [h, m] = hhmm.split(":").map(Number);
+  const n = m > 0 ? m : h;
+  const suf = n === 0 ? "dan" : n % 10 !== 0 ? ABL[n % 10] : (ABL_TENS[Math.floor(n / 10)] ?? "dan");
+  return `${hhmm}'${suf}`;
+}
+
 // ---------------------------------------------------------------- Yardımcılar
 
 const findUser = (s: AppState, id: string) => s.users.find((u) => u.id === id);
@@ -94,6 +107,14 @@ function nextRestrictionStart(s: AppState, userId: string, t: SimTime): SimTime 
 
 // ---------------------------------------------------------------- Kişisel durum
 
+/** Kullanıcının t anında aktif override'ı (en son oluşturulan kazanır; eşitlikte dizide sonra gelen). */
+export function activeOverride(s: AppState, userId: string, t: SimTime): AppState["overrides"][number] | null {
+  let active: AppState["overrides"][number] | null = null;
+  for (const o of s.overrides)
+    if (o.userId === userId && o.from <= t && t < o.until && (!active || o.createdAt >= active.createdAt)) active = o;
+  return active;
+}
+
 export function personalStatus(
   s: AppState,
   userId: string,
@@ -104,10 +125,8 @@ export function personalStatus(
     return next !== null && next < until ? next : until;
   };
 
-  // 1. Aktif override: en son oluşturulan kazanır (eşitlikte dizide sonra gelen).
-  let active: AppState["overrides"][number] | null = null;
-  for (const o of s.overrides)
-    if (o.userId === userId && o.from <= t && t < o.until && (!active || o.createdAt >= active.createdAt)) active = o;
+  // 1. Aktif override.
+  const active = activeOverride(s, userId, t);
   if (active) {
     const reason = `${MANUAL_REASON[active.status]} (${hhmmDative(active.until)} kadar, manuel)`;
     if (active.status === "DND") return { status: "NOT_NOW", until: active.until, reason };
@@ -125,12 +144,14 @@ export function personalStatus(
     if (st <= t && t < en) return { status: "NOT_NOW", until: en, reason: `Ofis saati (${r.start}-${r.end})` };
   }
 
-  // 3. Başka bir odada dersi var → ofis boş.
+  // 3. Başka bir odada dersi var → ofis boş. Girmek hocanın iznine bağlı (opt-in: entryWhenAway).
   const user = findUser(s, userId);
   for (const l of lecturesToday(s, t, { userId })) {
     const st = at(day, l.start), en = at(day, l.end);
-    if (st <= t && t < en && !(user?.roomIds.includes(l.roomId) ?? false))
-      return { status: "AVAILABLE", until: cut(en), reason: `Derste (${l.course})` };
+    if (st <= t && t < en && !(user?.roomIds.includes(l.roomId) ?? false)) {
+      if (user?.entryWhenAway === true) return { status: "AVAILABLE", until: cut(en), reason: `Derste (${l.course})` };
+      return { status: "UNKNOWN", until: null, reason: "Derste; yokken girme izni yok" };
+    }
   }
 
   // 4. Bilgi yok.
@@ -184,7 +205,9 @@ export function roomAvailability(s: AppState, roomId: string, t: SimTime): RoomA
   // Aktif oda bayrağı (odada / giremedim / ertelendi).
   let flag: AppState["flags"][number] | null = null;
   for (const f of s.flags) if (f.roomId === roomId && f.until > t && (!flag || f.until > flag.until)) flag = f;
-  if (flag) return mk("NOT_NOW", null, `${flag.reason} (${hhmmDative(flag.until)} kadar)`, LABEL.NOT_NOW);
+  // windowEnd = yeniden denenebileceği an (yalnızca bayraklı NOT_NOW'da dolu).
+  if (flag)
+    return mk("NOT_NOW", flag.until, `${flag.reason} (${hhmmDative(flag.until)} kadar)`, `${hhmmAblative(flag.until)} sonra yeniden denenir`);
 
   const day = dayIndex(t);
   const dayStart = at(day, DAY_START);
@@ -198,8 +221,8 @@ export function roomAvailability(s: AppState, roomId: string, t: SimTime): RoomA
       if (st <= t && t < en)
         return mk("NOT_NOW", null, `Derste (${l.course}, ${hhmmDative(en)} kadar)`, `Ders var: ${hhmmDative(en)} kadar`);
     }
-    const next = lecs.map((l) => at(day, l.start)).find((st) => st > t);
-    const gapEnd = next ?? dayEnd;
+    const next = lecs.map((l) => at(day, l.start)).find((st) => st > t && st < dayEnd);
+    const gapEnd = Math.min(next ?? dayEnd, dayEnd);
     const what = next !== undefined ? `sıradaki ders ${fmtHHMM(next)}` : "gün sonu";
     if (gapEnd - t < MIN_GAP)
       return mk("NOT_NOW", null, next !== undefined ? "Sıradaki derse az kaldı" : "Gün sonuna az kaldı", LABEL.NOT_NOW);
@@ -208,11 +231,19 @@ export function roomAvailability(s: AppState, roomId: string, t: SimTime): RoomA
 
   // Ofis.
   const occ = occupantsOf(s, roomId);
-  if (occ.length === 0) return mk("UNKNOWN", dayEnd > t ? dayEnd : null, "Sakini yok", LABEL.UNKNOWN);
+  const offHours = t < dayStart || t >= dayEnd;
+  if (occ.length === 0)
+    return offHours ? mk("NOT_NOW", null, "Mesai dışı", LABEL.NOT_NOW) : mk("UNKNOWN", dayEnd, "Sakini yok", LABEL.UNKNOWN);
   const shared = occ.length > 1;
   const named = (u: User, r: string) => (shared ? `${u.name}: ${r}` : r);
   const ps = occ.map((u) => ({ u, p: personalStatus(s, u.id, t) }));
   const active = ps.filter((x) => x.p.status !== "SKIP");
+
+  // Mesai dışı: yalnızca tüm (SKIP olmayan) sakinlerin açık bir "Temizlenebilir" override'ı varsa girilir.
+  if (offHours && active.length > 0) {
+    const explicitOk = active.every((x) => activeOverride(s, x.u.id, t)?.status === "CLEAN_OK");
+    if (!explicitOk) return mk("NOT_NOW", null, "Mesai dışı", LABEL.NOT_NOW);
+  }
 
   if (active.length === 0) return mk("SKIP", null, ps.map((x) => named(x.u, x.p.reason)).join("; "), LABEL.SKIP);
 
@@ -244,24 +275,30 @@ export function needsCleaning(s: AppState, room: Room, t: SimTime): boolean {
   if (room.lastCleanedAt === null) return true;
   const day = dayIndex(t);
   const last = room.lastCleanedAt;
-  return lecturesToday(s, t, { roomId: room.id }).some((l) => {
+  // Bugün, temizlikten sonra biten bir ders.
+  const today = lecturesToday(s, t, { roomId: room.id }).some((l) => {
     const en = at(day, l.end);
     return en <= t && en > last;
   });
+  if (today) return true;
+  // Dün, temizlikten sonra biten bir ders (akşam temizlenmemiş sınıf sabah kirli görünür).
+  const yesterday = lecturesToday(s, t - DAY, { roomId: room.id });
+  return yesterday.some((l) => at(day - 1, l.end) > last);
 }
 
-/** Sınıfın o günkü en az MIN_GAP dakikalık boşlukları (DAY_START-DAY_END). */
+/** Sınıfın o günkü en az MIN_GAP dakikalık boşlukları (DAY_START-DAY_END arasına kırpılmış). */
 export function classroomWindows(s: AppState, roomId: string, day: number): { start: SimTime; end: SimTime }[] {
   const lecs = lecturesToday(s, day * DAY, { roomId });
   const out: { start: SimTime; end: SimTime }[] = [];
-  let cur = at(day, DAY_START);
   const dayEnd = at(day, DAY_END);
+  let cur = at(day, DAY_START);
   for (const l of lecs) {
-    const st = at(day, l.start), en = at(day, l.end);
-    if (st - cur >= MIN_GAP) out.push({ start: cur, end: Math.min(st, dayEnd) });
+    if (cur >= dayEnd) break;
+    const st = Math.min(at(day, l.start), dayEnd), en = at(day, l.end);
+    if (st - cur >= MIN_GAP) out.push({ start: cur, end: st });
     cur = Math.max(cur, en);
   }
-  if (dayEnd - cur >= MIN_GAP) out.push({ start: cur, end: dayEnd });
+  if (cur < dayEnd && dayEnd - cur >= MIN_GAP) out.push({ start: cur, end: dayEnd });
   return out;
 }
 

@@ -3,7 +3,7 @@
     { "id": "r-a101", "code": "A-101", "type": "office", "floor": 1, "x": 0, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:30" } },
     { "id": "r-a102", "code": "A-102", "type": "office", "floor": 1, "x": 1, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:40" } },
     { "id": "r-a103", "code": "A-103", "type": "office", "floor": 1, "x": 2, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "16:50" } },
-    { "id": "r-a104", "code": "A-104", "type": "office", "floor": 1, "x": 3, "y": 0, "lastCleaned": { "daysAgo": 1, "time": "17:00" } },
+    { "id": "r-a104", "code": "A-104", "type": "office", "floor": 1, "x": 3, "y": 0, "lastCleaned": { "daysAgo": 2, "time": "17:00" } },
     { "id": "r-a105", "code": "A-105", "type": "office", "floor": 1, "x": 4, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "15:30" } },
     { "id": "r-a106", "code": "A-106", "type": "office", "floor": 1, "x": 5, "y": 1, "lastCleaned": { "daysAgo": 1, "time": "15:40" } },
     { "id": "r-a110", "code": "A-110", "type": "office", "floor": 1, "x": 6, "y": 1, "lastCleaned": { "daysAgo": 2, "time": "16:00" } },
@@ -27,27 +27,27 @@
   ],
 
   "users": [
-    { "id": "u-kemal",  "name": "Prof. Dr. Kemal Aydın",          "role": "academic", "roomIds": ["r-a101"] },
-    { "id": "u-selin",  "name": "Doç. Dr. Selin Karaca",          "role": "academic", "roomIds": ["r-a102"] },
-    { "id": "u-burak",  "name": "Dr. Öğr. Üyesi Burak Şahinler",  "role": "academic", "roomIds": ["r-a103"] },
-    { "id": "u-elif",   "name": "Prof. Dr. Elif Demirtaş",        "role": "academic", "roomIds": ["r-a104"] },
+    { "id": "u-kemal",  "name": "Prof. Dr. Kemal Aydın",          "role": "academic", "roomIds": ["r-a101"], "entryWhenAway": true },
+    { "id": "u-selin",  "name": "Doç. Dr. Selin Karaca",          "role": "academic", "roomIds": ["r-a102"], "entryWhenAway": true },
+    { "id": "u-burak",  "name": "Dr. Öğr. Üyesi Burak Şahinler",  "role": "academic", "roomIds": ["r-a103"], "entryWhenAway": false },
+    { "id": "u-elif",   "name": "Prof. Dr. Elif Demirtaş",        "role": "academic", "roomIds": ["r-a104"], "entryWhenAway": true },
     { "id": "u-murat",  "name": "Doç. Dr. Murat Çelikkol",        "role": "academic", "roomIds": ["r-a105"] },
-    { "id": "u-zehra",  "name": "Dr. Öğr. Üyesi Zehra Koçak",     "role": "academic", "roomIds": ["r-a106"] },
-    { "id": "u-orhan",  "name": "Prof. Dr. Orhan Yalçınkaya",     "role": "academic", "roomIds": ["r-a201"] },
-    { "id": "u-gul",    "name": "Doç. Dr. Gül Arslantaş",         "role": "academic", "roomIds": ["r-a202"] },
-    { "id": "u-serkan", "name": "Prof. Dr. Serkan Doğanay",       "role": "academic", "roomIds": ["r-a203"] },
-    { "id": "u-ayse",   "name": "Dr. Öğr. Üyesi Ayşe Yıldırım",   "role": "academic", "roomIds": ["r-a205"] },
-    { "id": "u-cem",    "name": "Dr. Öğr. Üyesi Cem Öztürkmen",   "role": "academic", "roomIds": ["r-a207"] },
-    { "id": "u-mehmet", "name": "Doç. Dr. Mehmet Kurtuluş",       "role": "academic", "roomIds": ["r-a212"] },
-    { "id": "u-hakan",  "name": "Prof. Dr. Hakan Özdemirci",      "role": "academic", "roomIds": ["r-a214"] },
+    { "id": "u-zehra",  "name": "Dr. Öğr. Üyesi Zehra Koçak",     "role": "academic", "roomIds": ["r-a106"], "entryWhenAway": false },
+    { "id": "u-orhan",  "name": "Prof. Dr. Orhan Yalçınkaya",     "role": "academic", "roomIds": ["r-a201"], "entryWhenAway": false },
+    { "id": "u-gul",    "name": "Doç. Dr. Gül Arslantaş",         "role": "academic", "roomIds": ["r-a202"], "entryWhenAway": true },
+    { "id": "u-serkan", "name": "Prof. Dr. Serkan Doğanay",       "role": "academic", "roomIds": ["r-a203"], "entryWhenAway": true },
+    { "id": "u-ayse",   "name": "Dr. Öğr. Üyesi Ayşe Yıldırım",   "role": "academic", "roomIds": ["r-a205"], "entryWhenAway": true },
+    { "id": "u-cem",    "name": "Dr. Öğr. Üyesi Cem Öztürkmen",   "role": "academic", "roomIds": ["r-a207"], "entryWhenAway": true },
+    { "id": "u-mehmet", "name": "Doç. Dr. Mehmet Kurtuluş",       "role": "academic", "roomIds": ["r-a212"], "entryWhenAway": true },
+    { "id": "u-hakan",  "name": "Prof. Dr. Hakan Özdemirci",      "role": "academic", "roomIds": ["r-a214"], "entryWhenAway": true },
 
     { "id": "u-ra1", "name": "Arş. Gör. Deniz Aksoylu", "role": "academic", "roomIds": ["r-a110"] },
     { "id": "u-ra2", "name": "Arş. Gör. Emre Polatlı",  "role": "academic", "roomIds": ["r-a110"] },
-    { "id": "u-ra3", "name": "Arş. Gör. Buse Erdemli",  "role": "academic", "roomIds": ["r-a120"] },
-    { "id": "u-ra4", "name": "Arş. Gör. Can Yavuzer",   "role": "academic", "roomIds": ["r-a120"] },
+    { "id": "u-ra3", "name": "Arş. Gör. Buse Erdemli",  "role": "academic", "roomIds": ["r-a120"], "entryWhenAway": true },
+    { "id": "u-ra4", "name": "Arş. Gör. Can Yavuzer",   "role": "academic", "roomIds": ["r-a120"], "entryWhenAway": true },
     { "id": "u-ra5", "name": "Arş. Gör. Ece Tekinalp",  "role": "academic", "roomIds": ["r-a220"] },
-    { "id": "u-ra6", "name": "Arş. Gör. Onur Güneşli",  "role": "academic", "roomIds": ["r-a220"] },
-    { "id": "u-ra7", "name": "Arş. Gör. Merve Aslanoğlu", "role": "academic", "roomIds": ["r-a220"] },
+    { "id": "u-ra6", "name": "Arş. Gör. Onur Güneşli",  "role": "academic", "roomIds": ["r-a220"], "entryWhenAway": true },
+    { "id": "u-ra7", "name": "Arş. Gör. Merve Aslanoğlu", "role": "academic", "roomIds": ["r-a220"], "entryWhenAway": true },
 
     { "id": "s-fatma",  "name": "Fatma",  "role": "staff", "roomIds": [], "floor": 2 },
     { "id": "s-ali",    "name": "Ali",    "role": "staff", "roomIds": [], "floor": 1 },
@@ -83,6 +83,7 @@
   ],
 
   "overrides": [
-    { "userId": "u-ra5", "status": "DND", "from": "08:00", "until": "18:00" }
+    { "userId": "u-ra5", "status": "DND", "from": "08:00", "until": "18:00" },
+    { "userId": "u-gul", "status": "CLEAN_OK", "from": "10:30", "until": "12:30" }
   ]
 }

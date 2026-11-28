@@ -7,7 +7,7 @@ import { TabBar, type TabItem } from "@/components/Primitives";
 import { StaffFloorView } from "@/components/StaffFloorView";
 import { StaffReplannedView, type Replan } from "@/components/StaffReplannedView";
 import { StaffTaskView, type TaskAction } from "@/components/StaffTaskView";
-import { StaffTasksView, myOpenTasks } from "@/components/StaffTasksView";
+import { StaffTasksView, myOpenTasks, notifLine } from "@/components/StaffTasksView";
 import { post, roomCode, usersByRole } from "@/lib/client";
 import { fmtHHMM } from "@/lib/time";
 import type { Notification, Snapshot } from "@/lib/types";
@@ -33,9 +33,11 @@ function useStaffToasts(snap: Snapshot, staffId: string | undefined) {
       const k = notifKey(n);
       if (seen.current.has(k)) continue;
       seen.current.add(k);
-      if (n.userId === staffId) toast.info(n.text, { description: fmtHHMM(n.ts), duration: 6000 });
+      if (n.userId !== staffId) continue;
+      if (n.kind === "room_cleaned") toast.success(notifLine(snap, n), { duration: 6000 });
+      else toast.info(n.text, { description: fmtHHMM(n.ts), duration: 6000 });
     }
-  }, [snap.notifications, snap.simNow, staffId]);
+  }, [snap, staffId]);
 }
 
 const TABS: TabItem<"tasks" | "floor" | "voice">[] = [
@@ -94,7 +96,7 @@ export function StaffPanel({ snap, staffId }: { snap: Snapshot; staffId?: string
       roomId: task.roomId,
       kind: a === "blocked" ? "blocked" : "occupied",
       taskIds: myOpenTasks(snap, me.id).map((t) => t.id),
-      logIds: snap.agentLogs.map((l) => l.id),
+      logIds: (snap.agentLogs ?? []).map((l) => l.id),
     };
     const r = await post(`/api/tasks/${encodeURIComponent(task.id)}`, { action: a, staffId: me.id });
     if (!r.ok) {

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 /** Tek başına mobil rota. Üstte küçük personel seçici (giriş yok, demo). */
 export default function PersonelPage() {
-  const { data: snap, error } = useSnapshot();
+  const { data: snap, error } = useSnapshot("staff");
   const [staffId, setStaffId] = useState<string | undefined>(undefined);
   const staff = usersByRole(snap, "staff");
   const sel = staff.find((u) => u.id === staffId) ?? staff[0];

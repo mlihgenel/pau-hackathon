@@ -26,6 +26,7 @@ export const SeedSchema = z.object({
       role: z.enum(["academic", "staff", "admin"]),
       roomIds: z.array(z.string()),
       floor: Floor.optional(),
+      entryWhenAway: z.boolean().optional(),
     }),
   ),
   rules: z.array(
@@ -89,6 +90,8 @@ function checkIntegrity(d: Seed) {
   for (const l of d.lectures) {
     if (!userIds.has(l.userId)) fail(`Ders "${l.id}" olmayan bir kullanıcıya ait: "${l.userId}"`);
     if (!roomIds.has(l.roomId)) fail(`Ders "${l.id}" olmayan bir odada: "${l.roomId}"`);
+    if (d.rooms.find((r) => r.id === l.roomId)?.type !== "classroom")
+      fail(`Ders "${l.id}" bir sınıfta olmalı; "${l.roomId}" sınıf değil`);
     if (l.start >= l.end) fail(`Ders "${l.id}" başlangıcı bitişten önce olmalı: ${l.start}-${l.end}`);
   }
   for (const o of d.overrides) {
@@ -131,7 +134,12 @@ export function createInitialState(): AppState {
     lastCleanedAt: r.lastCleaned ? at(-r.lastCleaned.daysAgo, r.lastCleaned.time) : null,
     lastCleanedBy: null,
   }));
-  const users: User[] = d.users.map((u) => ({ ...u, roomIds: [...u.roomIds] }));
+  const users: User[] = d.users.map((u) => {
+    const out: User = { id: u.id, name: u.name, role: u.role, roomIds: [...u.roomIds] };
+    if (u.floor !== undefined) out.floor = u.floor;
+    if (u.entryWhenAway !== undefined) out.entryWhenAway = u.entryWhenAway;
+    return out;
+  });
 
   const s: AppState = {
     simNow,
@@ -146,8 +154,9 @@ export function createInitialState(): AppState {
     tasks: [],
     agentLogs: [],
     notifications: [],
+    feedback: [],
     settings: { llmEnabled: true, agentMode: "tools", autoCompleteOnJump: true },
-    agent: { running: false, pending: [], timer: null, lastRunAt: null },
+    agent: { running: false, pending: [], timer: null, lastRunAt: null, generation: 0 },
   };
 
   d.overrides.forEach((o) => {

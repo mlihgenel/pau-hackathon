@@ -22,7 +22,13 @@ export function boundaryEvents(s: AppState, t0: SimTime, t1: SimTime): AgentEven
     evs.push({ type, at: at_, text });
   };
   const code = (roomId: string) => s.rooms.find((r) => r.id === roomId)?.code ?? roomId;
-  const name = (userId: string) => s.users.find((u) => u.id === userId)?.name ?? userId;
+  // Tetikleyici metinlerinde akademisyen adı geçmez: oda koduyla anılır.
+  const officeOf = (userId: string) =>
+    s.users
+      .find((u) => u.id === userId)
+      ?.roomIds.filter((rid) => s.rooms.find((r) => r.id === rid)?.type === "office")
+      .map(code)
+      .join(", ") || "Ofis";
 
   for (let d = dayIndex(t0); d <= dayIndex(t1); d++) {
     const wd = weekdayOf(d * DAY);
@@ -35,14 +41,14 @@ export function boundaryEvents(s: AppState, t0: SimTime, t1: SimTime): AgentEven
     }
     for (const r of s.rules) {
       if (r.weekday !== wd) continue;
-      const office = s.users.find((u) => u.id === r.userId)?.roomIds.map(code).join(", ") || name(r.userId);
+      const office = officeOf(r.userId);
       push("clock", at(d, r.start), `${office}: ofis saati başladı (${r.start})`);
       push("clock", at(d, r.end), `${office}: ofis saati bitti (${r.end})`);
     }
   }
   for (const o of s.overrides) {
-    push("clock", o.from, `${name(o.userId)}: "${STATUS_TR[o.status]}" başladı (${fmtHHMM(o.from)})`);
-    push("clock", o.until, `${name(o.userId)}: "${STATUS_TR[o.status]}" bitti (${fmtHHMM(o.until)})`);
+    push("clock", o.from, `${officeOf(o.userId)}: "${STATUS_TR[o.status]}" başladı (${fmtHHMM(o.from)})`);
+    push("clock", o.until, `${officeOf(o.userId)}: "${STATUS_TR[o.status]}" bitti (${fmtHHMM(o.until)})`);
   }
   for (const f of s.flags) push("clock", f.until, `${code(f.roomId)}: oda yeniden denenebilir (${fmtHHMM(f.until)})`);
 

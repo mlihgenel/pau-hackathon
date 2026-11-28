@@ -2,8 +2,9 @@
 import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { AppState, Metrics } from "./types";
-import { dayIndex, fmtDateTR, fmtHHMM } from "./time";
-import { computeMetrics } from "./snapshot";
+import { dayIndex, dayToDate, fmtDateTR, fmtHHMM } from "./time";
+import { computeMetrics, OVERDUE_DAYS } from "./snapshot";
+import { overdueOffices } from "./scoring";
 import { describeLlmError, fallbackParams, llm, llmConfigured, LLM_TIMEOUT_MS, MODEL } from "./llm";
 
 export const SummarySchema = z.object({
@@ -34,25 +35,28 @@ Sana günün verileri JSON olarak verilir. Türkçe, kısa ve resmi bir günlük
 function summaryFacts(s: AppState, m: Metrics) {
   const t = s.simNow;
   const day = dayIndex(t);
-  const todayTasks = s.tasks.filter((k) => dayIndex(k.doneAt ?? k.createdAt) === day);
+  const todayTasks = s.tasks.filter((k) => dayIndex(k.doneAt ?? k.assignedAt ?? k.createdAt) === day);
   const code = (roomId: string) => s.rooms.find((r) => r.id === roomId)?.code ?? roomId;
-  const staff = s.users.filter((u) => u.role === "staff").map((u) => ({
-    ad: u.name,
-    biten: todayTasks.filter((k) => k.staffId === u.id && k.status === "done").length,
-    bekleyen: s.tasks.filter((k) => k.staffId === u.id && (k.status === "assigned" || k.status === "in_progress")).length,
-  }));
+  // Personel metrikleri ekip düzeyinde (kişi adı yok).
+  const staffIds = new Set(s.users.filter((u) => u.role === "staff").map((u) => u.id));
+  const ekip = {
+    personel_sayisi: staffIds.size,
+    biten_gorev: todayTasks.filter((k) => k.staffId && staffIds.has(k.staffId) && k.status === "done").length,
+    bekleyen_gorev: s.tasks.filter((k) => k.status === "assigned" || k.status === "in_progress").length,
+  };
   const rejectedByCode: Record<string, number> = {};
   for (const l of s.agentLogs)
     for (const r of l.rejected) {
       const c = r.result.split(":")[0] || "DİĞER";
       rejectedByCode[c] = (rejectedByCode[c] ?? 0) + 1;
     }
-  const overdueRooms = s.rooms
-    .filter((r) => r.type === "office" && r.lastCleanedAt !== null && day - dayIndex(r.lastCleanedAt) >= 3)
-    .map((r) => r.code);
+  // computeMetrics ile aynı gecikme tanımı (scoring.overdueOffices); sayı her zaman metrikten gelir.
+  const overdueRooms = overdueOffices(s, t).map((r) => r.code);
   return {
     tarih: fmtDateTR(t),
+    tarih_iso: dayToDate(day),
     saat: fmtHHMM(t),
+    gecikme_esigi_gun: OVERDUE_DAYS,
     metrikler: {
       kapsama_yuzde: m.coveragePct,
       bugun_temizlenen: m.cleanedToday,
@@ -63,14 +67,16 @@ function summaryFacts(s: AppState, m: Metrics) {
       llm_calisma: m.llmRuns,
       yedek_calisma: m.fallbackRuns,
       reddedilen_karar: m.rejectedTotal,
+      olumlu_geri_bildirim: m.feedbackPositive ?? 0,
+      olumsuz_geri_bildirim: m.feedbackNegative ?? 0,
     },
     bosa_giden_ziyaretler: todayTasks
       .filter((k) => k.status === "occupied")
       .map((k) => ({ oda: code(k.roomId), saat: k.doneAt != null ? fmtHHMM(k.doneAt) : null })),
     girilemeyen_odalar: todayTasks.filter((k) => k.status === "blocked").map((k) => code(k.roomId)),
     reddedilen_kararlar: rejectedByCode,
-    geciken_ofisler: overdueRooms,
-    personel: staff,
+    geciken_ofisler: overdueRooms.length === m.overdueOffices ? overdueRooms : overdueRooms.slice(0, m.overdueOffices),
+    ekip,
   };
 }
 
@@ -92,13 +98,15 @@ export function templateSummary(s: AppState, m: Metrics): Summary {
       ? `${m.occupiedToday} ziyaret odada biri olduğu için boşa gitti ve yeniden planlandı.`
       : "Boşa giden ziyaret olmadı.",
     m.overdueOffices > 0
-      ? `${m.overdueOffices} ofis 3 gün ya da daha uzun süredir temizlenemedi.`
+      ? `${m.overdueOffices} ofis ${OVERDUE_DAYS} gün ya da daha uzun süredir temizlenemedi.`
       : "Geciken ofis yok.",
+    ...((m.feedbackNegative ?? 0) > 0 ? [`Hocalardan ${m.feedbackNegative} olumsuz geri bildirim geldi.`] : []),
     `Ajan ${m.agentRuns} kez çalıştı (${m.llmRuns} AI, ${m.fallbackRuns} yedek algoritma); kod ${m.rejectedTotal} hatalı kararı reddetti.`,
   ];
   const oneriler: string[] = [];
   if (m.overdueOffices > 0) oneriler.push("Geciken ofislerin sakinleriyle yarın için bir temizlik saati netleştirin.");
   if (m.occupiedToday > 0) oneriler.push("Boşa giden ziyaretleri azaltmak için hocaları durumlarını uygulamadan güncellemeye teşvik edin.");
+  if ((m.feedbackNegative ?? 0) > 0) oneriler.push("Olumsuz geri bildirim gelen odalarda temizlik kalitesini yerinde kontrol edin.");
   if (m.coveragePct < 50) oneriler.push("Kapsama düşük; öğleden sonraki ders aralarında sınıflara öncelik verin.");
   if (!oneriler.length) oneriler.push("Mevcut planlama düzenini koruyun.");
   return { baslik: `Günlük Özet: ${fmtDateTR(t)} ${fmtHHMM(t)}`, ozet: parts.join(" "), oneriler };
@@ -133,7 +141,7 @@ export async function generateSummary(s: AppState): Promise<SummaryResponse> {
       ozet: out.ozet.replace(/\s*\n+\s*/g, " ").trim(), // tek paragraf
       oneriler: out.oneriler.map((o) => o.replace(/^\s*Öneri:\s*/i, "").trim()).filter(Boolean).slice(0, 3),
     };
-    const verified = verifyNumbers([summary.ozet, ...summary.oneriler], facts);
+    const verified = verifyNumbers([summary.baslik, summary.ozet, ...summary.oneriler], facts);
     return { ok: true, summary, metrics, mode: "llm", verified, error: null };
   } catch (e) {
     console.error("[summary]", describeLlmError(e));

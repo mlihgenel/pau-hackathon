@@ -35,7 +35,8 @@ export function StaffTaskView({
   const inProgress = task.status === "in_progress";
   const now = snap.simNow;
   const end = isValidTime(task.windowEnd) ? task.windowEnd : null;
-  const total = end !== null ? Math.max(1, end - Math.min(task.createdAt, now)) : 1;
+  const since = isValidTime(task.assignedAt) ? task.assignedAt : task.createdAt;
+  const total = end !== null ? Math.max(1, end - Math.min(since, now)) : 1;
   const left = end !== null ? Math.max(0, end - now) : 0;
   const v = availabilityVisual(room?.availability?.status);
 

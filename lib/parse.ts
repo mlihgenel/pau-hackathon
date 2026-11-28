@@ -1,9 +1,9 @@
 // (A) Doğal dil durum ayrıştırma. LLM yalnızca yorumlar; kayıt kullanıcı onayından sonra /api/status ile yapılır.
 import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import type { AppState, Lecture, ManualStatus, SimTime } from "./types";
+import type { AppState, Lecture, ManualStatus, SimTime, TaskType } from "./types";
 import { at, dateToDay, dayIndex, dayToDate, fmtHHMM, hhmmToMin, weekdayOf, DAY, DAY_END } from "./time";
-import { describeLlmError, fallbackParams, llm, llmConfigured, MODEL } from "./llm";
+import { describeLlmError, fallbackParams, isParseFailure, isUnavailableError, llm, llmConfigured, LLM_TIMEOUT_MS, MODEL } from "./llm";
 
 const Interval = z.object({
   date: z.string().describe("YYYY-MM-DD"),
@@ -23,6 +23,8 @@ export const ParseSchema = z.object({
 export type ParseResult = z.infer<typeof ParseSchema>;
 
 export interface ParseItem { status: ManualStatus; from: SimTime; until: SimTime; label: string }
+/** /api/status'a olduğu gibi gönderilecek not (metinsiz de olabilir: yalnızca acil/tip bilgisi). */
+export interface ParseNote { text: string; taskType: TaskType; urgent: boolean }
 
 export const PARSE_SYSTEM = `Akademisyenin yazdığı serbest Türkçe metni, ofisinin temizlik durumu için zaman aralıklarına çevir.
 Durumlar: DND = rahatsız etmeyin / odadayım, temizlenmesin. CLEAN_OK = temizlenebilir / odada değilim.
@@ -47,8 +49,11 @@ const STATUS_LABEL: Record<ManualStatus, string> = {
 };
 
 const WEEKDAY_LONG = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
-const HHMM = /^([01]?\d|2[0-4]):([0-5]\d)$/;
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const HHMM_END = /^(([01]\d|2[0-3]):[0-5]\d|24:00)$/; // 23:59'un üstünde yalnızca bitiş olarak "24:00"
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Kırpma sonrasında bundan kısa kalan aralık atılır. */
+export const MIN_INTERVAL_MIN = 10;
 
 function lecturesOn(s: AppState, userId: string, weekday: number): Lecture[] {
   return s.lectures
@@ -82,7 +87,7 @@ export function buildParseUserMessage(s: AppState, userId: string, text: string)
     .join("\n");
 }
 
-/** LLM çıktısını kodla doğrular: biçim, sıra, tarih aralığı; geçmişe taşanı kırpar. */
+/** LLM çıktısını kodla doğrular: biçim, sıra, tarih aralığı; geçmişe taşanı kırpar, çok kısa kalanı atar. */
 export function validateParse(
   result: ParseResult,
   now: SimTime,
@@ -93,12 +98,16 @@ export function validateParse(
 
   for (const iv of result.intervals) {
     const tag = `${iv.date} ${iv.start}-${iv.end}`;
-    if (!DATE.test(iv.date) || !HHMM.test(iv.start) || !HHMM.test(iv.end)) {
+    if (!DATE.test(iv.date) || !HHMM.test(iv.start) || !HHMM_END.test(iv.end)) {
       warnings.push(`Geçersiz biçim atlandı: ${tag}`);
       continue;
     }
     const day = dateToDay(iv.date);
-    if (!Number.isFinite(day) || day < today || day > today + 7) {
+    if (!Number.isFinite(day) || dayToDate(day) !== iv.date) {
+      warnings.push(`Geçersiz tarih atlandı: ${tag}`);
+      continue;
+    }
+    if (day < today || day > today + 7) {
       warnings.push(`Tarih bugün ile 7 gün sonrası arasında değil, atlandı: ${tag}`);
       continue;
     }
@@ -116,46 +125,63 @@ export function validateParse(
       warnings.push(`Başlangıç şimdiye çekildi: ${iv.start} → ${fmtHHMM(now)}`);
       from = now;
     }
+    if (until - from < MIN_INTERVAL_MIN) {
+      warnings.push(`${MIN_INTERVAL_MIN} dakikadan kısa kalan aralık atlandı: ${tag}`);
+      continue;
+    }
     const dayEnd = at(day, DAY_END);
     if (until > dayEnd) warnings.push(`Aralık mesai bitişini (18:00) aşıyor: ${tag}`);
     const prefix = day === today ? "" : day === today + 1 ? "Yarın " : `${dayToDate(day)} `;
-    items.push({
-      status: iv.status,
-      from,
-      until,
-      label: `${prefix}${fmtHHMM(from)}-${fmtHHMM(until)} ${STATUS_LABEL[iv.status]}`,
-    });
+    const label = iv.status === "SKIP" && day !== today ? "O gün gerek yok" : STATUS_LABEL[iv.status];
+    const endTxt = iv.end === "24:00" ? "24:00" : fmtHHMM(until);
+    items.push({ status: iv.status, from, until, label: `${prefix}${fmtHHMM(from)}-${endTxt} ${label}` });
   }
   items.sort((a, b) => a.from - b.from);
   return { items, warnings };
 }
 
+/** Not: personele talimat, acil durum ya da normal dışı görev tipi varsa (metin boş olabilir). */
+export function buildParseNote(result: ParseResult): ParseNote | null {
+  const text = (result.staff_note ?? "").trim();
+  if (!text && !result.urgent && result.task_type === "normal") return null;
+  return { text, taskType: result.task_type, urgent: result.urgent };
+}
+
 export type ParseResponse =
-  | { ok: true; result: ParseResult; items: ParseItem[]; warnings: string[] }
+  | { ok: true; result: ParseResult; items: ParseItem[]; warnings: string[]; note: ParseNote | null }
   | { ok: false; error: string; unavailable?: boolean };
 
 export const PARSE_UNAVAILABLE = "AI şu an kullanılamıyor, lütfen butonları kullanın.";
-const PARSE_FAILED = "Anlayamadım, lütfen butonları kullanın.";
+export const PARSE_FAILED = "Anlayamadım, lütfen butonları kullanın.";
 
 export async function parseStatusText(s: AppState, userId: string, text: string): Promise<ParseResponse> {
   if (!llmConfigured() || !s.settings.llmEnabled) return { ok: false, error: PARSE_UNAVAILABLE, unavailable: true };
   const now = s.simNow;
   const userMsg = buildParseUserMessage(s, userId, text);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
   try {
-    const res = await llm().beta.messages.parse({
-      model: MODEL,
-      max_tokens: 16000,
-      ...fallbackParams(),
-      output_config: { effort: "low", format: betaZodOutputFormat(ParseSchema) },
-      system: PARSE_SYSTEM,
-      messages: [{ role: "user", content: userMsg }],
-    });
+    const res = await llm().beta.messages.parse(
+      {
+        model: MODEL,
+        max_tokens: 16000,
+        ...fallbackParams(),
+        output_config: { effort: "low", format: betaZodOutputFormat(ParseSchema) },
+        system: PARSE_SYSTEM,
+        messages: [{ role: "user", content: userMsg }],
+      },
+      { signal: controller.signal },
+    );
     if (res.stop_reason === "refusal" || !res.parsed_output) return { ok: false, error: PARSE_FAILED };
     const result = res.parsed_output;
     const { items, warnings } = validateParse(result, now);
-    return { ok: true, result, items, warnings };
+    return { ok: true, result, items, warnings, note: buildParseNote(result) };
   } catch (e) {
     console.error("[parse]", describeLlmError(e));
+    // Kesik/şema dışı yanıt ("Failed to parse…") ya da istek hatası → 422; anahtar/yetki/ağ/zaman aşımı → 503.
+    if (isParseFailure(e) || !isUnavailableError(e)) return { ok: false, error: PARSE_FAILED };
     return { ok: false, error: PARSE_UNAVAILABLE, unavailable: true };
+  } finally {
+    clearTimeout(timer);
   }
 }

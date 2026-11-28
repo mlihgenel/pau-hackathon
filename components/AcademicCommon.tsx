@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { Avatar, Logo, StatusDot } from "@/components/Primitives";
-import { fmtHHMM, hhmmToMin, minuteOfDay, weekdayName, weekdayOf, dayIndex, at } from "@/lib/time";
+import { fmtDateTR, fmtHHMM, hhmmToMin, minuteOfDay, weekdayName, weekdayOf, dayIndex, at } from "@/lib/time";
 import { initials, post, roomById, untilTR } from "@/lib/client";
 import { MANUAL_LABEL, VISUAL, manualVisual } from "@/lib/status";
 import type { Lecture, RoomView, Snapshot, StatusOverride, User } from "@/lib/types";
@@ -51,33 +51,31 @@ export function AcademicHeader({ snap, user }: { snap: Snapshot; user: User }) {
 const CURRENT_HINT = { DND: "kapınız çalınmaz", CLEAN_OK: "personel gelebilir", SKIP: "bugün temizlik yok" } as const;
 
 /**
- * "Erken bitir": sözleşmede tek bir durumu silen uç yok. Bu yüzden {clear:true} ile
- * hocanın bütün ileri durumları silinir, sonra kalanlar (ve notları) tek çağrıyla geri yazılır.
+ * "Erken bitir": sözleşmede tek bir durumu silen uç yok. {clear:true} hocanın bütün ileri
+ * durumlarını ve notlarını siler; ardından kalan durumlar ve en son not TEK çağrıyla geri yazılır.
  */
 async function endEarly(snap: Snapshot, user: User, o: StatusOverride) {
   const now = snap.simNow;
   const keep = snap.overrides.filter((x) => x.userId === user.id && x.until > now && x.id !== o.id);
-  const notes = snap.notes.filter((n) => n.userId === user.id && n.until > now);
-  const r1 = await post("/api/status", { userId: user.id, clear: true }, { revalidate: false });
-  if (!r1.ok) return r1;
-  if (keep.length === 0 && notes.length === 0) return post("/api/status", { userId: user.id, clear: true });
-  const [first, ...rest] = notes;
-  const r2 = await post("/api/status", {
+  const note = snap.notes.filter((n) => n.userId === user.id && n.until > now).sort((a, b) => b.from - a.from)[0];
+  const cleared = await post("/api/status", { userId: user.id, clear: true });
+  if (!cleared.ok || (keep.length === 0 && !note)) return cleared;
+  return post("/api/status", {
     userId: user.id,
     source: "button",
-    items: keep.map(({ status, from, until }) => ({ status, from, until })),
-    note: first ? { text: first.text, taskType: first.taskType, urgent: first.urgent } : null,
+    items: keep.map(({ status, from, until }) => ({ status, from: Math.max(from, now), until })),
+    note: note ? { text: note.text, taskType: note.taskType, urgent: note.urgent } : null,
   });
-  for (const n of rest) await post("/api/status", { userId: user.id, source: "button", items: [], note: { text: n.text, taskType: n.taskType, urgent: n.urgent } });
-  return r2;
 }
 
-function lectureSentence(snap: Snapshot, lectures: Lecture[]): string {
+function lectureSentence(snap: Snapshot, user: User, lectures: Lecture[]): string {
   const mod = minuteOfDay(snap.simNow);
+  // Ders saatinde girilmesi opt-in (entryWhenAway); izin yoksa oda kendiliğinden açılmaz.
+  const tail = user.entryWhenAway === true ? "oda kendiliğinden temizlenebilir olur." : "yokken girilmesine izin vermediğiniz için oda kapalı kalır.";
   const live = lectures.find((l) => hhmmToMin(l.start) <= mod && mod < hhmmToMin(l.end));
-  if (live) return `Şu an derstesiniz (${live.start}–${live.end}), oda bu sırada kendiliğinden temizlenebilir olur.`;
+  if (live) return `Şu an derstesiniz (${live.start}–${live.end}), ${tail}`;
   const next = lectures.find((l) => hhmmToMin(l.start) > mod);
-  if (next) return `${next.start}–${next.end} derstesiniz, o saatte oda kendiliğinden temizlenebilir olur.`;
+  if (next) return `${next.start}–${next.end} derstesiniz, ${tail}`;
   return "Bugün başka dersiniz yok.";
 }
 
@@ -99,7 +97,7 @@ export function StatusCard({ snap, ctx }: { snap: Snapshot; ctx: AcademicCtx }) 
           <StatusDot v="unknown" size={14} />
           <span className="font-display text-2xl font-bold">Belirtilmedi</span>
         </div>
-        <p className="text-sm leading-5 text-subtle">Personel odanıza gelmeden bekler. {lectureSentence(snap, ctx.lectures)}</p>
+        <p className="text-sm leading-5 text-subtle">Personel odanıza gelmeden bekler. {lectureSentence(snap, ctx.user, ctx.lectures)}</p>
       </div>
     );
   }
@@ -116,7 +114,7 @@ export function StatusCard({ snap, ctx }: { snap: Snapshot; ctx: AcademicCtx }) 
       </div>
       <div className="flex items-center justify-between gap-2">
         <span className={cn("text-sm", v === "dnd" ? "text-dnd-strong" : VISUAL[v].fg)}>
-          {dayIndex(o.until) === dayIndex(snap.simNow) ? untilTR(fmtHHMM(o.until)) : "Gün sonuna kadar"} · {CURRENT_HINT[o.status]}
+          {dayIndex(o.until) === dayIndex(snap.simNow) ? untilTR(fmtHHMM(o.until)) : `${fmtDateTR(o.until)} ${untilTR(fmtHHMM(o.until))}`} · {CURRENT_HINT[o.status]}
         </span>
         <button
           type="button"

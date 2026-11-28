@@ -1,8 +1,8 @@
 "use client";
-import { ArrowRight, Bell, Brush, Clock, MessageSquare } from "lucide-react";
+import { ArrowRight, Bell, Brush, Check, Clock, MessageSquare } from "lucide-react";
 import { AiReason, Banner, SectionLabel, StatusDot, StatusPill } from "@/components/Primitives";
 import { TeamStrip } from "@/components/TeamStrip";
-import { isValidTime, roomById, shortName, untilTR } from "@/lib/client";
+import { isValidTime, roomById, roomCode, shortName, untilTR, userName } from "@/lib/client";
 import { ROOM_TYPE_LABEL, TASK_TYPE_LABEL, VISUAL, availabilityVisual, type Visual } from "@/lib/status";
 import { TASK_MIN, dayIndex, fmtHHMM, weekdayName } from "@/lib/time";
 import type { Notification, Snapshot, Task, User } from "@/lib/types";
@@ -25,6 +25,22 @@ export function taskMeta(snap: Snapshot, t: Task, withType = true): string {
   if (withType && t.taskType !== "normal") parts.push(TASK_TYPE_LABEL[t.taskType].toLocaleLowerCase("tr"));
   parts.push(`${TASK_MIN[t.taskType] ?? 20} dk`);
   return parts.join(" · ");
+}
+
+/**
+ * Bildirimin kısa satırı. room_cleaned: "B-104 temizlendi · Ali 11:05" (yük varsa ondan,
+ * yoksa sunucu metni + saat). Diğer türler düz metin.
+ */
+export function notifLine(snap: Snapshot, n: Notification): string {
+  if (n.kind === "room_cleaned") {
+    const p = (n.payload && typeof n.payload === "object" ? n.payload : {}) as Record<string, unknown>;
+    const rid = typeof p.roomId === "string" ? p.roomId : typeof p.room_id === "string" ? p.room_id : null;
+    const code = typeof p.roomCode === "string" ? p.roomCode : rid ? roomCode(snap, rid) : null;
+    const sid = typeof p.staffId === "string" ? p.staffId : typeof p.by === "string" ? p.by : null;
+    const who = sid ? shortName(userName(snap, sid)) : null;
+    if (code) return `${code} temizlendi${who ? ` · ${who}` : ""} ${fmtHHMM(n.ts)}`;
+  }
+  return n.text;
 }
 
 /** SONRA satırı (60 px) */
@@ -106,18 +122,19 @@ export function StaffTasksView({
       {showNotifs ? (
         <ul className="flex flex-col gap-1.5 rounded-btn border border-line bg-white p-2">
           {notifs.length === 0 && <li className="p-2 text-sm text-subtle">Bildirim yok.</li>}
-          {notifs.slice(0, 6).map((n) => (
-            <li key={n.id} className="flex gap-2 rounded-lg px-2 py-1.5 text-sm">
+          {notifs.slice(0, 8).map((n) => (
+            <li key={n.id} className={cn("flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm", n.kind === "room_cleaned" && VISUAL.ok.pill)}>
               <span className="w-11 shrink-0 font-display font-semibold tabular-nums text-subtle">{fmtHHMM(n.ts)}</span>
-              <span className="min-w-0">{n.text}</span>
+              {n.kind === "room_cleaned" && <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} />}
+              <span className="min-w-0">{notifLine(snap, n)}</span>
             </li>
           ))}
         </ul>
       ) : (
         latest &&
         dayIndex(latest.ts) === dayIndex(snap.simNow) && (
-          <Banner tone="active" icon={Bell}>
-            {latest.text}
+          <Banner tone={latest.kind === "room_cleaned" ? "ok" : "active"} icon={latest.kind === "room_cleaned" ? Check : Bell}>
+            {notifLine(snap, latest)}
           </Banner>
         )
       )}

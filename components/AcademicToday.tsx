@@ -4,10 +4,10 @@ import { toast } from "sonner";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { SectionLabel } from "@/components/Primitives";
 import { StatusCard, todayAt, type AcademicCtx } from "@/components/AcademicCommon";
-import { isValidTime, roomCode } from "@/lib/client";
+import { isValidTime, post, roomCode } from "@/lib/client";
 import { MANUAL_LABEL, VISUAL, manualVisual, type Visual } from "@/lib/status";
-import { DAY_END, DAY_START, dayIndex, fmtDateTR, fmtHHMM, weekdayName } from "@/lib/time";
-import type { Rule, SimTime, Snapshot } from "@/lib/types";
+import { DAY_END, DAY_START, dayIndex, fmtDateTR, fmtHHMM, weekdayName, weekdayOf } from "@/lib/time";
+import type { SimTime, Snapshot } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface Row {
@@ -41,13 +41,19 @@ function buildDay(snap: Snapshot, ctx: AcademicCtx): Row[] {
     if (o.status === "CLEAN_OK" && hasNote) sub += " · notunuz iletildi";
     rows.push({ from, until, v: manualVisual(o.status), title, sub });
   }
+  // Ders saatinde girilmesi hocanın iznine bağlı (entryWhenAway, opt-in)
+  const entryOk = ctx.user.entryWhenAway === true;
   for (const x of lecs.filter((x) => !x.used)) {
     rows.push({
       from: x.from,
       until: x.until,
-      v: "ok",
+      v: entryOk ? "ok" : "unknown",
       title: `${x.l.start} – ${x.l.end} · ${x.l.course}, ${roomCode(snap, x.l.roomId)}`,
-      sub: plannedIn(x.from, x.until) ? "Derste · temizlik planlandı" : "Derste · oda temizlenebilir",
+      sub: plannedIn(x.from, x.until)
+        ? "Derste · temizlik planlandı"
+        : entryOk
+          ? "Derste · oda temizlenebilir"
+          : "Derste · yokken girilmesine izin vermediniz",
     });
   }
   rows.sort((a, b) => a.from - b.from);
@@ -69,10 +75,36 @@ function lastCleanLabel(snap: Snapshot, t: SimTime): string {
 
 export function AcademicToday({ snap, ctx, savedBanner }: { snap: Snapshot; ctx: AcademicCtx; savedBanner: ReactNode }) {
   const rows = buildDay(snap, ctx);
-  const [vote, setVote] = useState<"up" | "down" | null>(null);
-  // Snapshot'ta kurallar yoksa bölüm gizlenir (sözleşmede Rule alanı Snapshot'a dahil değil).
-  const rules = ((snap as Snapshot & { rules?: Rule[] }).rules ?? []).filter((r) => r.userId === ctx.user.id);
   const last = ctx.room?.lastCleanedAt;
+  // Oy, son temizliğe bağlı: yeni bir temizlik olunca yeniden sorulur.
+  const voteKey = `${ctx.user.id}|${ctx.room?.id ?? ""}|${last ?? ""}`;
+  const [votes, setVotes] = useState<Record<string, "up" | "down">>({});
+  const [sending, setSending] = useState(false);
+  const stored = (snap.feedback ?? []).filter(
+    (f) => f.userId === ctx.user.id && f.roomId === ctx.room?.id && isValidTime(last) && f.ts >= last,
+  );
+  const latestFb = stored.sort((a, b) => b.ts - a.ts)[0];
+  const vote = votes[voteKey] ?? (latestFb ? (latestFb.positive ? "up" : "down") : null);
+  // Yalnızca bugünün haftalık kuralları (kurallar snapshot'ta yoksa bölüm gizli kalır).
+  const wd = weekdayOf(snap.simNow);
+  const rules = (snap.rules ?? []).filter((r) => r.userId === ctx.user.id && r.weekday === wd);
+
+  async function sendVote(k: "up" | "down") {
+    if (!ctx.room || vote || sending) return;
+    setSending(true);
+    const r = await post("/api/feedback", { userId: ctx.user.id, roomId: ctx.room.id, positive: k === "up" });
+    setSending(false);
+    if (r.ok) {
+      setVotes((v) => ({ ...v, [voteKey]: k }));
+      toast.success("Teşekkürler, geri bildiriminiz kaydedildi");
+    } else if (r.status === 404 && !(r.data && typeof r.data === "object" && "error" in r.data)) {
+      // Uç nokta henüz yoksa yerel olarak işaretlenir
+      setVotes((v) => ({ ...v, [voteKey]: k }));
+      toast.success("Teşekkürler, geri bildiriminiz alındı");
+    } else {
+      toast.error(`Geri bildirim gönderilemedi: ${r.error}`);
+    }
+  }
 
   return (
     <>
@@ -100,7 +132,7 @@ export function AcademicToday({ snap, ctx, savedBanner }: { snap: Snapshot; ctx:
             <label key={i} className="flex items-center gap-3 rounded-btn border border-line bg-white px-4 py-3">
               <div className="flex flex-1 flex-col gap-0.5">
                 <span className="text-sm font-semibold">
-                  {weekdayName((r.weekday - 3 + 7) * 1440, true)} {r.start}–{r.end} · Ofis saati
+                  {weekdayName(snap.simNow, true)} {r.start}–{r.end}
                 </span>
                 <span className={cn("text-[13px]", VISUAL.dnd.fg)}>Rahatsız Etmeyin</span>
               </div>
@@ -127,12 +159,11 @@ export function AcademicToday({ snap, ctx, savedBanner }: { snap: Snapshot; ctx:
               type="button"
               aria-label={label}
               aria-pressed={vote === k}
-              onClick={() => {
-                setVote(k);
-                toast.success("Teşekkürler, geri bildiriminiz alındı");
-              }}
+              disabled={vote !== null || sending || !ctx.room}
+              onClick={() => sendVote(k)}
               className={cn(
-                "flex size-11 items-center justify-center rounded-tile border",
+                "flex size-11 items-center justify-center rounded-tile border disabled:cursor-default",
+                vote !== null && vote !== k && "opacity-40",
                 vote === k ? cn("border-transparent", k === "up" ? VISUAL.ok.bg : VISUAL.dnd.bg) : "border-line bg-white",
               )}
             >

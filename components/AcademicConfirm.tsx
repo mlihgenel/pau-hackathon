@@ -20,11 +20,18 @@ export interface ParseItem {
   until: SimTime;
   label?: string;
 }
+export interface ParseNote {
+  text: string;
+  taskType: TaskType | null;
+  urgent: boolean;
+}
 export interface ParseOk {
   ok: true;
   result: ParseResult;
   items: ParseItem[];
   warnings: string[];
+  /** Sunucu hazır not gövdesi verirse /api/status'a aynen gönderilir */
+  note?: ParseNote | null;
 }
 
 const TICKS = ["08", "10", "12", "14", "16", "18"];
@@ -82,7 +89,7 @@ export function AcademicConfirm({
   const today = dayIndex(simNow);
   const day = items.length ? dayIndex(Math.min(...items.map((i) => i.from))) : today;
   const dayLabel = day === today ? "Bugün" : day === today + 1 ? "Yarın" : fmtDateTR(day * 1440);
-  const canConfirm = items.length > 0 || !!result.staff_note;
+  const canConfirm = items.length > 0 || !!result.staff_note || !!parsed.note || result.urgent || result.task_type !== "normal";
 
   return (
     <div className="flex h-full flex-col">

@@ -11,8 +11,9 @@ export async function fetcher<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-export function useSnapshot() {
-  return useSWR<Snapshot>(STATE_KEY, fetcher, {
+/** view="staff": sunucu gerekçe/isim/not/ders ayıklanmış snapshot verir (gizlilik). */
+export function useSnapshot(view?: "staff") {
+  return useSWR<Snapshot>(view ? `${STATE_KEY}?view=${view}` : STATE_KEY, fetcher, {
     refreshInterval: 2000,
     revalidateOnFocus: false,
     keepPreviousData: true,
@@ -23,7 +24,7 @@ export function useSnapshot() {
 
 /** Snapshot'ı hemen yeniden çek (2 sn beklemeden). */
 export function refreshSnapshot() {
-  return globalMutate(STATE_KEY);
+  return globalMutate((key) => typeof key === "string" && key.startsWith(STATE_KEY));
 }
 
 export type PostResult<T> =
