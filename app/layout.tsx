@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { UserBadge } from "@/components/UserBadge";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-ground font-sans text-ink">
         <TooltipProvider delay={150}>{children}</TooltipProvider>
         <Toaster position="top-center" closeButton />
+        <UserBadge />
       </body>
     </html>
   );

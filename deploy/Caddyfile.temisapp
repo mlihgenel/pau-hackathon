@@ -1,11 +1,8 @@
 # /opt/nisaba/Caddyfile'ın SONUNA eklenir (nisaba bloğuna dokunma).
-# Şifre özeti: docker exec nisaba-caddy caddy hash-password --plaintext 'SIFRE'
+# Giriş uygulamanın kendi ekranında (e-posta + şifre); Caddy'de ayrıca şifre yok.
 temisapp.com.tr, www.temisapp.com.tr {
     request_body {
         max_size 1MB
-    }
-    basic_auth {
-        juri <BCRYPT_OZETI>
     }
     reverse_proxy kapikolu-app:3000 {
         transport http {

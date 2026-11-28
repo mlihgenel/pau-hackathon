@@ -218,6 +218,16 @@ GROUP BY u.id
 ORDER BY u.ord;
 `;
 
+/** v2: giriş hesapları (e-posta, rol, scrypt şifre özeti). Hesaplar .env'deki AUTH_USERS'tan tohumlanır. */
+export const SCHEMA_V2 = /* sql */ `
+CREATE TABLE auth_users (
+  email         TEXT PRIMARY KEY CHECK (email = lower(email) AND email LIKE '%_@_%'),
+  role          TEXT NOT NULL CHECK (role IN ('admin', 'juri')),
+  password_hash TEXT NOT NULL CHECK (password_hash LIKE 'scrypt:%'),
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+`;
+
 /** Sırayla uygulanan göçler; dizin+1 = user_version. */
-export const MIGRATIONS: readonly string[] = [SCHEMA_V1];
+export const MIGRATIONS: readonly string[] = [SCHEMA_V1, SCHEMA_V2];
 export const SCHEMA_VERSION = MIGRATIONS.length;

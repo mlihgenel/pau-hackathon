@@ -91,7 +91,7 @@ describe("şema ve göç", () => {
   it("user_version ayarlanır ve migrate idempotent", () => {
     const db = openDb(":memory:");
     expect(userVersion(db)).toBe(SCHEMA_VERSION);
-    expect(SCHEMA_VERSION).toBe(1);
+    expect(SCHEMA_VERSION).toBe(2);
     expect(migrate(db)).toBe(SCHEMA_VERSION);
     expect(migrate(db)).toBe(SCHEMA_VERSION);
     expect(userVersion(db)).toBe(SCHEMA_VERSION);
@@ -102,7 +102,7 @@ describe("şema ve göç", () => {
     const p = join(tmp, "a.db");
     openDb(p).close();
     const db = openDb(p);
-    expect(userVersion(db)).toBe(1);
+    expect(userVersion(db)).toBe(SCHEMA_VERSION);
     expect((db.prepare("PRAGMA journal_mode").get() as { journal_mode: string }).journal_mode).toBe("wal");
     expect((db.prepare("PRAGMA foreign_keys").get() as { foreign_keys: number }).foreign_keys).toBe(1);
     db.close();
@@ -114,7 +114,7 @@ describe("şema ve göç", () => {
       (db.prepare("SELECT name FROM sqlite_master WHERE type = ? AND name NOT LIKE 'sqlite_%'").all(type) as { name: string }[]).map((r) => r.name);
     expect(names("table")).toEqual(expect.arrayContaining([
       "app_meta", "rooms", "users", "user_rooms", "rules", "lectures", "status_overrides", "staff_notes", "room_flags",
-      "tasks", "agent_logs", "agent_actions", "notifications", "feedback",
+      "tasks", "agent_logs", "agent_actions", "notifications", "feedback", "auth_users",
     ]));
     expect(names("view")).toEqual(expect.arrayContaining(["v_room_last_clean", "v_staff_load"]));
     expect(names("index")).toEqual(expect.arrayContaining([
