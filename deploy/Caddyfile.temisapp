@@ -1,6 +1,7 @@
-# /opt/nisaba/Caddyfile'ın SONUNA eklenir (nisaba bloğuna dokunma).
+# KapıKolu — /opt/nisaba/Caddyfile'a deploy/caddy-ekle.sh ile eklenir/güncellenir (nisaba bloğuna dokunulmaz).
 # Giriş uygulamanın kendi ekranında (e-posta + şifre); Caddy'de ayrıca şifre yok.
-temisapp.com.tr, www.temisapp.com.tr {
+# Asıl adres temisapp.com.tr; diğer adresler kalıcı olarak ona yönlenir (giriş çerezi adrese bağlı).
+temisapp.com.tr {
     request_body {
         max_size 1MB
     }
@@ -17,4 +18,9 @@ temisapp.com.tr, www.temisapp.com.tr {
         Referrer-Policy "strict-origin-when-cross-origin"
         -Server
     }
+}
+
+# KAPIKOLU-YONLENDIRME
+www.temisapp.com.tr {
+    redir https://temisapp.com.tr{uri} permanent
 }
