@@ -1,6 +1,6 @@
 "use client";
 import { useId } from "react";
-import { ArrowRight, Loader2, Mic, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, Loader2, Sparkles, Wand2 } from "lucide-react";
 
 export const AYSE_EXAMPLE =
   "Bugün 13'e kadar sınav okuyorum, rahatsız etmeyin. 15'te dersim var, o zaman temizlensin. Kâğıtlara dokunmasınlar.";
@@ -47,14 +47,6 @@ export function NlStatusBox({
         className="h-[76px] w-full resize-none rounded-tile border border-line bg-surface-subtle px-3 py-2.5 text-sm leading-5 text-ink outline-none placeholder:text-subtle focus-visible:border-ink"
       />
       <div className="flex gap-2">
-        <button
-          type="button"
-          aria-label="Sesle yaz (yakında)"
-          aria-disabled="true"
-          className="flex size-12 shrink-0 cursor-default items-center justify-center rounded-tile border border-line bg-white"
-        >
-          <Mic aria-hidden="true" className="size-5" />
-        </button>
         <button
           type="button"
           onClick={onSubmit}

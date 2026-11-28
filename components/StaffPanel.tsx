@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { LayoutGrid, ListChecks, Mic } from "lucide-react";
+import { LayoutGrid, ListChecks } from "lucide-react";
 import { PhoneScreen } from "@/components/PhoneFrame";
 import { TabBar, type TabItem } from "@/components/Primitives";
 import { StaffFloorView } from "@/components/StaffFloorView";
@@ -40,10 +40,9 @@ function useStaffToasts(snap: Snapshot, staffId: string | undefined) {
   }, [snap, staffId]);
 }
 
-const TABS: TabItem<"tasks" | "floor" | "voice">[] = [
+const TABS: TabItem<"tasks" | "floor">[] = [
   { key: "tasks", label: "Görevler", icon: <ListChecks /> },
   { key: "floor", label: "Kat", icon: <LayoutGrid /> },
-  { key: "voice", label: "Sesli komut", icon: <Mic />, disabled: true },
 ];
 
 export function StaffPanel({ snap, staffId }: { snap: Snapshot; staffId?: string }) {
