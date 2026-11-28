@@ -180,3 +180,19 @@
     @apply font-sans;
   }
 }
+/* Mobil: yatay kaydırma olmasın ve iOS Safari form alanına dokununca sayfayı büyütmesin.
+   Safari, yazı boyutu 16 px'ten küçük input/select/textarea odaklanınca yakınlaştırır; sonra
+   kullanıcı sayfayı yana kaydırmak zorunda kalır. Katmansız kural Tailwind yardımcılarını geçer. */
+html,
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
