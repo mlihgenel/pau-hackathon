@@ -66,7 +66,7 @@ function LogEntry({ log, snap, highlight, boxed }: { log: AgentLogT; snap: Snaps
       </div>
       {log.summary && <p className="text-sm leading-[21px]">{log.summary}</p>}
       {log.actions.length > 0 && (
-        <code className="font-mono text-xs leading-[18px] text-subtle-strong" title={log.actions.map((a) => a.result).join("\n")}>
+        <code className="break-words font-mono text-xs leading-[18px] text-subtle-strong" title={log.actions.map((a) => a.result).join("\n")}>
           {log.actions.map((a) => formatCall(a, snap)).join(" · ")}
         </code>
       )}
@@ -118,9 +118,9 @@ export function AgentLog({ snap, limit, boxed }: { snap: Snapshot; limit?: numbe
 /** Başlık + "canlı" noktası */
 export function AgentLogHeader({ live = "canlı", small }: { live?: string; small?: boolean }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <h2 className={cn("font-display font-bold", small ? "text-lg" : "text-xl")}>Ajan Günlüğü</h2>
-      <span className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-ok-fg">
+      <span className="ml-auto flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ok-fg">
         <span aria-hidden="true" className="size-2 rounded-full bg-ok-dot" />
         {live}
       </span>

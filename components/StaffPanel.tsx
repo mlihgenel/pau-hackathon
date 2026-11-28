@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { LayoutGrid, ListChecks } from "lucide-react";
-import { PhoneScreen } from "@/components/PhoneFrame";
-import { TabBar, type TabItem } from "@/components/Primitives";
+import { Logo, TabBar, type TabItem } from "@/components/Primitives";
 import { StaffFloorView } from "@/components/StaffFloorView";
 import { StaffReplannedView, type Replan } from "@/components/StaffReplannedView";
 import { StaffTaskView, type TaskAction } from "@/components/StaffTaskView";
@@ -11,6 +10,7 @@ import { StaffTasksView, myOpenTasks, notifLine } from "@/components/StaffTasksV
 import { post, roomCode, usersByRole } from "@/lib/client";
 import { fmtHHMM } from "@/lib/time";
 import type { Notification, Snapshot } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 export type StaffView = "tasks" | "task" | "replanned" | "floor";
 
@@ -45,7 +45,13 @@ const TABS: TabItem<"tasks" | "floor">[] = [
   { key: "floor", label: "Kat", icon: <LayoutGrid /> },
 ];
 
-export function StaffPanel({ snap, staffId }: { snap: Snapshot; staffId?: string }) {
+/**
+ * Personel paneli. Kök bir CSS container'dır: verilen genişliğe göre uyum sağlar.
+ * < 672 px (ör. /demo telefon çerçevesi): telefon düzeni + alt menü.
+ * ≥ 672 px: üst çubukta menü; ≥ 896 px: iki sütunlu web düzeni (içerik en çok 1200 px).
+ * `picker` (isteğe bağlı): dar düzende en üstte şerit, geniş düzende üst çubuğun sağında.
+ */
+export function StaffPanel({ snap, staffId, picker }: { snap: Snapshot; staffId?: string; picker?: ReactNode }) {
   const staff = usersByRole(snap, "staff");
   const me = staff.find((u) => u.id === staffId) ?? staff[0];
 
@@ -114,38 +120,79 @@ export function StaffPanel({ snap, staffId }: { snap: Snapshot; staffId?: string
     }
   }
 
-  const tabBar = (
-    <TabBar
-      items={TABS}
-      active={effective === "floor" ? "floor" : "tasks"}
-      onSelect={(k) => setView(k === "floor" ? "floor" : "tasks")}
-    />
-  );
+  const activeTab = effective === "floor" ? "floor" : "tasks";
+  const select = (k: "tasks" | "floor") => setView(k === "floor" ? "floor" : "tasks");
 
+  let body: ReactNode;
   if (effective === "task" && task) {
-    return <StaffTaskView snap={snap} task={task} onBack={() => setView("tasks")} onAction={onAction} />;
+    body = <StaffTaskView snap={snap} task={task} onBack={() => setView("tasks")} onAction={onAction} />;
+  } else {
+    body = (
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-[1_0_auto] flex-col gap-2.5 px-4 pb-2.5 pt-[18px] @2xl:gap-4 @2xl:px-8 @2xl:pb-10 @2xl:pt-8">
+          {effective === "floor" ? (
+            <StaffFloorView snap={snap} me={me} />
+          ) : effective === "replanned" && replan ? (
+            <StaffReplannedView snap={snap} me={me} replan={replan} timedOut={timedOut} onOpen={open} />
+          ) : (
+            <StaffTasksView
+              snap={snap}
+              me={me}
+              notifs={notifs}
+              unread={unread}
+              showNotifs={showNotifs}
+              onBell={() => {
+                setShowNotifs((v) => !v);
+                setSeen((s) => ({ ...s, [me.id]: notifs.map(notifKey) }));
+              }}
+              onOpen={open}
+            />
+          )}
+        </div>
+      </div>
+    );
   }
 
   return (
-    <PhoneScreen footer={tabBar} className="gap-2.5 pb-2.5">
-      {effective === "floor" ? (
-        <StaffFloorView snap={snap} me={me} />
-      ) : effective === "replanned" && replan ? (
-        <StaffReplannedView snap={snap} me={me} replan={replan} timedOut={timedOut} onOpen={open} />
-      ) : (
-        <StaffTasksView
-          snap={snap}
-          me={me}
-          notifs={notifs}
-          unread={unread}
-          showNotifs={showNotifs}
-          onBell={() => {
-            setShowNotifs((v) => !v);
-            setSeen((s) => ({ ...s, [me.id]: notifs.map(notifKey) }));
-          }}
-          onOpen={open}
-        />
-      )}
-    </PhoneScreen>
+    <div className="@container h-full min-h-0">
+      <div className="flex h-full min-h-0 flex-col">
+        {/* Üst çubuk: dar düzende yalnızca seçici (varsa); geniş düzende logo + menü + seçici */}
+        <header className={cn("shrink-0 border-b border-line bg-white pt-[env(safe-area-inset-top)]", !picker && "hidden @2xl:block")}>
+          <div className="mx-auto flex w-full max-w-[1200px] items-center gap-2 p-1.5 @2xl:h-16 @2xl:gap-5 @2xl:px-8 @2xl:py-0">
+            <div className="hidden shrink-0 items-center gap-2 @2xl:flex">
+              <Logo size={22} />
+              <span className="font-display text-lg font-bold">TEMİS</span>
+              <span className="hidden text-sm text-subtle @4xl:inline">Personel</span>
+            </div>
+            <nav aria-label="Ana menü" className="hidden gap-1 @2xl:flex">
+              {TABS.map(({ key, label, icon }) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-current={activeTab === key ? "page" : undefined}
+                  onClick={() => select(key)}
+                  className={cn(
+                    "flex h-10 items-center gap-2 rounded-lg px-3 text-sm [&_svg]:size-[18px]",
+                    activeTab === key ? "bg-ground font-semibold text-ink" : "font-medium text-subtle hover:bg-surface-subtle",
+                  )}
+                >
+                  <span aria-hidden="true">{icon}</span>
+                  {label}
+                </button>
+              ))}
+            </nav>
+            {picker && <div className="min-w-0 flex-1 @2xl:ml-auto @2xl:flex-none">{picker}</div>}
+          </div>
+        </header>
+
+        {body}
+
+        {effective !== "task" && (
+          <div className="shrink-0 bg-white @2xl:hidden">
+            <TabBar items={TABS} active={activeTab} onSelect={select} />
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

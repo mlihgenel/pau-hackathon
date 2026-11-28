@@ -23,14 +23,14 @@ export function NlStatusBox({
   return (
     <div className="flex flex-col gap-2.5 rounded-card border-[1.5px] border-ink bg-white p-4">
       <div className="flex items-center gap-2">
-        <label htmlFor={id} className="flex flex-1 items-center gap-2 text-[15px] font-semibold">
+        <label htmlFor={id} className="flex min-w-0 flex-1 items-center gap-2 text-[15px] font-semibold">
           <Sparkles aria-hidden="true" className="size-[18px] text-active-fg" />
           Düz Türkçe anlatın
         </label>
         <button
           type="button"
           onClick={() => onText(AYSE_EXAMPLE)}
-          className="flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-subtle hover:bg-ground"
+          className="-my-1.5 flex h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-subtle hover:bg-ground"
         >
           <Wand2 aria-hidden="true" className="size-3.5" /> Örnek
         </button>
@@ -44,7 +44,7 @@ export function NlStatusBox({
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim()) onSubmit();
         }}
         placeholder="Örn: Bugün 13'e kadar sınav okuyorum, rahatsız etmeyin. 15'te dersim var, o zaman temizlensin."
-        className="h-[76px] w-full resize-none rounded-tile border border-line bg-surface-subtle px-3 py-2.5 text-sm leading-5 text-ink outline-none placeholder:text-subtle focus-visible:border-ink"
+        className="h-[76px] w-full resize-none @min-[900px]:h-[132px] rounded-tile border border-line bg-surface-subtle px-3 py-2.5 text-sm leading-5 text-ink outline-none placeholder:text-subtle focus-visible:border-ink"
       />
       <div className="flex gap-2">
         <button

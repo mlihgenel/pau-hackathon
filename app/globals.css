@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* KapıKolu tasarım tokenları (design/tokens.json). shadcn'in "muted"/"border" adlarıyla
+/* TEMİS tasarım tokenları (design/tokens.json). shadcn'in "muted"/"border" adlarıyla
    çakışmasın diye: muted → subtle, border → line. */
 @theme {
   --color-ink: #111418;

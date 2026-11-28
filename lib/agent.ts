@@ -27,7 +27,7 @@ export const MAX_ITERATIONS = 3;
 export const RUN_LIMITS: Readonly<Record<string, number>> = { notify: 3, flag_admin: 2, defer: 2, cancel_task: 2 };
 export const SAFETY_NET_NOTE = "Güvenlik ağı: yedek algoritma boşta kalan işi atadı";
 
-export const AGENT_SYSTEM = `Sen KapıKolu'nun Temizlik Koordinatör Ajanısın. Bir fakülte binasında temizlik personeline görev dağıtıyorsun.
+export const AGENT_SYSTEM = `Sen TEMİS'nun Temizlik Koordinatör Ajanısın. Bir fakülte binasında temizlik personeline görev dağıtıyorsun.
 Her çalıştırmada binanın anlık durumu JSON olarak verilir: personel, temizlenmesi gereken aday odalar
 (skor, zaman penceresi ve notlarla), açık görevler, gecikmiş ofisler ve son olaylar.
 

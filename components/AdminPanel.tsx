@@ -77,7 +77,7 @@ function ClassroomWindows({ snap, className }: { snap: Snapshot; className?: str
   const rows = snap.classroomWindows ?? [];
   if (rows.length === 0) return null;
   return (
-    <section className={cn("flex flex-col gap-3 rounded-2xl border border-line bg-white p-5", className)}>
+    <section className={cn("flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:p-5", className)}>
       <h2 className="font-display text-lg font-bold">Sınıfların bugünkü boş pencereleri</h2>
       <ul className="flex flex-col gap-1.5 text-sm">
         {rows.map((r) => (
@@ -95,38 +95,41 @@ function ClassroomWindows({ snap, className }: { snap: Snapshot; className?: str
   );
 }
 
-/** /demo içindeki sıkıştırılmış yönetici görünümü */
+/**
+ * /demo içindeki sıkıştırılmış yönetici görünümü. Bulunduğu kutunun yüksekliğini doldurur (h-full).
+ * Kapsayıcı sorgusu: geniş (≥ 880 px) iki sütun, günlük kendi içinde kayar; dar tek sütun, kart kayar.
+ */
 export function AdminPanelCompact({ snap }: { snap: Snapshot }) {
   const k = useKpis(snap);
   const summary = useSummary(snap.simNow);
   return (
-    <div className="flex h-[860px] min-w-0 flex-col gap-4 rounded-[20px] bg-white p-5">
-      <div className="grid grid-cols-4 gap-2.5">
-        <KpiCard compact label="Kapsama" value={`%${k.cov}`} />
-        <KpiCard compact label="Sürüyor" value={k.running} />
-        <KpiCard compact label="Boşa ziyaret" value={k.m.occupiedToday} />
-        <KpiCard compact label="Geciken (3+ gün)" value={k.m.overdueOffices} valueClass={k.m.overdueOffices ? "text-dnd-fg" : undefined} />
-      </div>
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-5">
-        <div className="flex min-h-0 flex-col gap-3">
-          <AgentLogHeader small live="2 sn'de bir güncellenir" />
-          <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-            <AgentLog snap={snap} boxed />
+    <div className="@container h-full min-w-0 overflow-hidden rounded-[20px] bg-white">
+      <div className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain p-4 @min-[880px]:overflow-hidden @min-[880px]:p-5">
+        <div className="grid grid-cols-2 gap-2.5 @min-[520px]:grid-cols-4">
+          <KpiCard compact label="Kapsama" value={`%${k.cov}`} />
+          <KpiCard compact label="Sürüyor" value={k.running} />
+          <KpiCard compact label="Boşa ziyaret" value={k.m.occupiedToday} />
+          <KpiCard compact label="Geciken (3+ gün)" value={k.m.overdueOffices} valueClass={k.m.overdueOffices ? "text-dnd-fg" : undefined} />
+        </div>
+        <div className="grid gap-5 @min-[880px]:min-h-0 @min-[880px]:flex-1 @min-[880px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="order-3 flex min-h-0 min-w-0 flex-col gap-3 @min-[880px]:order-none">
+            <AgentLogHeader small live="2 sn'de bir güncellenir" />
+            <div className="max-h-[460px] min-h-0 overflow-y-auto overscroll-contain pr-1 @min-[880px]:max-h-none @min-[880px]:flex-1 max-xl:@min-[880px]:max-h-[640px]">
+              <AgentLog snap={snap} boxed />
+            </div>
+          </div>
+          <div className="contents @min-[880px]:flex @min-[880px]:min-h-0 @min-[880px]:min-w-0 @min-[880px]:flex-col @min-[880px]:gap-4 @min-[880px]:overflow-y-auto @min-[880px]:overscroll-contain @min-[880px]:pr-1">
+            <section className="order-1 flex min-w-0 flex-col gap-2 @min-[880px]:order-none">
+              <h2 className="font-display text-lg font-bold">Canlı kat planı</h2>
+              <Legend className="text-[11px]" />
+              <FloorGrid snap={snap} audience="admin" minTile={80} size="mini" />
+            </section>
+            <AdminNotifs snap={snap} limit={3} className="order-2 @min-[880px]:order-none" />
+            <SummaryCard s={summary} showButton className="order-4 p-4 @min-[880px]:order-none" />
           </div>
         </div>
-        <div className="flex min-h-0 flex-col gap-4 overflow-y-auto pr-1">
-          <section className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold">Canlı kat planı</h2>
-            </div>
-            <Legend className="text-[11px]" />
-            <FloorGrid snap={snap} audience="admin" minTile={78} size="mini" />
-          </section>
-          <AdminNotifs snap={snap} limit={3} />
-          <SummaryCard s={summary} showButton className="p-4" />
-        </div>
+        <FlowStrip />
       </div>
-      <FlowStrip />
     </div>
   );
 }
@@ -136,22 +139,25 @@ export function AdminPanel({ snap }: { snap: Snapshot }) {
   const k = useKpis(snap);
   const summary = useSummary(snap.simNow);
   return (
-    <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-5">
+    <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-4 sm:gap-5">
       <header className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <div className="flex items-center gap-2.5">
-          <Logo size={28} />
-          <span className="font-display text-[22px] font-bold">KapıKolu</span>
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <Logo size={28} className="shrink-0" />
+          <div className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-5">
+            <span className="font-display text-[22px] font-bold leading-7">TEMİS</span>
+            <span className="truncate text-[13px] text-subtle sm:text-[15px]">
+              Yönetici paneli<span className="max-sm:hidden"> · canlı görünüm</span>
+            </span>
+          </div>
         </div>
-        <span className="text-[15px] text-subtle">Yönetici paneli · canlı görünüm</span>
-        <div className="flex-1" />
-        <span className="flex h-11 items-center gap-2 rounded-[10px] border border-line bg-white px-3 text-sm font-semibold">
+        <span className="flex h-11 shrink-0 items-center gap-2 rounded-[10px] border border-line bg-white px-3 text-sm font-semibold">
           <Clock aria-hidden="true" className="size-[18px]" />
           {weekdayName(snap.simNow, true)} · {fmtHHMM(snap.simNow)}
         </span>
-        <SummaryButton s={summary} />
+        <SummaryButton s={summary} className="justify-center max-sm:w-full" />
       </header>
 
-      <section aria-label="Göstergeler" className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+      <section aria-label="Göstergeler" className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <KpiCard
           label="Kapsama (bugün)"
           value={`%${k.cov}`}
@@ -176,9 +182,9 @@ export function AdminPanel({ snap }: { snap: Snapshot }) {
         />
       </section>
 
-      <div className="flex flex-wrap items-start gap-5">
-        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
-          <section className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5">
+      <div className="flex flex-wrap items-start gap-4 sm:gap-5">
+        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4 sm:gap-5">
+          <section className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <h2 className="font-display text-xl font-bold">Canlı kat planı</h2>
               <div className="flex-1" />
@@ -186,13 +192,13 @@ export function AdminPanel({ snap }: { snap: Snapshot }) {
             </div>
             <FloorGrid snap={snap} audience="admin" />
           </section>
-          <div className="flex flex-wrap gap-5">
-            <SummaryCard s={summary} className="flex-[3_1_360px]" />
-            <StaffLoad snap={snap} className="flex-[2_1_260px]" />
+          <div className="flex flex-wrap gap-4 sm:gap-5">
+            <SummaryCard s={summary} className="min-w-0 flex-[3_1_320px] max-sm:p-4" />
+            <StaffLoad snap={snap} className="min-w-0 flex-[2_1_260px] max-sm:p-4" />
           </div>
           <ClassroomWindows snap={snap} />
         </div>
-        <section className="flex min-w-0 flex-[1_1_380px] flex-col gap-1 rounded-2xl border border-line bg-white p-5">
+        <section className="flex min-w-0 flex-[1_1_380px] flex-col gap-1 rounded-2xl border border-line bg-white p-4 sm:p-5">
           <AdminNotifs snap={snap} className="mb-3" />
           <div className="mb-2">
             <AgentLogHeader />

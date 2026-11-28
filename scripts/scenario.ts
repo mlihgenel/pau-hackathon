@@ -193,7 +193,7 @@ function preflight() {
 // ---------------------------------------------------------------- senaryo
 
 async function main() {
-  console.log(`KapıKolu senaryo — mod: ${USE_LLM ? "LLM" : "greedy"}${USE_LLM && !llmConfigured() ? " (ANTHROPIC_API_KEY yok → yedek)" : ""}`);
+  console.log(`TEMİS senaryo — mod: ${USE_LLM ? "LLM" : "greedy"}${USE_LLM && !llmConfigured() ? " (ANTHROPIC_API_KEY yok → yedek)" : ""}`);
   await preflight();
 
   // 0. Sıfırla

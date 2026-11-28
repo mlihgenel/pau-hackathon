@@ -99,10 +99,10 @@ export function StaffTasksView({
 
   return (
     <>
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-0.5">
-          <span className="font-display text-2xl font-bold">Merhaba {shortName(me.name)}</span>
-          <span className="text-[13px] text-subtle">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="truncate font-display text-2xl font-bold @2xl:text-[28px] @2xl:leading-9">Merhaba {shortName(me.name)}</span>
+          <span className="text-[13px] text-subtle @2xl:text-sm">
             {me.floor ? `Kat ${me.floor} · ` : ""}
             {weekdayName(snap.simNow, true)} {fmtHHMM(snap.simNow)}
           </span>
@@ -112,7 +112,7 @@ export function StaffTasksView({
           onClick={onBell}
           aria-expanded={showNotifs}
           aria-label={unread ? `Bildirimler, ${unread} yeni` : "Bildirimler"}
-          className="relative flex size-12 items-center justify-center rounded-btn border border-line bg-white"
+          className="relative flex size-12 shrink-0 items-center justify-center rounded-btn border border-line bg-white hover:bg-surface-subtle"
         >
           <Bell aria-hidden="true" className="size-[22px]" />
           {unread > 0 && <span className="absolute right-[11px] top-2.5 size-[9px] rounded-full border-2 border-white bg-dnd-dot" />}
@@ -120,96 +120,121 @@ export function StaffTasksView({
       </div>
 
       {showNotifs ? (
-        <ul className="flex flex-col gap-1.5 rounded-btn border border-line bg-white p-2">
+        <ul aria-label="Bildirimler" className="flex flex-col gap-1.5 rounded-btn border border-line bg-white p-2">
           {notifs.length === 0 && <li className="p-2 text-sm text-subtle">Bildirim yok.</li>}
           {notifs.slice(0, 8).map((n) => (
-            <li key={n.id} className={cn("flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm", n.kind === "room_cleaned" && VISUAL.ok.pill)}>
+            <li
+              key={n.id}
+              className={cn("flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm", n.kind === "room_cleaned" && VISUAL.ok.pill)}
+            >
               <span className="w-11 shrink-0 font-display font-semibold tabular-nums text-subtle">{fmtHHMM(n.ts)}</span>
               {n.kind === "room_cleaned" && <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} />}
-              <span className="min-w-0">{notifLine(snap, n)}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{notifLine(snap, n)}</span>
             </li>
           ))}
         </ul>
       ) : (
         latest &&
         dayIndex(latest.ts) === dayIndex(snap.simNow) && (
-          <Banner tone={latest.kind === "room_cleaned" ? "ok" : "active"} icon={latest.kind === "room_cleaned" ? Check : Bell}>
+          <Banner
+            tone={latest.kind === "room_cleaned" ? "ok" : "active"}
+            icon={latest.kind === "room_cleaned" ? Check : Bell}
+            className="[overflow-wrap:anywhere]"
+          >
             {notifLine(snap, latest)}
           </Banner>
         )
       )}
 
-      <SectionLabel className="mt-0.5">Şimdi</SectionLabel>
-      {now && room ? (
-        <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-white p-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-4xl font-bold leading-10">{room.code}</span>
-              <span className="text-sm text-subtle">{ROOM_TYPE_LABEL[room.type]}</span>
+      {/* Dar: tek sütun. Geniş (≥ 896 px): solda ŞİMDİ, sağda SONRA + ARKADAŞLAR */}
+      <div className="grid grid-cols-1 gap-2.5 @4xl:grid-cols-[minmax(0,1.45fr)_minmax(300px,1fr)] @4xl:items-start @4xl:gap-8">
+        <section className="flex min-w-0 flex-col gap-2.5 @2xl:gap-3">
+          <SectionLabel className="mt-0.5">Şimdi</SectionLabel>
+          {now && room ? (
+            <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-white p-4 @2xl:gap-4 @2xl:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex min-w-0 items-baseline gap-2">
+                  <span className="font-display text-4xl font-bold leading-10 @2xl:text-5xl @2xl:leading-[56px]">{room.code}</span>
+                  <span className="text-sm text-subtle">{ROOM_TYPE_LABEL[room.type]}</span>
+                </div>
+                {now.status === "in_progress" ? (
+                  <StatusPill v="active">Temizleniyor</StatusPill>
+                ) : (
+                  taskWindow(now) && <StatusPill v="ok">{taskWindow(now)}</StatusPill>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-medium @2xl:text-[15px]">
+                <span className="flex items-center gap-1.5">
+                  <Clock aria-hidden="true" className="size-[18px] text-subtle" />~{TASK_MIN[now.taskType] ?? 20} dk
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Brush aria-hidden="true" className="size-[18px] text-subtle" />
+                  {TASK_TYPE_LABEL[now.taskType]} temizlik
+                </span>
+              </div>
+              {now.instructions && (
+                <div
+                  className={cn(
+                    "flex items-start gap-2 rounded-tile px-3 py-2.5 text-sm font-semibold @2xl:text-[15px]",
+                    VISUAL.unknown.pill,
+                  )}
+                >
+                  <MessageSquare aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{now.instructions}</span>
+                </div>
+              )}
+              {now.reason && <AiReason className="[overflow-wrap:anywhere]">{now.reason}</AiReason>}
+              <button
+                type="button"
+                onClick={() => onOpen(now.id)}
+                className="flex h-14 items-center justify-center gap-2 rounded-btn bg-ink text-[17px] font-semibold text-white hover:bg-ink/90"
+              >
+                Göreve git <ArrowRight aria-hidden="true" className="size-5" />
+              </button>
             </div>
-            {now.status === "in_progress" ? (
-              <StatusPill v="active">Temizleniyor</StatusPill>
-            ) : (
-              taskWindow(now) && <StatusPill v="ok">{taskWindow(now)}</StatusPill>
-            )}
-          </div>
-          <div className="flex gap-4 text-sm font-medium">
-            <span className="flex items-center gap-1.5">
-              <Clock aria-hidden="true" className="size-[18px] text-subtle" />~{TASK_MIN[now.taskType] ?? 20} dk
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Brush aria-hidden="true" className="size-[18px] text-subtle" />
-              {TASK_TYPE_LABEL[now.taskType]} temizlik
-            </span>
-          </div>
-          {now.instructions && (
-            <div className={cn("flex items-start gap-2 rounded-tile px-3 py-2.5 text-sm font-semibold", VISUAL.unknown.pill)}>
-              <MessageSquare aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              {now.instructions}
+          ) : (
+            <div className="rounded-[20px] border border-dashed border-line-strong bg-white p-5 text-center text-sm leading-5 text-subtle">
+              Şu an uygun oda yok. Ajan yeni bir pencere açılınca haber verecek.
             </div>
           )}
-          {now.reason && <AiReason>{now.reason}</AiReason>}
-          <button
-            type="button"
-            onClick={() => onOpen(now.id)}
-            className="flex h-14 items-center justify-center gap-2 rounded-btn bg-ink text-[17px] font-semibold text-white"
-          >
-            Göreve git <ArrowRight aria-hidden="true" className="size-5" />
-          </button>
-        </div>
-      ) : (
-        <div className="rounded-[20px] border border-dashed border-line-strong bg-white p-5 text-center text-sm leading-5 text-subtle">
-          Şu an uygun oda yok. Ajan yeni bir pencere açılınca haber verecek.
-        </div>
-      )}
+        </section>
 
-      {later.length > 0 && (
-        <>
-          <SectionLabel className="mt-0.5">Sonra</SectionLabel>
-          <div className="flex flex-col gap-2">
-            {later.map((t) => {
-              const r = roomById(snap, t.roomId);
-              return (
-                <TaskRow
-                  key={t.id}
-                  code={r?.code ?? t.roomId}
-                  dot={availabilityVisual(r?.availability?.status)}
-                  meta={taskMeta(snap, t)}
-                  right={taskWindow(t) ?? ""}
-                  onClick={() => onOpen(t.id)}
-                />
-              );
-            })}
-          </div>
-        </>
-      )}
+        <aside className="flex min-w-0 flex-col gap-2.5 @2xl:gap-3">
+          {later.length === 0 && (
+            <div className="hidden flex-col gap-3 @4xl:flex">
+              <SectionLabel className="mt-0.5">Sonra</SectionLabel>
+              <p className="rounded-btn border border-dashed border-line-strong px-3.5 py-4 text-sm text-subtle">Sırada başka görev yok.</p>
+            </div>
+          )}
+          {later.length > 0 && (
+            <>
+              <SectionLabel className="mt-0.5">Sonra</SectionLabel>
+              <div className="flex flex-col gap-2">
+                {later.map((t) => {
+                  const r = roomById(snap, t.roomId);
+                  return (
+                    <TaskRow
+                      key={t.id}
+                      code={r?.code ?? t.roomId}
+                      dot={availabilityVisual(r?.availability?.status)}
+                      meta={taskMeta(snap, t)}
+                      right={taskWindow(t) ?? ""}
+                      onClick={() => onOpen(t.id)}
+                    />
+                  );
+                })}
+              </div>
+            </>
+          )}
 
-      {(snap.team ?? []).some((m) => m.staffId !== me.id) && (
-        <>
-          <SectionLabel className="mt-0.5">Arkadaşlar</SectionLabel>
-          <TeamStrip snap={snap} selfId={me.id} />
-        </>
-      )}
+          {(snap.team ?? []).some((m) => m.staffId !== me.id) && (
+            <>
+              <SectionLabel className="mt-0.5">Arkadaşlar</SectionLabel>
+              <TeamStrip snap={snap} selfId={me.id} />
+            </>
+          )}
+        </aside>
+      </div>
     </>
   );
 }

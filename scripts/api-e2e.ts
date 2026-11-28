@@ -793,7 +793,7 @@ async function main() {
     console.error(`Sunucuya ulaşılamadı: ${BASE} (${ping.status}) ${ping.text?.slice(0, 200)}`);
     process.exit(2);
   }
-  console.log(`KapıKolu API e2e → ${BASE}`);
+  console.log(`TEMİS API e2e → ${BASE}`);
   for (const g of [groupA, groupB, groupC, groupD, groupE, groupF, groupG, groupH]) {
     try {
       await g();

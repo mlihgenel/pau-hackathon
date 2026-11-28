@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,8 +18,13 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "KapıKolu",
-  description: "KapıKolu: akademisyen ofisleri için gizliliğe saygılı temizlik koordinasyonu",
+  title: "TEMİS · Temizlik İzin Sistemi",
+  description: "TEMİS: akademisyen ofisleri için gizliliğe saygılı temizlik koordinasyonu",
+};
+
+/** Çentikli telefonlarda env(safe-area-inset-*) dolgusu için */
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

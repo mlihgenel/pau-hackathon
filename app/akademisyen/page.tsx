@@ -1,18 +1,14 @@
-"use client";
-import { AcademicPanel } from "@/components/AcademicPanel";
-import { SnapshotGate } from "@/components/SnapshotGate";
-import { useSnapshot } from "@/lib/client";
+import type { Viewport } from "next";
+import { AcademicStandalone } from "@/components/AcademicPanel";
 
-/** Tek başına mobil rota: tam ekran (en fazla 390 px genişlik, telefon yüksekliği) */
+/** Çentikli telefonlarda tam ekran: güvenli alan boşlukları env(safe-area-inset-*) ile verilir. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+/** Tek başına rota: telefonda tam ekran mobil düzen, masaüstünde tam genişlik web düzeni (panel kapsayıcı sorgusuyla uyum sağlar). */
 export default function AkademisyenPage() {
-  const { data: snap, error } = useSnapshot();
-  return (
-    <main className="flex min-h-dvh justify-center bg-ground">
-      <div className="flex h-dvh w-full max-w-[430px] flex-col">
-        <SnapshotGate snap={snap} error={error}>
-          {(s) => <AcademicPanel snap={s} />}
-        </SnapshotGate>
-      </div>
-    </main>
-  );
+  return <AcademicStandalone />;
 }

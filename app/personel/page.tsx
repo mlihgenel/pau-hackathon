@@ -5,36 +5,44 @@ import { StaffPanel } from "@/components/StaffPanel";
 import { shortName, useSnapshot, usersByRole } from "@/lib/client";
 import { cn } from "@/lib/utils";
 
-/** Tek başına mobil rota. Üstte küçük personel seçici (giriş yok, demo). */
+/**
+ * Personel rotası (giriş yok, demo). Telefonda tam ekran (dvh), masaüstünde tam genişlik web düzeni.
+ * Personel seçici panelin üst çubuğuna verilir: dar düzende tam genişlik şerit, geniş düzende segmentli kontrol.
+ */
 export default function PersonelPage() {
   const { data: snap, error } = useSnapshot("staff");
   const [staffId, setStaffId] = useState<string | undefined>(undefined);
   const staff = usersByRole(snap, "staff");
   const sel = staff.find((u) => u.id === staffId) ?? staff[0];
-  return (
-    <main className="flex min-h-dvh justify-center bg-ground">
-      <div className="flex h-dvh w-full max-w-[430px] flex-col">
-        {staff.length > 1 && (
-          <div role="group" aria-label="Personel seç" className="flex shrink-0 gap-1 border-b border-line bg-white p-1.5">
-            {staff.map((u) => (
-              <button
-                key={u.id}
-                type="button"
-                aria-pressed={sel?.id === u.id}
-                onClick={() => setStaffId(u.id)}
-                className={cn("h-11 flex-1 rounded-lg text-sm", sel?.id === u.id ? "bg-ink font-bold text-white" : "font-medium text-subtle-strong")}
-              >
-                {shortName(u.name)}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="min-h-0 flex-1">
-          <SnapshotGate snap={snap} error={error}>
-            {(s) => <StaffPanel snap={s} staffId={sel?.id} />}
-          </SnapshotGate>
-        </div>
+
+  const picker =
+    staff.length > 1 ? (
+      <div role="group" aria-label="Personel seç" className="flex w-full gap-1 @2xl:w-auto @2xl:rounded-tile @2xl:bg-line @2xl:p-1">
+        {staff.map((u) => {
+          const on = sel?.id === u.id;
+          return (
+            <button
+              key={u.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setStaffId(u.id)}
+              className={cn(
+                "h-11 min-w-0 flex-1 truncate rounded-lg px-3 text-sm @2xl:h-9 @2xl:flex-none @2xl:rounded-[9px] @2xl:px-4",
+                on ? "bg-ink font-bold text-white @2xl:bg-white @2xl:text-ink @2xl:shadow-sm" : "font-medium text-subtle-strong",
+              )}
+            >
+              {shortName(u.name)}
+            </button>
+          );
+        })}
       </div>
+    ) : undefined;
+
+  return (
+    <main className="h-dvh overflow-hidden bg-ground">
+      <SnapshotGate snap={snap} error={error} className="mx-auto max-w-[1200px]">
+        {(s) => <StaffPanel snap={s} staffId={sel?.id} picker={picker} />}
+      </SnapshotGate>
     </main>
   );
 }

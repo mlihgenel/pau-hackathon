@@ -32,14 +32,14 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ground-demo px-4 text-ink">
-      <form onSubmit={submit} className="flex w-full max-w-[380px] flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-sm">
+    <main className="flex min-h-dvh items-center justify-center bg-ground-demo px-4 py-8 text-ink">
+      <form onSubmit={submit} className="flex w-full max-w-[380px] flex-col gap-4 rounded-card border border-line bg-white p-5 shadow-sm sm:p-6">
         <div className="flex items-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-tile bg-ink text-white">
             <DoorOpen aria-hidden="true" className="size-6" />
           </span>
           <div className="flex flex-col">
-            <span className="font-display text-[22px] font-bold leading-tight">KapıKolu</span>
+            <span className="font-display text-[22px] font-bold leading-tight">TEMİS</span>
             <span className="text-[13px] text-subtle">Kampüs temizlik koordinasyonu</span>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function LoginPage() {
           />
         </label>
         {error && (
-          <p role="alert" className="rounded-tile bg-red-50 px-3 py-2 text-[13px] font-medium text-red-700">
+          <p role="alert" className="rounded-tile bg-dnd-bg px-3 py-2 text-[13px] font-medium text-dnd-fg">
             {error}
           </p>
         )}

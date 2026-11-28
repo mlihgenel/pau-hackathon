@@ -24,13 +24,13 @@ export function TeamStrip({ snap, selfId }: { snap: Snapshot; selfId?: string })
         <span
           key={m.staffId}
           className={cn(
-            "flex items-center gap-2 rounded-full py-2 pl-2 pr-3 text-[13px] font-semibold",
+            "flex min-w-0 max-w-full items-center gap-2 rounded-full py-2 pl-2 pr-3 text-[13px] font-semibold",
             m.status === "idle" ? VISUAL.skip.pill : VISUAL.active.pill,
             m.status === "in_progress" && "ring-1 ring-active-dot",
           )}
         >
           <Avatar text={shortName(m.name)[0] ?? "?"} className={m.status === "idle" ? "bg-skip-fg" : undefined} />
-          {teamText(m)}
+          <span className="min-w-0 truncate">{teamText(m)}</span>
         </span>
       ))}
     </div>

@@ -113,90 +113,100 @@ export function AcademicConfirm({
   const canConfirm = unanswered === 0 && (allItems.length > 0 || !!result.staff_note) || !!parsed.note || result.urgent || result.task_type !== "normal";
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex shrink-0 items-center gap-2 px-3 pb-1.5 pt-3.5">
-        <button type="button" aria-label="Geri" onClick={onBack} className="flex size-11 items-center justify-center rounded-tile hover:bg-white">
+    // Geniş kapsayıcıda (≥ 900 px) iki sütun: solda mesaj + "Şunu anladım", sağda sabit eylem kartı.
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex shrink-0 items-center gap-2 px-3 pb-1.5 pt-3.5 @min-[720px]:px-[max(1.5rem,calc((100%_-_640px)/2))] @min-[720px]:pt-6 @min-[900px]:px-[max(2rem,calc((100%_-_1136px)/2))]">
+        <button
+          type="button"
+          aria-label="Geri"
+          onClick={onBack}
+          className="flex size-11 shrink-0 items-center justify-center rounded-tile hover:bg-white @min-[720px]:-ml-3"
+        >
           <ChevronLeft aria-hidden="true" className="size-[22px]" />
         </button>
         <span className="font-display text-[19px] font-bold">Durumu onayla</span>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-4 pb-4 pt-1">
-        <div className="max-w-[300px] self-end rounded-[18px_18px_4px_18px] bg-ink px-3.5 py-3 text-sm leading-5 text-white">{text}</div>
-
-        <div className="flex flex-col gap-3.5 rounded-card border border-line bg-white p-4">
-          <div className="flex items-center gap-2">
-            <Sparkles aria-hidden="true" className="size-[18px] text-active-fg" />
-            <span className="text-[15px] font-bold">Şunu anladım</span>
-            <span className="ml-auto text-xs text-subtle">
-              {dayLabel} · {weekdayName(day * 1440, true)}
-            </span>
+      <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-4 pb-4 pt-1 @min-[720px]:px-[max(1.5rem,calc((100%_-_640px)/2))] @min-[720px]:pb-10 @min-[900px]:grid @min-[900px]:grid-cols-[minmax(0,1fr)_340px] @min-[900px]:content-start @min-[900px]:items-start @min-[900px]:gap-8 @min-[900px]:px-[max(2rem,calc((100%_-_1136px)/2))]">
+        <div className="contents @min-[900px]:flex @min-[900px]:min-w-0 @min-[900px]:flex-col @min-[900px]:gap-3.5">
+          <div className="max-w-[300px] self-end rounded-[18px_18px_4px_18px] bg-ink px-3.5 py-3 text-sm leading-5 text-white wrap-break-word @min-[720px]:max-w-[480px]">
+            {text}
           </div>
-          <p className="text-sm leading-[21px] text-ink-soft">{result.summary_tr}</p>
-          {allItems.length > 0 && <Timeline items={allItems.filter((i) => dayIndex(i.from) === day)} day={day} />}
 
-          <div className="flex flex-col border-t border-line-soft">
-            {allItems.map((it, i) => {
-              const v = manualVisual(it.status);
-              return (
-                <div key={i} className="flex items-center gap-3 border-b border-line-soft py-3" title={it.label}>
-                  <StatusDot v={v} />
-                  <span className="w-[118px] shrink-0 font-display text-[15px] font-semibold tabular-nums">
-                    {dayIndex(it.from) !== day && <span className="mr-1 text-xs font-normal text-subtle">{fmtDateTR(it.from)}</span>}
-                    {fmtHHMM(it.from)} – {fmtHHMM(it.until)}
-                  </span>
-                  <span className={cn("text-sm font-semibold", VISUAL[v].fg)}>{MANUAL_LABEL[it.status]}</span>
-                </div>
-              );
-            })}
-            {allItems.length === 0 && away.length === 0 && (
-              <p className="border-b border-line-soft py-3 text-sm text-subtle">Zaman aralığı yok. Yalnızca personele not kaydedilecek.</p>
-            )}
-            {result.staff_note && (
-              <div className="flex items-start gap-3 border-b border-line-soft py-3">
-                <MessageSquare aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-subtle" />
-                <span className="w-[98px] shrink-0 text-[13px] text-subtle">Personele not</span>
-                <span className="text-sm font-medium">{result.staff_note}</span>
-              </div>
-            )}
-            <div className="flex items-center gap-3 py-3">
-              <List aria-hidden="true" className="size-4 shrink-0 text-subtle" />
-              <span className="w-[98px] shrink-0 text-[13px] text-subtle">Görev tipi</span>
-              <span className={cn("text-sm font-medium", result.urgent && VISUAL.dnd.fg)}>
-                {TASK_TYPE_LABEL[result.task_type] ?? result.task_type} · {result.urgent ? "acil" : "acil değil"}
+          <div className="flex flex-col gap-3.5 rounded-card border border-line bg-white p-4">
+            <div className="flex items-center gap-2">
+              <Sparkles aria-hidden="true" className="size-[18px] text-active-fg" />
+              <span className="text-[15px] font-bold">Şunu anladım</span>
+              <span className="ml-auto shrink-0 text-xs text-subtle">
+                {dayLabel} · {weekdayName(day * 1440, true)}
               </span>
             </div>
+            <p className="text-sm leading-[21px] text-ink-soft wrap-break-word">{result.summary_tr}</p>
+            {allItems.length > 0 && <Timeline items={allItems.filter((i) => dayIndex(i.from) === day)} day={day} />}
+
+            <div className="flex flex-col border-t border-line-soft">
+              {allItems.map((it, i) => {
+                const v = manualVisual(it.status);
+                return (
+                  <div key={i} className="flex items-center gap-3 border-b border-line-soft py-3" title={it.label}>
+                    <StatusDot v={v} />
+                    <span className="w-[118px] shrink-0 font-display text-[15px] font-semibold tabular-nums">
+                      {dayIndex(it.from) !== day && <span className="mr-1 text-xs font-normal text-subtle">{fmtDateTR(it.from)}</span>}
+                      {fmtHHMM(it.from)} – {fmtHHMM(it.until)}
+                    </span>
+                    <span className={cn("min-w-0 text-sm font-semibold", VISUAL[v].fg)}>{MANUAL_LABEL[it.status]}</span>
+                  </div>
+                );
+              })}
+              {allItems.length === 0 && away.length === 0 && (
+                <p className="border-b border-line-soft py-3 text-sm text-subtle">Zaman aralığı yok. Yalnızca personele not kaydedilecek.</p>
+              )}
+              {result.staff_note && (
+                <div className="flex items-start gap-3 border-b border-line-soft py-3">
+                  <MessageSquare aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-subtle" />
+                  <span className="w-[98px] shrink-0 text-[13px] text-subtle">Personele not</span>
+                  <span className="min-w-0 text-sm font-medium wrap-break-word">{result.staff_note}</span>
+                </div>
+              )}
+              <div className="flex items-center gap-3 py-3">
+                <List aria-hidden="true" className="size-4 shrink-0 text-subtle" />
+                <span className="w-[98px] shrink-0 text-[13px] text-subtle">Görev tipi</span>
+                <span className={cn("min-w-0 text-sm font-medium", result.urgent && VISUAL.dnd.fg)}>
+                  {TASK_TYPE_LABEL[result.task_type] ?? result.task_type} · {result.urgent ? "acil" : "acil değil"}
+                </span>
+              </div>
+            </div>
+
+            {away.map((w, i) => (
+              <ConsentCard
+                key={i}
+                w={w}
+                today={today}
+                laterFrom={items.find((it) => it.status === "CLEAN_OK" && it.from >= w.until)?.from ?? null}
+                choice={choices[i]}
+                onChoose={(c) => setChoices((prev) => ({ ...prev, [i]: c }))}
+              />
+            ))}
+
+            {warnings.length > 0 && (
+              <ul className={cn("flex flex-col gap-1 rounded-tile px-3 py-2 text-[13px]", VISUAL.unknown.pill)}>
+                {warnings.map((w, i) => (
+                  <li key={i} className="flex items-start gap-1.5">
+                    <Info aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {result.needs_clarification && (
+              <p className="rounded-tile bg-ai-tint px-3 py-2 text-[13px] text-ai-text">
+                <b>Bir sorum var:</b> {result.needs_clarification}
+              </p>
+            )}
           </div>
-
-          {away.map((w, i) => (
-            <ConsentCard
-              key={i}
-              w={w}
-              today={today}
-              laterFrom={items.find((it) => it.status === "CLEAN_OK" && it.from >= w.until)?.from ?? null}
-              choice={choices[i]}
-              onChoose={(c) => setChoices((prev) => ({ ...prev, [i]: c }))}
-            />
-          ))}
-
-          {warnings.length > 0 && (
-            <ul className={cn("flex flex-col gap-1 rounded-tile px-3 py-2 text-[13px]", VISUAL.unknown.pill)}>
-              {warnings.map((w, i) => (
-                <li key={i} className="flex items-start gap-1.5">
-                  <Info aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-                  {w}
-                </li>
-              ))}
-            </ul>
-          )}
-          {result.needs_clarification && (
-            <p className="rounded-tile bg-ai-tint px-3 py-2 text-[13px] text-ai-text">
-              <b>Bir sorum var:</b> {result.needs_clarification}
-            </p>
-          )}
         </div>
 
-        <div className="flex-1" />
-        <div className="flex flex-col gap-2">
+        <div className="flex-1 @min-[900px]:hidden" />
+        <div className="flex flex-col gap-2 @min-[900px]:sticky @min-[900px]:top-0 @min-[900px]:rounded-card @min-[900px]:border @min-[900px]:border-line @min-[900px]:bg-white @min-[900px]:p-4">
           <button
             type="button"
             onClick={() => onConfirm(consentItems)}
@@ -258,7 +268,7 @@ function ConsentCard({
       )}
     >
       <Icon aria-hidden="true" className="mt-0.5 size-[18px] shrink-0" />
-      <span className="flex flex-col">
+      <span className="flex min-w-0 flex-col">
         <span className="text-sm font-semibold">{title}</span>
         <span className={cn("text-xs leading-[17px]", choice === c ? "text-white/80" : "text-subtle")}>{sub}</span>
       </span>
@@ -268,7 +278,7 @@ function ConsentCard({
     <div className="flex flex-col gap-2.5 rounded-card border border-ai-text/30 bg-ai-tint p-3.5">
       <div className="flex items-start gap-2">
         <ShieldQuestion aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-ai-text" />
-        <p className="text-sm leading-5 text-ink">
+        <p className="min-w-0 text-sm leading-5 text-ink">
           {dayTxt} <b className="tabular-nums">{range}</b> arasında <b>{w.activity}</b> olduğunuzu anladım.
           Bu sürede siz yokken odanıza girilip temizlenebilir mi?
         </p>

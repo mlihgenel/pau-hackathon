@@ -4,7 +4,7 @@ import { Check, Sparkles, type LucideIcon } from "lucide-react";
 import { LEGEND, VISUAL, type Visual } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
-/** KapıKolu logosu: kapı askısı (yuvarlak köşeli dikdörtgen + delik) */
+/** TEMİS logosu: kapı askısı (yuvarlak köşeli dikdörtgen + delik) */
 export function Logo({ className, size = 24 }: { className?: string; size?: number }) {
   return (
     <svg
@@ -35,11 +35,25 @@ export function StatusDot({ v, size = 12, className }: { v: Visual; size?: numbe
   );
 }
 
-export function StatusPill({ v, children, className, large }: { v: Visual; children: ReactNode; className?: string; large?: boolean }) {
+export function StatusPill({
+  v,
+  children,
+  className,
+  large,
+  wrap,
+}: {
+  v: Visual;
+  children: ReactNode;
+  className?: string;
+  large?: boolean;
+  /** true: dar alanda metin alt satıra geçebilir (varsayılan: tek satır) */
+  wrap?: boolean;
+}) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold",
+        "inline-flex items-center gap-1.5 rounded-full font-semibold",
+        wrap ? "min-w-0 whitespace-normal text-left leading-tight" : "whitespace-nowrap",
         large ? "px-3.5 py-2 text-[15px]" : "px-2.5 py-1.5 text-[13px]",
         VISUAL[v].pill,
         className,
@@ -95,7 +109,7 @@ export function TabBar<K extends string>({
   onSelect: (k: K) => void;
 }) {
   return (
-    <nav aria-label="Alt menü" className="grid h-[72px] shrink-0 border-t border-line bg-white" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+    <nav aria-label="Alt menü" className="grid h-[calc(72px+env(safe-area-inset-bottom))] shrink-0 border-t border-line bg-white pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map(({ key, label, icon, disabled }) => {
         const on = key === active;
         return (
@@ -154,22 +168,24 @@ export function KpiCard({
 }) {
   if (compact) {
     return (
-      <div className="flex flex-col gap-1 rounded-tile bg-ground p-3">
-        <span className="text-xs text-subtle">{label}</span>
+      <div className="flex min-w-0 flex-col gap-1 rounded-tile bg-ground p-3">
+        <span className="truncate text-xs text-subtle" title={label}>
+          {label}
+        </span>
         <span className={cn("font-display text-[26px] font-bold leading-8", valueClass)}>{value}</span>
       </div>
     );
   }
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-[18px]">
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-2xl border border-line bg-white p-3.5 sm:gap-2 sm:p-[18px]">
       <span className="text-[13px] font-medium text-subtle">{label}</span>
-      <span className={cn("font-display text-4xl font-bold leading-10", valueClass)}>{value}</span>
+      <span className={cn("font-display text-[28px] font-bold leading-9 sm:text-4xl sm:leading-10", valueClass)}>{value}</span>
       {bar !== undefined && (
         <div className="h-2 overflow-hidden rounded-lg bg-skip-bg">
           <div className={cn("h-full", VISUAL.ok.dot)} style={{ width: `${Math.max(0, Math.min(100, bar))}%` }} />
         </div>
       )}
-      {sub && <span className="text-[13px] text-subtle">{sub}</span>}
+      {sub && <span className="text-xs text-subtle sm:text-[13px]">{sub}</span>}
     </div>
   );
 }

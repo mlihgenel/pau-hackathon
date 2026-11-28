@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { Check, ThumbsDown, ThumbsUp } from "lucide-react";
 import { SectionLabel } from "@/components/Primitives";
 import { StatusCard, todayAt, type AcademicCtx } from "@/components/AcademicCommon";
 import { isValidTime, post, roomCode } from "@/lib/client";
@@ -106,72 +106,85 @@ export function AcademicToday({ snap, ctx, savedBanner }: { snap: Snapshot; ctx:
     }
   }
 
+  const feedback = isValidTime(last) && (
+    <div className="order-last flex items-center gap-2 rounded-btn border border-line bg-white py-2.5 pl-4 pr-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-sm font-semibold">Son temizlik nasıldı?</span>
+        <span className="text-[13px] text-subtle">{lastCleanLabel(snap, last)}</span>
+      </div>
+      {(
+        [
+          ["up", "İyiydi", ThumbsUp, VISUAL.ok.fg],
+          ["down", "Kötüydü", ThumbsDown, VISUAL.dnd.fg],
+        ] as const
+      ).map(([k, label, Icon, fg]) => (
+        <button
+          key={k}
+          type="button"
+          aria-label={label}
+          aria-pressed={vote === k}
+          disabled={vote !== null || sending || !ctx.room}
+          onClick={() => sendVote(k)}
+          className={cn(
+            "flex size-11 shrink-0 items-center justify-center rounded-tile border disabled:cursor-default",
+            vote !== null && vote !== k && "opacity-40",
+            vote === k ? cn("border-transparent", k === "up" ? VISUAL.ok.bg : VISUAL.dnd.bg) : "border-line bg-white",
+          )}
+        >
+          <Icon aria-hidden="true" className={cn("size-5", fg)} />
+        </button>
+      ))}
+    </div>
+  );
+
+  // Geniş düzende iki sütun (sol: kayıt şeridi, durum, geri bildirim · sağ: günün planı, kurallar).
+  // Dar düzende sütunlar "contents" olur; geri bildirim "order-last" ile telefon tasarımındaki gibi en alta iner.
   return (
     <>
-      {savedBanner}
-      <StatusCard snap={snap} ctx={ctx} />
-
-      <SectionLabel className="mt-1">Bugün</SectionLabel>
-      <div className="rounded-card border border-line bg-white px-4 py-1">
-        {rows.length === 0 && <p className="py-3 text-sm text-subtle">Bugün için durum ya da ders yok.</p>}
-        {rows.map((r, i) => (
-          <div key={i} className={cn("flex gap-3 py-3", i < rows.length - 1 && "border-b border-line-soft")}>
-            <span aria-hidden="true" className={cn("w-1 shrink-0 rounded", VISUAL[r.v].dot)} />
-            <div className="flex flex-col gap-0.5">
-              <span className="font-display text-sm font-semibold">{r.title}</span>
-              <span className="text-sm">{r.sub}</span>
-            </div>
-          </div>
-        ))}
+      <div className={COLUMN}>
+        {savedBanner}
+        <StatusCard snap={snap} ctx={ctx} />
+        {feedback}
       </div>
 
-      {rules.length > 0 && (
-        <>
-          <SectionLabel className="mt-1">Haftalık kural</SectionLabel>
-          {rules.map((r, i) => (
-            <label key={i} className="flex items-center gap-3 rounded-btn border border-line bg-white px-4 py-3">
-              <div className="flex flex-1 flex-col gap-0.5">
-                <span className="text-sm font-semibold">
-                  {weekdayName(snap.simNow, true)} {r.start}–{r.end}
-                </span>
-                <span className={cn("text-[13px]", VISUAL.dnd.fg)}>Rahatsız Etmeyin</span>
+      <div className={COLUMN}>
+        <SectionLabel className="mt-1 @min-[900px]:mt-0">Bugün</SectionLabel>
+        <div className="rounded-card border border-line bg-white px-4 py-1">
+          {rows.length === 0 && <p className="py-3 text-sm text-subtle">Bugün için durum ya da ders yok.</p>}
+          {rows.map((r, i) => (
+            <div key={i} className={cn("flex gap-3 py-3", i < rows.length - 1 && "border-b border-line-soft")}>
+              <span aria-hidden="true" className={cn("w-1 shrink-0 rounded", VISUAL[r.v].dot)} />
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="wrap-break-word font-display text-sm font-semibold">{r.title}</span>
+                <span className="wrap-break-word text-sm">{r.sub}</span>
               </div>
-              <input type="checkbox" checked readOnly className="size-[22px] accent-ink" aria-label="Kural etkin" />
-            </label>
-          ))}
-        </>
-      )}
-
-      {isValidTime(last) && (
-        <div className="flex items-center gap-2 rounded-btn border border-line bg-white py-2.5 pl-4 pr-3">
-          <div className="flex flex-1 flex-col gap-0.5">
-            <span className="text-sm font-semibold">Son temizlik nasıldı?</span>
-            <span className="text-[13px] text-subtle">{lastCleanLabel(snap, last)}</span>
-          </div>
-          {(
-            [
-              ["up", "İyiydi", ThumbsUp, VISUAL.ok.fg],
-              ["down", "Kötüydü", ThumbsDown, VISUAL.dnd.fg],
-            ] as const
-          ).map(([k, label, Icon, fg]) => (
-            <button
-              key={k}
-              type="button"
-              aria-label={label}
-              aria-pressed={vote === k}
-              disabled={vote !== null || sending || !ctx.room}
-              onClick={() => sendVote(k)}
-              className={cn(
-                "flex size-11 items-center justify-center rounded-tile border disabled:cursor-default",
-                vote !== null && vote !== k && "opacity-40",
-                vote === k ? cn("border-transparent", k === "up" ? VISUAL.ok.bg : VISUAL.dnd.bg) : "border-line bg-white",
-              )}
-            >
-              <Icon aria-hidden="true" className={cn("size-5", fg)} />
-            </button>
+            </div>
           ))}
         </div>
-      )}
+
+        {rules.length > 0 && (
+          <>
+            <SectionLabel className="mt-1">Haftalık kural</SectionLabel>
+            {rules.map((r, i) => (
+              <div key={i} className="flex items-center gap-3 rounded-btn border border-line bg-white px-4 py-3">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-sm font-semibold">
+                    {weekdayName(snap.simNow, true)} {r.start}–{r.end}
+                  </span>
+                  <span className={cn("text-[13px]", VISUAL.dnd.fg)}>Rahatsız Etmeyin</span>
+                </div>
+                {/* Salt gösterge: kural etkin (önceden tıklanamayan, değişmeyen bir onay kutusuydu) */}
+                <span role="img" aria-label="Kural etkin" className="flex size-[22px] shrink-0 items-center justify-center rounded-[4px] bg-ink">
+                  <Check aria-hidden="true" className="size-4 text-white" strokeWidth={3} />
+                </span>
+              </div>
+            ))}
+          </>
+        )}
+      </div>
     </>
   );
 }
+
+/** Geniş düzende sütun; dar düzende "contents" (AcademicPanel'deki ile aynı). */
+const COLUMN = "contents @min-[900px]:flex @min-[900px]:min-w-0 @min-[900px]:flex-col @min-[900px]:gap-3";
