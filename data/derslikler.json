@@ -1,0 +1,7367 @@
+{
+ "source": "PAÜ Mühendislik Fakültesi A Blok, Derslik Kullanım Durumu (haftalık program, 2025-26 Güz)",
+ "note": "Hoca adları kurgusaldır (takma ad). Sınıf, kapasite, gün/saat, ders ve bölüm bilgileri gerçektir.",
+ "weekdays": {
+  "1": "Pazartesi",
+  "2": "Salı",
+  "3": "Çarşamba",
+  "4": "Perşembe",
+  "5": "Cuma",
+  "6": "Cumartesi",
+  "7": "Pazar"
+ },
+ "slots": [
+  {
+   "start": "08:00",
+   "end": "08:45"
+  },
+  {
+   "start": "08:55",
+   "end": "09:40"
+  },
+  {
+   "start": "09:50",
+   "end": "10:35"
+  },
+  {
+   "start": "10:45",
+   "end": "11:30"
+  },
+  {
+   "start": "11:40",
+   "end": "12:25"
+  },
+  {
+   "start": "12:35",
+   "end": "13:20"
+  },
+  {
+   "start": "13:30",
+   "end": "14:15"
+  },
+  {
+   "start": "14:25",
+   "end": "15:10"
+  },
+  {
+   "start": "15:20",
+   "end": "16:05"
+  },
+  {
+   "start": "16:10",
+   "end": "16:55"
+  },
+  {
+   "start": "17:00",
+   "end": "17:45"
+  },
+  {
+   "start": "17:50",
+   "end": "18:35"
+  },
+  {
+   "start": "18:40",
+   "end": "19:25"
+  },
+  {
+   "start": "19:30",
+   "end": "20:15"
+  },
+  {
+   "start": "20:20",
+   "end": "21:05"
+  },
+  {
+   "start": "21:10",
+   "end": "21:55"
+  },
+  {
+   "start": "22:00",
+   "end": "22:45"
+  },
+  {
+   "start": "22:50",
+   "end": "23:35"
+  },
+  {
+   "start": "23:40",
+   "end": "00:25"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "MUH-A-K2-36",
+   "code": "MUH-A-K2-36",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "36",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-37",
+   "code": "MUH-A-K2-37",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "37",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-38",
+   "code": "MUH-A-K2-38",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "38",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-42",
+   "code": "MUH-A-K2-42",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "42",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-43",
+   "code": "MUH-A-K2-43",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "43",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-44",
+   "code": "MUH-A-K2-44",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "44",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-48",
+   "code": "MUH-A-K2-48",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "48",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-49",
+   "code": "MUH-A-K2-49",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "49",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-50",
+   "code": "MUH-A-K2-50",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "50",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-54",
+   "code": "MUH-A-K2-54",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "54",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-55",
+   "code": "MUH-A-K2-55",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "55",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K2-56",
+   "code": "MUH-A-K2-56",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K2",
+   "floor": 2,
+   "number": "56",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-33",
+   "code": "MUH-A-K3-33",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "33",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-34",
+   "code": "MUH-A-K3-34",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "34",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-35",
+   "code": "MUH-A-K3-35",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "35",
+   "capacity": 110,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-39",
+   "code": "MUH-A-K3-39",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "39",
+   "capacity": 110,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-40",
+   "code": "MUH-A-K3-40",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "40",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-41",
+   "code": "MUH-A-K3-41",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "41",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-43",
+   "code": "MUH-A-K3-43",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "43",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-44",
+   "code": "MUH-A-K3-44",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "44",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-45",
+   "code": "MUH-A-K3-45",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "45",
+   "capacity": 110,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-49",
+   "code": "MUH-A-K3-49",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "49",
+   "capacity": 110,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-50",
+   "code": "MUH-A-K3-50",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "50",
+   "capacity": 44,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K3-51",
+   "code": "MUH-A-K3-51",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K3",
+   "floor": 3,
+   "number": "51",
+   "capacity": 77,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-K4-41",
+   "code": "MUH-A-K4-41",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "K4",
+   "floor": 4,
+   "number": "41",
+   "capacity": 54,
+   "examCapacity": 0
+  },
+  {
+   "id": "MUH-A-Z-28",
+   "code": "MUH-A-Z-28",
+   "type": "classroom",
+   "block": "A",
+   "floorCode": "Z",
+   "floor": 0,
+   "number": "28",
+   "capacity": 110,
+   "examCapacity": 0
+  }
+ ],
+ "instructors": [
+  {
+   "id": "H001",
+   "name": "Deniz Kalkan"
+  },
+  {
+   "id": "H002",
+   "name": "Taner Erkan"
+  },
+  {
+   "id": "H003",
+   "name": "Cem Bozkurt"
+  },
+  {
+   "id": "H004",
+   "name": "Hande Ekinci"
+  },
+  {
+   "id": "H005",
+   "name": "Erkan Uslu"
+  },
+  {
+   "id": "H006",
+   "name": "Ahmet Okur"
+  },
+  {
+   "id": "H007",
+   "name": "Onur Uysal"
+  },
+  {
+   "id": "H008",
+   "name": "Gamze Toprak"
+  },
+  {
+   "id": "H009",
+   "name": "Figen Kaplanoğlu"
+  },
+  {
+   "id": "H010",
+   "name": "Tolga Gezer"
+  },
+  {
+   "id": "H011",
+   "name": "Dilan Önal"
+  },
+  {
+   "id": "H012",
+   "name": "Sinan Bilgin"
+  },
+  {
+   "id": "H013",
+   "name": "Rana Yüce"
+  },
+  {
+   "id": "H014",
+   "name": "Vildan Akın"
+  },
+  {
+   "id": "H015",
+   "name": "Emre Karaca"
+  },
+  {
+   "id": "H016",
+   "name": "Hande Yalın"
+  },
+  {
+   "id": "H017",
+   "name": "Yasemin Zengin"
+  },
+  {
+   "id": "H018",
+   "name": "Taner Kalkan"
+  },
+  {
+   "id": "H019",
+   "name": "Dilan Kılıç"
+  },
+  {
+   "id": "H020",
+   "name": "Serkan Akın"
+  },
+  {
+   "id": "H021",
+   "name": "Aslı Önal"
+  },
+  {
+   "id": "H022",
+   "name": "Vildan Güven"
+  },
+  {
+   "id": "H023",
+   "name": "Berna Kalkan"
+  },
+  {
+   "id": "H024",
+   "name": "Gökhan Doğru"
+  },
+  {
+   "id": "H025",
+   "name": "Zeynep Coşkun"
+  },
+  {
+   "id": "H026",
+   "name": "Mehmet Coşkun"
+  },
+  {
+   "id": "H027",
+   "name": "Merve Gezer"
+  },
+  {
+   "id": "H028",
+   "name": "Taner Varol"
+  },
+  {
+   "id": "H029",
+   "name": "Dilan Karaca"
+  },
+  {
+   "id": "H030",
+   "name": "Kerem Varol"
+  },
+  {
+   "id": "H031",
+   "name": "Halil Mutlu"
+  },
+  {
+   "id": "H032",
+   "name": "Pınar Oktay"
+  },
+  {
+   "id": "H033",
+   "name": "Nihat Dinç"
+  },
+  {
+   "id": "H034",
+   "name": "Caner Toprak"
+  },
+  {
+   "id": "H035",
+   "name": "Gizem Kılıç"
+  },
+  {
+   "id": "H036",
+   "name": "Ferhat Aksoy"
+  },
+  {
+   "id": "H037",
+   "name": "Ülkü Çakır"
+  },
+  {
+   "id": "H038",
+   "name": "Hakan Gündüz"
+  },
+  {
+   "id": "H039",
+   "name": "Yiğit Zengin"
+  },
+  {
+   "id": "H040",
+   "name": "Bora Doğru"
+  },
+  {
+   "id": "H041",
+   "name": "Merve Uslu"
+  },
+  {
+   "id": "H042",
+   "name": "Serkan Bozkurt"
+  },
+  {
+   "id": "H043",
+   "name": "Kaan Altay"
+  },
+  {
+   "id": "H044",
+   "name": "Feride Başaran"
+  },
+  {
+   "id": "H045",
+   "name": "Irmak Çınar"
+  },
+  {
+   "id": "H046",
+   "name": "Derya Doğru"
+  },
+  {
+   "id": "H047",
+   "name": "Yasemin Işık"
+  },
+  {
+   "id": "H048",
+   "name": "Yiğit Sönmez"
+  },
+  {
+   "id": "H049",
+   "name": "Sevgi Doğru"
+  },
+  {
+   "id": "H050",
+   "name": "Yiğit Eren"
+  },
+  {
+   "id": "H051",
+   "name": "Burak Erdem"
+  },
+  {
+   "id": "H052",
+   "name": "Aslı Başaran"
+  },
+  {
+   "id": "H053",
+   "name": "Erkan Bilgin"
+  },
+  {
+   "id": "H054",
+   "name": "Figen Bozkurt"
+  },
+  {
+   "id": "H055",
+   "name": "Berna Yazıcı"
+  },
+  {
+   "id": "H056",
+   "name": "Emre Kalkan"
+  },
+  {
+   "id": "H057",
+   "name": "Halil Kalkan"
+  },
+  {
+   "id": "H058",
+   "name": "Leyla Coşkun"
+  },
+  {
+   "id": "H059",
+   "name": "Sevgi Uslu"
+  },
+  {
+   "id": "H060",
+   "name": "Nihat Önal"
+  },
+  {
+   "id": "H061",
+   "name": "Murat Ünal"
+  },
+  {
+   "id": "H062",
+   "name": "Berna Kurt"
+  },
+  {
+   "id": "H063",
+   "name": "Vildan Karaca"
+  },
+  {
+   "id": "H064",
+   "name": "Tolga Okur"
+  },
+  {
+   "id": "H065",
+   "name": "Rana Kalkan"
+  },
+  {
+   "id": "H066",
+   "name": "Kaan Sezer"
+  },
+  {
+   "id": "H067",
+   "name": "Zeynep Altay"
+  },
+  {
+   "id": "H068",
+   "name": "Ferhat Ekinci"
+  },
+  {
+   "id": "H069",
+   "name": "Deniz Ceylan"
+  },
+  {
+   "id": "H070",
+   "name": "Mehmet Çınar"
+  },
+  {
+   "id": "H071",
+   "name": "Ferhat Okur"
+  },
+  {
+   "id": "H072",
+   "name": "Mert Çınar"
+  },
+  {
+   "id": "H073",
+   "name": "Ufuk Gündüz"
+  },
+  {
+   "id": "H074",
+   "name": "Umut Kılıç"
+  },
+  {
+   "id": "H075",
+   "name": "Erkan Uysal"
+  },
+  {
+   "id": "H076",
+   "name": "Pınar Toprak"
+  },
+  {
+   "id": "H077",
+   "name": "Tuba Oktay"
+  },
+  {
+   "id": "H078",
+   "name": "Burak Kalkan"
+  },
+  {
+   "id": "H079",
+   "name": "Figen Uslu"
+  },
+  {
+   "id": "H080",
+   "name": "Tuba Bayram"
+  },
+  {
+   "id": "H081",
+   "name": "Ahmet Ceylan"
+  },
+  {
+   "id": "H082",
+   "name": "Serkan Erkan"
+  },
+  {
+   "id": "H083",
+   "name": "Kerem Kaplanoğlu"
+  },
+  {
+   "id": "H084",
+   "name": "Emre Bayram"
+  },
+  {
+   "id": "H085",
+   "name": "Oğuz Tuna"
+  },
+  {
+   "id": "H086",
+   "name": "Vildan Duman"
+  },
+  {
+   "id": "H087",
+   "name": "Erkan Ünal"
+  },
+  {
+   "id": "H088",
+   "name": "Ebru Sezer"
+  },
+  {
+   "id": "H089",
+   "name": "Onur Çınar"
+  },
+  {
+   "id": "H090",
+   "name": "Melis Sezer"
+  },
+  {
+   "id": "H091",
+   "name": "Deniz Gezer"
+  },
+  {
+   "id": "H092",
+   "name": "Mehmet Pekcan"
+  },
+  {
+   "id": "H093",
+   "name": "Murat Gündüz"
+  },
+  {
+   "id": "H094",
+   "name": "Serkan Ünal"
+  },
+  {
+   "id": "H095",
+   "name": "Pınar Polat"
+  },
+  {
+   "id": "H096",
+   "name": "Deniz Gündüz"
+  },
+  {
+   "id": "H097",
+   "name": "Tolga Akın"
+  },
+  {
+   "id": "H098",
+   "name": "Canan Uslu"
+  },
+  {
+   "id": "H099",
+   "name": "Zeynep Sarı"
+  },
+  {
+   "id": "H100",
+   "name": "Bora Önal"
+  },
+  {
+   "id": "H101",
+   "name": "Sevgi Sezer"
+  },
+  {
+   "id": "H102",
+   "name": "Gökhan Tekin"
+  },
+  {
+   "id": "H103",
+   "name": "Yasemin Altay"
+  },
+  {
+   "id": "H104",
+   "name": "Taner Sönmez"
+  },
+  {
+   "id": "H105",
+   "name": "Kerem Karaca"
+  },
+  {
+   "id": "H106",
+   "name": "Nihat Oktay"
+  },
+  {
+   "id": "H107",
+   "name": "Figen Mutlu"
+  },
+  {
+   "id": "H108",
+   "name": "Ebru Çakır"
+  },
+  {
+   "id": "H109",
+   "name": "Bora Bozkurt"
+  },
+  {
+   "id": "H110",
+   "name": "Derya Gezer"
+  },
+  {
+   "id": "H111",
+   "name": "Kaan Işık"
+  },
+  {
+   "id": "H112",
+   "name": "Ufuk Erkan"
+  },
+  {
+   "id": "H113",
+   "name": "Elif Yazıcı"
+  },
+  {
+   "id": "H114",
+   "name": "Canan Oral"
+  },
+  {
+   "id": "H115",
+   "name": "Bora Yazıcı"
+  },
+  {
+   "id": "H116",
+   "name": "Serkan Gezer"
+  },
+  {
+   "id": "H117",
+   "name": "Kaan Güven"
+  },
+  {
+   "id": "H118",
+   "name": "İlker Eren"
+  },
+  {
+   "id": "H119",
+   "name": "Halil Başaran"
+  },
+  {
+   "id": "H120",
+   "name": "Mert Varol"
+  },
+  {
+   "id": "H121",
+   "name": "Emre Gezer"
+  },
+  {
+   "id": "H122",
+   "name": "Tuba Kaplanoğlu"
+  },
+  {
+   "id": "H123",
+   "name": "Sevgi Çınar"
+  },
+  {
+   "id": "H124",
+   "name": "Rana Sönmez"
+  },
+  {
+   "id": "H125",
+   "name": "Onur Sezer"
+  },
+  {
+   "id": "H126",
+   "name": "Mert Karaca"
+  },
+  {
+   "id": "H127",
+   "name": "Ahmet Oral"
+  },
+  {
+   "id": "H128",
+   "name": "Ufuk Zengin"
+  },
+  {
+   "id": "H129",
+   "name": "Figen Gündüz"
+  },
+  {
+   "id": "H130",
+   "name": "Leyla Yazıcı"
+  },
+  {
+   "id": "H131",
+   "name": "Ufuk Güven"
+  },
+  {
+   "id": "H132",
+   "name": "Erkan Duman"
+  },
+  {
+   "id": "H133",
+   "name": "Vildan Uysal"
+  },
+  {
+   "id": "H134",
+   "name": "Oğuz Ekinci"
+  },
+  {
+   "id": "H135",
+   "name": "Onur Karaca"
+  },
+  {
+   "id": "H136",
+   "name": "Hande Uslu"
+  },
+  {
+   "id": "H137",
+   "name": "Mehmet Gezer"
+  },
+  {
+   "id": "H138",
+   "name": "Tuba Duman"
+  },
+  {
+   "id": "H139",
+   "name": "Yiğit Doğru"
+  },
+  {
+   "id": "H140",
+   "name": "Berna Altay"
+  },
+  {
+   "id": "H141",
+   "name": "Sevgi Polat"
+  },
+  {
+   "id": "H142",
+   "name": "Taner Yüce"
+  },
+  {
+   "id": "H143",
+   "name": "Hakan Bayram"
+  },
+  {
+   "id": "H144",
+   "name": "Derya Kalkan"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "L0001",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 489",
+   "courseName": "MAKİNE ELEMANLARI",
+   "section": 1,
+   "studentCount": 23,
+   "instructorIds": [
+    "H025"
+   ],
+   "instructor": "Zeynep Coşkun",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0002",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 1,
+   "start": "12:35",
+   "end": "15:10",
+   "courseCode": "MENG 317",
+   "courseName": "MUKAVEMET",
+   "section": 1,
+   "studentCount": 35,
+   "instructorIds": [
+    "H025"
+   ],
+   "instructor": "Zeynep Coşkun",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0003",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "MENG 213",
+   "courseName": "MÜHENDİSLİK MEKANİĞİ",
+   "section": 1,
+   "studentCount": 50,
+   "instructorIds": [
+    "H125"
+   ],
+   "instructor": "Onur Sezer",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0004",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "MAT 219",
+   "courseName": "DIFFERENTIAL EQUATIONS",
+   "section": 7,
+   "studentCount": 21,
+   "instructorIds": [
+    "H012"
+   ],
+   "instructor": "Sinan Bilgin",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0005",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "TENG 219",
+   "courseName": "GENEL DOKUMA TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 13,
+   "instructorIds": [
+    "H052"
+   ],
+   "instructor": "Aslı Başaran",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0006",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENERAL CALCULUS - I",
+   "section": 11,
+   "studentCount": 41,
+   "instructorIds": [
+    "H034"
+   ],
+   "instructor": "Caner Toprak",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0007",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "EKON 320",
+   "courseName": "DIŞ TİCARET",
+   "section": 1,
+   "studentCount": 100,
+   "instructorIds": [
+    "H051"
+   ],
+   "instructor": "Burak Erdem",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0008",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 2,
+   "start": "18:40",
+   "end": "20:15",
+   "courseCode": "PDR 428",
+   "courseName": "KİŞİSEL GELİŞİM",
+   "section": 3,
+   "studentCount": 67,
+   "instructorIds": [
+    "H083"
+   ],
+   "instructor": "Kerem Kaplanoğlu",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0009",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "TENG 101",
+   "courseName": "INTRODUCTION TO TEXTILE ENGINEERING",
+   "section": 1,
+   "studentCount": 32,
+   "instructorIds": [
+    "H101"
+   ],
+   "instructor": "Sevgi Sezer",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0010",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "MENG 319",
+   "courseName": "MALZEME BİLGİSİ",
+   "section": 1,
+   "studentCount": 22,
+   "instructorIds": [
+    "H086"
+   ],
+   "instructor": "Vildan Duman",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0011",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 3,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "TENG 610",
+   "courseName": "TEKSTİLDE DENEYSEL TASARIM",
+   "section": 1,
+   "studentCount": 9,
+   "instructorIds": [
+    "H023"
+   ],
+   "instructor": "Berna Kalkan",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0012",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "15:10",
+   "courseCode": "TENG 610",
+   "courseName": "TEKSTİLDE DENEYSEL TASARIM",
+   "section": 2,
+   "studentCount": 5,
+   "instructorIds": [
+    "H023"
+   ],
+   "instructor": "Berna Kalkan",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0013",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "TENG 612",
+   "courseName": "TEKSTİLDE PROJE YÖNETİMİ",
+   "section": 1,
+   "studentCount": 12,
+   "instructorIds": [
+    "H023"
+   ],
+   "instructor": "Berna Kalkan",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0014",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 4,
+   "start": "08:00",
+   "end": "09:40",
+   "courseCode": "MAT 219",
+   "courseName": "DIFFERENTIAL EQUATIONS",
+   "section": 7,
+   "studentCount": 21,
+   "instructorIds": [
+    "H012"
+   ],
+   "instructor": "Sinan Bilgin",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0015",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 4,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "TENG 215",
+   "courseName": "GENEL İPLİK TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H108"
+   ],
+   "instructor": "Ebru Çakır",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0016",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENERAL CALCULUS - I",
+   "section": 11,
+   "studentCount": 41,
+   "instructorIds": [
+    "H034"
+   ],
+   "instructor": "Caner Toprak",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0017",
+   "roomId": "MUH-A-K2-36",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "FBE 610",
+   "courseName": "BİLİMSEL ARAŞTIRMA TEKNİKLERİ VE ETİK",
+   "section": 2,
+   "studentCount": 40,
+   "instructorIds": [
+    "H023"
+   ],
+   "instructor": "Berna Kalkan",
+   "departmentCode": "1221",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "FEN BİLİMLERİ ENSTİTÜSÜ"
+  },
+  {
+   "id": "L0018",
+   "roomId": "MUH-A-K2-37",
+   "weekday": 2,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MAK 512",
+   "courseName": "DÖKME DEMİR VE ÇELİKLERİN KAYNAĞI",
+   "section": 1,
+   "studentCount": 7,
+   "instructorIds": [
+    "H036"
+   ],
+   "instructor": "Ferhat Aksoy",
+   "departmentCode": "1111",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "FEN BİLİMLERİ ENSTİTÜSÜ"
+  },
+  {
+   "id": "L0019",
+   "roomId": "MUH-A-K2-37",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "ELK 623",
+   "courseName": "İLERİ ANTEN TEORİSİ",
+   "section": 1,
+   "studentCount": 4,
+   "instructorIds": [
+    "H073"
+   ],
+   "instructor": "Ufuk Gündüz",
+   "departmentCode": "1181",
+   "department": "ELEKTRİK - ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "FEN BİLİMLERİ ENSTİTÜSÜ"
+  },
+  {
+   "id": "L0020",
+   "roomId": "MUH-A-K2-37",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "ENVE 309",
+   "courseName": "ZEMİN MEKANİĞİ",
+   "section": 1,
+   "studentCount": 5,
+   "instructorIds": [
+    "H039"
+   ],
+   "instructor": "Yiğit Zengin",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0021",
+   "roomId": "MUH-A-K2-37",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MUHF 401",
+   "courseName": "MÜHENDİSLİKTE VAKA ANALİZİ",
+   "section": 7,
+   "studentCount": 40,
+   "instructorIds": [
+    "H044"
+   ],
+   "instructor": "Feride Başaran",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0022",
+   "roomId": "MUH-A-K2-37",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "MENG 449",
+   "courseName": "ISITMA HAVALANDIRMA",
+   "section": 1,
+   "studentCount": 24,
+   "instructorIds": [
+    "H090"
+   ],
+   "instructor": "Melis Sezer",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0023",
+   "roomId": "MUH-A-K2-37",
+   "weekday": 5,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "YDO 203",
+   "courseName": "READING & SPEAKING IN FOREIGN LANGUAGE",
+   "section": 2,
+   "studentCount": 11,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0024",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 1,
+   "start": "10:45",
+   "end": "13:20",
+   "courseCode": "IENG 403",
+   "courseName": "KALİTE PLANLAMA VE KONTROLÜ",
+   "section": 1,
+   "studentCount": 31,
+   "instructorIds": [
+    "H132"
+   ],
+   "instructor": "Erkan Duman",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0025",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "MENG 475",
+   "courseName": "NÜKLEER ENERJİ - I",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H064"
+   ],
+   "instructor": "Tolga Okur",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0026",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "MENG 434",
+   "courseName": "GELENEKSEL OLMAYAN İMALAT YÖNTEMLERİ",
+   "section": 1,
+   "studentCount": 31,
+   "instructorIds": [
+    "H142"
+   ],
+   "instructor": "Taner Yüce",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0027",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "CENG 111",
+   "courseName": "ALGORİTMALAR VE PROGRAMLAMA",
+   "section": 2,
+   "studentCount": 75,
+   "instructorIds": [
+    "H144"
+   ],
+   "instructor": "Derya Kalkan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0028",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 7,
+   "studentCount": 68,
+   "instructorIds": [
+    "H143"
+   ],
+   "instructor": "Hakan Bayram",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0029",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "CENG 111",
+   "courseName": "ALGORİTMALAR VE PROGRAMLAMA",
+   "section": 1,
+   "studentCount": 74,
+   "instructorIds": [
+    "H144"
+   ],
+   "instructor": "Derya Kalkan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0030",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 4,
+   "studentCount": 61,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0031",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "13:20",
+   "courseCode": "CENG 487",
+   "courseName": "DOĞAL DİL İŞLEME",
+   "section": 1,
+   "studentCount": 24,
+   "instructorIds": [
+    "H076"
+   ],
+   "instructor": "Pınar Toprak",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0032",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 3,
+   "start": "13:30",
+   "end": "16:05",
+   "courseCode": "CENG 235",
+   "courseName": "ALGORİTMALARLA SAYISAL ÇÖZÜMLEME",
+   "section": 1,
+   "studentCount": 71,
+   "instructorIds": [
+    "H122"
+   ],
+   "instructor": "Tuba Kaplanoğlu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0033",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 4,
+   "studentCount": 61,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0034",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 205",
+   "courseName": "TERMODİNAMİK - I",
+   "section": 1,
+   "studentCount": 88,
+   "instructorIds": [
+    "H090"
+   ],
+   "instructor": "Melis Sezer",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0035",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 7,
+   "studentCount": 68,
+   "instructorIds": [
+    "H143"
+   ],
+   "instructor": "Hakan Bayram",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0036",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "PDR 428",
+   "courseName": "KİŞİSEL GELİŞİM",
+   "section": 2,
+   "studentCount": 100,
+   "instructorIds": [
+    "H083"
+   ],
+   "instructor": "Kerem Kaplanoğlu",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0037",
+   "roomId": "MUH-A-K2-38",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "CENG 303",
+   "courseName": "BİLGİSAYAR MİMARİSİ",
+   "section": 2,
+   "studentCount": 61,
+   "instructorIds": [
+    "H037"
+   ],
+   "instructor": "Ülkü Çakır",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0038",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "11:30",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 4,
+   "studentCount": 82,
+   "instructorIds": [
+    "H095"
+   ],
+   "instructor": "Pınar Polat",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0039",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "CENG 305",
+   "courseName": "İŞLETİM SİSTEMLERİ",
+   "section": 2,
+   "studentCount": 59,
+   "instructorIds": [
+    "H035"
+   ],
+   "instructor": "Gizem Kılıç",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0040",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "CENG 305",
+   "courseName": "İŞLETİM SİSTEMLERİ",
+   "section": 1,
+   "studentCount": 67,
+   "instructorIds": [
+    "H035"
+   ],
+   "instructor": "Gizem Kılıç",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0041",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 411",
+   "courseName": "BAKIM TEKNİĞİ VE UYGULAMALARI",
+   "section": 2,
+   "studentCount": 19,
+   "instructorIds": [
+    "H032"
+   ],
+   "instructor": "Pınar Oktay",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0042",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 303",
+   "courseName": "MAKİNA ELEMANLARI - I",
+   "section": 2,
+   "studentCount": 75,
+   "instructorIds": [
+    "H079"
+   ],
+   "instructor": "Figen Uslu",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0043",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MENG 325",
+   "courseName": "ISI TRANSFERİ",
+   "section": 2,
+   "studentCount": 69,
+   "instructorIds": [
+    "H072"
+   ],
+   "instructor": "Mert Çınar",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0044",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "MENG 207",
+   "courseName": "MUKAVEMET - I",
+   "section": 2,
+   "studentCount": 116,
+   "instructorIds": [
+    "H135"
+   ],
+   "instructor": "Onur Karaca",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0045",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 3,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MENG 101",
+   "courseName": "TEKNİK RESİM - I",
+   "section": 1,
+   "studentCount": 77,
+   "instructorIds": [
+    "H099"
+   ],
+   "instructor": "Zeynep Sarı",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0046",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "MENG 431",
+   "courseName": "KOMPOZİT MALZEMELER VE ÜRETİM YÖNTEMLERİ",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H135"
+   ],
+   "instructor": "Onur Karaca",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0047",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 4,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MAT 357",
+   "courseName": "OLASILIK VE İSTATİSTİK",
+   "section": 1,
+   "studentCount": 85,
+   "instructorIds": [
+    "H136"
+   ],
+   "instructor": "Hande Uslu",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0048",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 4,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "TENG 405",
+   "courseName": "TEKSTİL MALZEMELERİ",
+   "section": 1,
+   "studentCount": 16,
+   "instructorIds": [
+    "H130"
+   ],
+   "instructor": "Leyla Yazıcı",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0049",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "IST 403",
+   "courseName": "YÖNETİM VE ORGANİZASYON",
+   "section": 1,
+   "studentCount": 80,
+   "instructorIds": [
+    "H051"
+   ],
+   "instructor": "Burak Erdem",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0050",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 468",
+   "courseName": "SOĞUTMA",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H049"
+   ],
+   "instructor": "Sevgi Doğru",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0051",
+   "roomId": "MUH-A-K2-42",
+   "weekday": 5,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "MENG 468",
+   "courseName": "SOĞUTMA",
+   "section": 1,
+   "studentCount": 24,
+   "instructorIds": [
+    "H049"
+   ],
+   "instructor": "Sevgi Doğru",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0052",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 1,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "KIM 124",
+   "courseName": "ORGANİK KİMYA",
+   "section": 1,
+   "studentCount": 41,
+   "instructorIds": [
+    "H046"
+   ],
+   "instructor": "Derya Doğru",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0053",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "TENG 526",
+   "courseName": "HIGH PERFORMANCE FIBERS",
+   "section": 1,
+   "studentCount": 15,
+   "instructorIds": [
+    "H029"
+   ],
+   "instructor": "Dilan Karaca",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0054",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "TENG 498",
+   "courseName": "RENK BİLGİSİ VE ÖLÇÜMÜ",
+   "section": 1,
+   "studentCount": 45,
+   "instructorIds": [
+    "H025"
+   ],
+   "instructor": "Zeynep Coşkun",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0055",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "09:50",
+   "end": "10:35",
+   "courseCode": "TENG 473",
+   "courseName": "BASKI TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 12,
+   "instructorIds": [
+    "H017"
+   ],
+   "instructor": "Yasemin Zengin",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0056",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "TENG 305",
+   "courseName": "KONFEKSİYON MAKİNALARI",
+   "section": 1,
+   "studentCount": 9,
+   "instructorIds": [
+    "H023"
+   ],
+   "instructor": "Berna Kalkan",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0057",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "TENG 306",
+   "courseName": "NONWOVEN",
+   "section": 1,
+   "studentCount": 23,
+   "instructorIds": [
+    "H048"
+   ],
+   "instructor": "Yiğit Sönmez",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0058",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:05",
+   "courseCode": "TENG 555",
+   "courseName": "TEKSTİL MÜHENDİSLİĞİNDE TASARIM",
+   "section": 1,
+   "studentCount": 8,
+   "instructorIds": [
+    "H048"
+   ],
+   "instructor": "Yiğit Sönmez",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0059",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "16:10",
+   "end": "16:55",
+   "courseCode": "TENG 555",
+   "courseName": "TEKSTİL MÜHENDİSLİĞİNDE TASARIM",
+   "section": 2,
+   "studentCount": 6,
+   "instructorIds": [
+    "H048"
+   ],
+   "instructor": "Yiğit Sönmez",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0060",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 418",
+   "courseName": "KALİTE KONTROL",
+   "section": 2,
+   "studentCount": 26,
+   "instructorIds": [
+    "H139"
+   ],
+   "instructor": "Yiğit Doğru",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0061",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 2,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 4,
+   "studentCount": 18,
+   "instructorIds": [
+    "H056"
+   ],
+   "instructor": "Emre Kalkan",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0062",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 7,
+   "studentCount": 37,
+   "instructorIds": [
+    "H089"
+   ],
+   "instructor": "Onur Çınar",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0063",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "TENG 502",
+   "courseName": "TEXTILE AUXULARIES",
+   "section": 1,
+   "studentCount": 14,
+   "instructorIds": [
+    "H101"
+   ],
+   "instructor": "Sevgi Sezer",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0064",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "TENG 465",
+   "courseName": "WOVEN STRUCTURES ANALYSIS",
+   "section": 1,
+   "studentCount": 8,
+   "instructorIds": [
+    "H052"
+   ],
+   "instructor": "Aslı Başaran",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0065",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MUHF 401",
+   "courseName": "MÜHENDİSLİKTE VAKA ANALİZİ",
+   "section": 5,
+   "studentCount": 30,
+   "instructorIds": [
+    "H130"
+   ],
+   "instructor": "Leyla Yazıcı",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0066",
+   "roomId": "MUH-A-K2-43",
+   "weekday": 5,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "MENG 473",
+   "courseName": "CNC PROGRAMLAMA",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H067"
+   ],
+   "instructor": "Zeynep Altay",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0067",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 1,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "CENG 303",
+   "courseName": "BİLGİSAYAR MİMARİSİ",
+   "section": 1,
+   "studentCount": 60,
+   "instructorIds": [
+    "H037"
+   ],
+   "instructor": "Ülkü Çakır",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0068",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 352",
+   "courseName": "MAKİNE ÖĞRENMESİNE GİRİŞ",
+   "section": 3,
+   "studentCount": 40,
+   "instructorIds": [
+    "H112"
+   ],
+   "instructor": "Ufuk Erkan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0069",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 2,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MUHF 402",
+   "courseName": "DİSİPLİNLERARASI MÜHENDİSLİK PROJESİ",
+   "section": 5,
+   "studentCount": 40,
+   "instructorIds": [
+    "H009"
+   ],
+   "instructor": "Figen Kaplanoğlu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0070",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 8,
+   "studentCount": 81,
+   "instructorIds": [
+    "H059"
+   ],
+   "instructor": "Sevgi Uslu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0071",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "CENG 305",
+   "courseName": "İŞLETİM SİSTEMLERİ",
+   "section": 2,
+   "studentCount": 59,
+   "instructorIds": [
+    "H035"
+   ],
+   "instructor": "Gizem Kılıç",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0072",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "IENG 418",
+   "courseName": "SERVİS SİSTEMLERİ",
+   "section": 1,
+   "studentCount": 40,
+   "instructorIds": [
+    "H065"
+   ],
+   "instructor": "Rana Kalkan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0073",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "CENG 140",
+   "courseName": "BİLGİSAYAR MÜHENDİSLİĞİNE GİRİŞ",
+   "section": 2,
+   "studentCount": 69,
+   "instructorIds": [
+    "H047"
+   ],
+   "instructor": "Yasemin Işık",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0074",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "CENG 307",
+   "courseName": "WEB TABANLI TEKNOLOJİLER",
+   "section": 2,
+   "studentCount": 80,
+   "instructorIds": [
+    "H081"
+   ],
+   "instructor": "Ahmet Ceylan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0075",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "CENG 405",
+   "courseName": "BİLGİSAYAR BİLİMLERİNDE GÜNCEL KONULAR - I",
+   "section": 1,
+   "studentCount": 40,
+   "instructorIds": [
+    "H047"
+   ],
+   "instructor": "Yasemin Işık",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0076",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "CENG 235",
+   "courseName": "ALGORİTMALARLA SAYISAL ÇÖZÜMLEME",
+   "section": 2,
+   "studentCount": 58,
+   "instructorIds": [
+    "H122"
+   ],
+   "instructor": "Tuba Kaplanoğlu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0077",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 5,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "CIVE 473",
+   "courseName": "COĞRAFİ BİLGİ SİSTEMLERİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 22,
+   "instructorIds": [
+    "H098"
+   ],
+   "instructor": "Canan Uslu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0078",
+   "roomId": "MUH-A-K2-44",
+   "weekday": 5,
+   "start": "14:25",
+   "end": "16:05",
+   "courseCode": "CENG 305",
+   "courseName": "İŞLETİM SİSTEMLERİ",
+   "section": 1,
+   "studentCount": 67,
+   "instructorIds": [
+    "H035"
+   ],
+   "instructor": "Gizem Kılıç",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0079",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 431",
+   "courseName": "MİKRODALGA UYGULAMALARI",
+   "section": 1,
+   "studentCount": 20,
+   "instructorIds": [
+    "H050"
+   ],
+   "instructor": "Yiğit Eren",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0080",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "KIM 117",
+   "courseName": "GENEL KİMYA",
+   "section": 4,
+   "studentCount": 78,
+   "instructorIds": [
+    "H096"
+   ],
+   "instructor": "Deniz Gündüz",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0081",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 6,
+   "studentCount": 56,
+   "instructorIds": [
+    "H078"
+   ],
+   "instructor": "Burak Kalkan",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0082",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 203",
+   "courseName": "DEVRE ANALİZİ - I",
+   "section": 1,
+   "studentCount": 95,
+   "instructorIds": [
+    "H002"
+   ],
+   "instructor": "Taner Erkan",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0083",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MUHF 401",
+   "courseName": "MÜHENDİSLİKTE VAKA ANALİZİ",
+   "section": 2,
+   "studentCount": 33,
+   "instructorIds": [
+    "H027"
+   ],
+   "instructor": "Merve Gezer",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0084",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 2,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "IENG 208",
+   "courseName": "MÜHENDİSLİK EKONOMİSİ",
+   "section": 4,
+   "studentCount": 34,
+   "instructorIds": [
+    "H028"
+   ],
+   "instructor": "Taner Varol",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0085",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "FENG 443",
+   "courseName": "YENİ ÜRÜN GELİŞTİRME",
+   "section": 1,
+   "studentCount": 14,
+   "instructorIds": [
+    "H134"
+   ],
+   "instructor": "Oğuz Ekinci",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0086",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MUHF 401",
+   "courseName": "MÜHENDİSLİKTE VAKA ANALİZİ",
+   "section": 3,
+   "studentCount": 30,
+   "instructorIds": [
+    "H043"
+   ],
+   "instructor": "Kaan Altay",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0087",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 6,
+   "studentCount": 56,
+   "instructorIds": [
+    "H078"
+   ],
+   "instructor": "Burak Kalkan",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0088",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "FENG 322",
+   "courseName": "GIDALARIN FİZİKSEL ÖZELLİKLERİ",
+   "section": 1,
+   "studentCount": 32,
+   "instructorIds": [
+    "H103"
+   ],
+   "instructor": "Yasemin Altay",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0089",
+   "roomId": "MUH-A-K2-48",
+   "weekday": 5,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "YDO 203",
+   "courseName": "READING & SPEAKING IN FOREIGN LANGUAGE",
+   "section": 1,
+   "studentCount": 58,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0090",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "FENG 307",
+   "courseName": "YAĞ TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 16,
+   "instructorIds": [
+    "H018"
+   ],
+   "instructor": "Taner Kalkan",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0091",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 1,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "FENG 401",
+   "courseName": "PROJE TEKNİĞİ",
+   "section": 1,
+   "studentCount": 20,
+   "instructorIds": [
+    "H126"
+   ],
+   "instructor": "Mert Karaca",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0092",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MUHF 401",
+   "courseName": "MÜHENDİSLİKTE VAKA ANALİZİ",
+   "section": 1,
+   "studentCount": 35,
+   "instructorIds": [
+    "H027"
+   ],
+   "instructor": "Merve Gezer",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0093",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 2,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "FENG 401",
+   "courseName": "PROJE TEKNİĞİ",
+   "section": 1,
+   "studentCount": 20,
+   "instructorIds": [
+    "H126"
+   ],
+   "instructor": "Mert Karaca",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0094",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "FENG 477",
+   "courseName": "PROFESSIONAL FOREING LANGUAGE-I (ENGLISH)",
+   "section": 1,
+   "studentCount": 6,
+   "instructorIds": [
+    "H103"
+   ],
+   "instructor": "Yasemin Altay",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0095",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "FENG 327",
+   "courseName": "SÜT TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 12,
+   "instructorIds": [
+    "H105"
+   ],
+   "instructor": "Kerem Karaca",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0096",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 2,
+   "start": "18:40",
+   "end": "20:15",
+   "courseCode": "IENG 303",
+   "courseName": "İŞLETME YÖNETİMİ",
+   "section": 2,
+   "studentCount": 18,
+   "instructorIds": [
+    "H080"
+   ],
+   "instructor": "Tuba Bayram",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0097",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "09:40",
+   "courseCode": "FENG 207",
+   "courseName": "GIDA BİYOKİMYASI",
+   "section": 1,
+   "studentCount": 22,
+   "instructorIds": [
+    "H104"
+   ],
+   "instructor": "Taner Sönmez",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0098",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "FENG 201",
+   "courseName": "TERMODİNAMİK",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H103"
+   ],
+   "instructor": "Yasemin Altay",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0099",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "FENG 435",
+   "courseName": "TEMEL DUYUSAL ANALİZ YÖNTEMLERİ",
+   "section": 1,
+   "studentCount": 7,
+   "instructorIds": [
+    "H043"
+   ],
+   "instructor": "Kaan Altay",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0100",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MUHF 401",
+   "courseName": "MÜHENDİSLİKTE VAKA ANALİZİ",
+   "section": 4,
+   "studentCount": 28,
+   "instructorIds": [
+    "H054"
+   ],
+   "instructor": "Figen Bozkurt",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0101",
+   "roomId": "MUH-A-K2-49",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "FENG 333",
+   "courseName": "GIDA ENDÜSTRİSİNDE FİZİKSEL AYIRMA TEKNİKLERİ",
+   "section": 1,
+   "studentCount": 33,
+   "instructorIds": [
+    "H038"
+   ],
+   "instructor": "Hakan Gündüz",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0102",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "EEEN 459",
+   "courseName": "ENERJİ İLETİMİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H107"
+   ],
+   "instructor": "Figen Mutlu",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0103",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "KMUH 311",
+   "courseName": "ORGANİK TEKNOLOJİLER",
+   "section": 1,
+   "studentCount": 49,
+   "instructorIds": [
+    "H114"
+   ],
+   "instructor": "Canan Oral",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0104",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "KMUH 461",
+   "courseName": "BİYOTEKNOLOJİ",
+   "section": 1,
+   "studentCount": 43,
+   "instructorIds": [
+    "H062"
+   ],
+   "instructor": "Berna Kurt",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0105",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 6,
+   "studentCount": 34,
+   "instructorIds": [
+    "H123"
+   ],
+   "instructor": "Sevgi Çınar",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0106",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "PDR 428",
+   "courseName": "KİŞİSEL GELİŞİM",
+   "section": 1,
+   "studentCount": 100,
+   "instructorIds": [
+    "H083"
+   ],
+   "instructor": "Kerem Kaplanoğlu",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0107",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "13:20",
+   "courseCode": "FBE 610",
+   "courseName": "BİLİMSEL ARAŞTIRMA TEKNİKLERİ VE ETİK",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H097"
+   ],
+   "instructor": "Tolga Akın",
+   "departmentCode": "1161",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "FEN BİLİMLERİ ENSTİTÜSÜ"
+  },
+  {
+   "id": "L0108",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 8,
+   "studentCount": 69,
+   "instructorIds": [
+    "H092"
+   ],
+   "instructor": "Mehmet Pekcan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0109",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 4,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 6,
+   "studentCount": 34,
+   "instructorIds": [
+    "H123"
+   ],
+   "instructor": "Sevgi Çınar",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0110",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "KRY 401",
+   "courseName": "KARİYER PLANLAMA",
+   "section": 10,
+   "studentCount": 21,
+   "instructorIds": [
+    "H054"
+   ],
+   "instructor": "Figen Bozkurt",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0111",
+   "roomId": "MUH-A-K2-50",
+   "weekday": 5,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 427",
+   "courseName": "ANTENLER VE YAYINIM",
+   "section": 1,
+   "studentCount": 25,
+   "instructorIds": [
+    "H073"
+   ],
+   "instructor": "Ufuk Gündüz",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0112",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "12:25",
+   "courseCode": "IENG 321",
+   "courseName": "YÖNEYLEM ARAŞTIRMASI",
+   "section": 1,
+   "studentCount": 64,
+   "instructorIds": [
+    "H136"
+   ],
+   "instructor": "Hande Uslu",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0113",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "MENG 321",
+   "courseName": "İSTATİSTİK",
+   "section": 1,
+   "studentCount": 109,
+   "instructorIds": [
+    "H113"
+   ],
+   "instructor": "Elif Yazıcı",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0114",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "MENG 431",
+   "courseName": "KOMPOZİT MALZEMELER VE ÜRETİM YÖNTEMLERİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H135"
+   ],
+   "instructor": "Onur Karaca",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0115",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 408",
+   "courseName": "METALLER İÇİN YÜZEY İŞLEMLERİ",
+   "section": 2,
+   "studentCount": 23,
+   "instructorIds": [
+    "H036"
+   ],
+   "instructor": "Ferhat Aksoy",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0116",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 303",
+   "courseName": "MAKİNA ELEMANLARI - I",
+   "section": 1,
+   "studentCount": 87,
+   "instructorIds": [
+    "H120"
+   ],
+   "instructor": "Mert Varol",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0117",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MENG 325",
+   "courseName": "ISI TRANSFERİ",
+   "section": 1,
+   "studentCount": 59,
+   "instructorIds": [
+    "H070"
+   ],
+   "instructor": "Mehmet Çınar",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0118",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 2,
+   "studentCount": 58,
+   "instructorIds": [
+    "H056"
+   ],
+   "instructor": "Emre Kalkan",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0119",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 413",
+   "courseName": "HİDROLİK VE PNÖMATİK DEVRELER",
+   "section": 2,
+   "studentCount": 11,
+   "instructorIds": [
+    "H056"
+   ],
+   "instructor": "Emre Kalkan",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0120",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "12:25",
+   "courseCode": "MENG 101",
+   "courseName": "TEKNİK RESİM - I",
+   "section": 2,
+   "studentCount": 78,
+   "instructorIds": [
+    "H067"
+   ],
+   "instructor": "Zeynep Altay",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0121",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "MENG 307",
+   "courseName": "ÖLÇME TEKNİĞİ",
+   "section": 2,
+   "studentCount": 19,
+   "instructorIds": [
+    "H120"
+   ],
+   "instructor": "Mert Varol",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0122",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 205",
+   "courseName": "TERMODİNAMİK - I",
+   "section": 2,
+   "studentCount": 94,
+   "instructorIds": [
+    "H049"
+   ],
+   "instructor": "Sevgi Doğru",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0123",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "EEEN 341",
+   "courseName": "ELEKTRİK MAKİNALARI",
+   "section": 1,
+   "studentCount": 14,
+   "instructorIds": [
+    "H008"
+   ],
+   "instructor": "Gamze Toprak",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0124",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 4,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "IENG 104",
+   "courseName": "MÜHENDİSLER İÇİN GENEL EKONOMİ",
+   "section": 2,
+   "studentCount": 95,
+   "instructorIds": [
+    "H028"
+   ],
+   "instructor": "Taner Varol",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0125",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "TENG 460",
+   "courseName": "TEKSTİL MAKİNALARI",
+   "section": 1,
+   "studentCount": 18,
+   "instructorIds": [
+    "H130"
+   ],
+   "instructor": "Leyla Yazıcı",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0126",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MENG 205",
+   "courseName": "TERMODİNAMİK - I",
+   "section": 3,
+   "studentCount": 60,
+   "instructorIds": [
+    "H090"
+   ],
+   "instructor": "Melis Sezer",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0127",
+   "roomId": "MUH-A-K2-54",
+   "weekday": 5,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "MENG 455",
+   "courseName": "SIKIŞTIRILABİLİR AKIŞLAR",
+   "section": 1,
+   "studentCount": 10,
+   "instructorIds": [
+    "H072"
+   ],
+   "instructor": "Mert Çınar",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0128",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 1,
+   "start": "10:45",
+   "end": "11:30",
+   "courseCode": "TENG 401",
+   "courseName": "EVALUATION OF TEXTILE CHEMICAL PROPERTIES",
+   "section": 1,
+   "studentCount": 17,
+   "instructorIds": [
+    "H089"
+   ],
+   "instructor": "Onur Çınar",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0129",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 1,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "TENG 333",
+   "courseName": "BOYA TEKNOLOJİSİ VE MAKİNELERİ",
+   "section": 1,
+   "studentCount": 10,
+   "instructorIds": [
+    "H083"
+   ],
+   "instructor": "Kerem Kaplanoğlu",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0130",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "TENG 224",
+   "courseName": "TEKSTİL TERBİYESİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 14,
+   "instructorIds": [
+    "H029"
+   ],
+   "instructor": "Dilan Karaca",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0131",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "TENG 482",
+   "courseName": "COMFORT PROPERTIES IN TEXTILE SURFACES",
+   "section": 1,
+   "studentCount": 16,
+   "instructorIds": [
+    "H052"
+   ],
+   "instructor": "Aslı Başaran",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0132",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "TENG 486",
+   "courseName": "TECHNICAL ENGLISH - I",
+   "section": 1,
+   "studentCount": 15,
+   "instructorIds": [
+    "H094"
+   ],
+   "instructor": "Serkan Ünal",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0133",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "TENG 221",
+   "courseName": "GENEL ÖRME TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 10,
+   "instructorIds": [
+    "H014"
+   ],
+   "instructor": "Vildan Akın",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0134",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "TENG 107",
+   "courseName": "NATURAL FIBERS",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H094"
+   ],
+   "instructor": "Serkan Ünal",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0135",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "TENG 510",
+   "courseName": "TEXTILE FIBER PHYSIC AND MECHANICS",
+   "section": 1,
+   "studentCount": 6,
+   "instructorIds": [
+    "H086"
+   ],
+   "instructor": "Vildan Duman",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0136",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "MENG 441",
+   "courseName": "İÇTEN YANMALI MOTORLAR - I",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H085"
+   ],
+   "instructor": "Oğuz Tuna",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0137",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "TENG 315",
+   "courseName": "MEKANİZMA TEKNİĞİ",
+   "section": 1,
+   "studentCount": 16,
+   "instructorIds": [
+    "H130"
+   ],
+   "instructor": "Leyla Yazıcı",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0138",
+   "roomId": "MUH-A-K2-55",
+   "weekday": 4,
+   "start": "09:50",
+   "end": "11:30",
+   "courseCode": "FENG 213",
+   "courseName": "GIDA MİKROBİYOLOJİSİ",
+   "section": 1,
+   "studentCount": 10,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0139",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "EEEN 392",
+   "courseName": "ELEKTRİK MAKİNALARI - I",
+   "section": 1,
+   "studentCount": 51,
+   "instructorIds": [
+    "H131"
+   ],
+   "instructor": "Ufuk Güven",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0140",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:05",
+   "courseCode": "KMUH 354",
+   "courseName": "AYIRMA İŞLEMLERİ",
+   "section": 1,
+   "studentCount": 107,
+   "instructorIds": [
+    "H041"
+   ],
+   "instructor": "Merve Uslu",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0141",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 475",
+   "courseName": "NÜKLEER ENERJİ - I",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H064"
+   ],
+   "instructor": "Tolga Okur",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0142",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "KMUH 101",
+   "courseName": "GENEL KİMYA-I",
+   "section": 1,
+   "studentCount": 88,
+   "instructorIds": [
+    "H121"
+   ],
+   "instructor": "Emre Gezer",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0143",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 2,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 1,
+   "studentCount": 94,
+   "instructorIds": [
+    "H061"
+   ],
+   "instructor": "Murat Ünal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0144",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "KMUH 214",
+   "courseName": "NADİR TOPRAK METALLERİ",
+   "section": 1,
+   "studentCount": 37,
+   "instructorIds": [
+    "H084"
+   ],
+   "instructor": "Emre Bayram",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0145",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "FENG 110",
+   "courseName": "GIDA MÜHENDİSLİĞİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 26,
+   "instructorIds": [
+    "H054"
+   ],
+   "instructor": "Figen Bozkurt",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0146",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 434",
+   "courseName": "GELENEKSEL OLMAYAN İMALAT YÖNTEMLERİ",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H142"
+   ],
+   "instructor": "Taner Yüce",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0147",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 2,
+   "start": "18:40",
+   "end": "20:15",
+   "courseCode": "MENG 417",
+   "courseName": "YORULMA HESAPLARI",
+   "section": 2,
+   "studentCount": 22,
+   "instructorIds": [
+    "H142"
+   ],
+   "instructor": "Taner Yüce",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0148",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "KMUH 404",
+   "courseName": "KİMYA MÜHENDİSLİĞİNDE PROSES TASARIMI I",
+   "section": 1,
+   "studentCount": 73,
+   "instructorIds": [
+    "H016"
+   ],
+   "instructor": "Hande Yalın",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0149",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "KMUH 360",
+   "courseName": "POLİMER BİLİMİ VE MÜHENDİSLİĞİ",
+   "section": 1,
+   "studentCount": 50,
+   "instructorIds": [
+    "H016"
+   ],
+   "instructor": "Hande Yalın",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0150",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:05",
+   "courseCode": "TENG 502",
+   "courseName": "TEKSTİL YARDIMCI MADDELERİ",
+   "section": 2,
+   "studentCount": 9,
+   "instructorIds": [
+    "H101"
+   ],
+   "instructor": "Sevgi Sezer",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0151",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "MENG 453",
+   "courseName": "ENERJİ DÖNÜŞÜM PRENSİPLERİ",
+   "section": 2,
+   "studentCount": 17,
+   "instructorIds": [
+    "H045"
+   ],
+   "instructor": "Irmak Çınar",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0152",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 10,
+   "studentCount": 61,
+   "instructorIds": [
+    "H058"
+   ],
+   "instructor": "Leyla Coşkun",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0153",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "KMUH 201",
+   "courseName": "ANALİTİK KİMYA",
+   "section": 1,
+   "studentCount": 81,
+   "instructorIds": [
+    "H114"
+   ],
+   "instructor": "Canan Oral",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0154",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 4,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "KMUH 302",
+   "courseName": "ORGANİK KİMYA LABORATUVARI",
+   "section": 1,
+   "studentCount": 73,
+   "instructorIds": [
+    "H114"
+   ],
+   "instructor": "Canan Oral",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0155",
+   "roomId": "MUH-A-K2-56",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "KMUH 101",
+   "courseName": "GENEL KİMYA-I",
+   "section": 1,
+   "studentCount": 88,
+   "instructorIds": [
+    "H121"
+   ],
+   "instructor": "Emre Gezer",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0156",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 1,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "ING 113",
+   "courseName": "ADVANCED ENGLISH - I",
+   "section": 3,
+   "studentCount": 91,
+   "instructorIds": [
+    "H101"
+   ],
+   "instructor": "Sevgi Sezer",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0157",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 301",
+   "courseName": "ELECTROMAGNETIC WAVES",
+   "section": 5,
+   "studentCount": 2,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0158",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 427",
+   "courseName": "ANTENLER VE YAYINIM",
+   "section": 2,
+   "studentCount": 27,
+   "instructorIds": [
+    "H073"
+   ],
+   "instructor": "Ufuk Gündüz",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0159",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 1,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "EEEN 392",
+   "courseName": "ELEKTRİK MAKİNALARI - I",
+   "section": 4,
+   "studentCount": 52,
+   "instructorIds": [
+    "H106"
+   ],
+   "instructor": "Nihat Oktay",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0160",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 2,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "IENG 319",
+   "courseName": "ÜRETİM PLANLAMA VE KONTROLÜ",
+   "section": 1,
+   "studentCount": 75,
+   "instructorIds": [
+    "H005"
+   ],
+   "instructor": "Erkan Uslu",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0161",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 9,
+   "studentCount": 93,
+   "instructorIds": [
+    "H012"
+   ],
+   "instructor": "Sinan Bilgin",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0162",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "YDO 302",
+   "courseName": "FOREIGN LANGUAGE FOR BUSINESS",
+   "section": 1,
+   "studentCount": 25,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0163",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "CENG 193",
+   "courseName": "BİLGİSAYAR - I",
+   "section": 3,
+   "studentCount": 21,
+   "instructorIds": [
+    "H082"
+   ],
+   "instructor": "Serkan Erkan",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0164",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "IENG 228",
+   "courseName": "ENTEGRE YÖNETİM SİSTEMLERİ",
+   "section": 1,
+   "studentCount": 34,
+   "instructorIds": [
+    "H109"
+   ],
+   "instructor": "Bora Bozkurt",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0165",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "MAT 225",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 2,
+   "studentCount": 56,
+   "instructorIds": [
+    "H008"
+   ],
+   "instructor": "Gamze Toprak",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0166",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 19,
+   "studentCount": 75,
+   "instructorIds": [
+    "H022"
+   ],
+   "instructor": "Vildan Güven",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0167",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 9,
+   "studentCount": 93,
+   "instructorIds": [
+    "H012"
+   ],
+   "instructor": "Sinan Bilgin",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0168",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 4,
+   "start": "18:40",
+   "end": "21:05",
+   "courseCode": "MAT 225",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 3,
+   "studentCount": 41,
+   "instructorIds": [
+    "H073"
+   ],
+   "instructor": "Ufuk Gündüz",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0169",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MAT 229",
+   "courseName": "DOĞRUSAL CEBİR",
+   "section": 1,
+   "studentCount": 85,
+   "instructorIds": [
+    "H133"
+   ],
+   "instructor": "Vildan Uysal",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0170",
+   "roomId": "MUH-A-K3-33",
+   "weekday": 5,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "EEEN 205",
+   "courseName": "SAYISAL SİSTEMLER - I",
+   "section": 3,
+   "studentCount": 84,
+   "instructorIds": [
+    "H007"
+   ],
+   "instructor": "Onur Uysal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0171",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "ENVE 437",
+   "courseName": "ATIKSULARIN ARITILMASI",
+   "section": 1,
+   "studentCount": 2,
+   "instructorIds": [
+    "H093"
+   ],
+   "instructor": "Murat Gündüz",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0172",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 1,
+   "start": "12:35",
+   "end": "15:10",
+   "courseCode": "ENVE 321",
+   "courseName": "SU GETİRME VE KANALİZASYON",
+   "section": 1,
+   "studentCount": 4,
+   "instructorIds": [
+    "H102"
+   ],
+   "instructor": "Gökhan Tekin",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0173",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "MENG 413",
+   "courseName": "HİDROLİK VE PNÖMATİK DEVRELER",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H056"
+   ],
+   "instructor": "Emre Kalkan",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0174",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "ENVE 317",
+   "courseName": "FİZİKOKİMYASAL PROSESLER",
+   "section": 1,
+   "studentCount": 7,
+   "instructorIds": [
+    "H075"
+   ],
+   "instructor": "Erkan Uysal",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0175",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "ENVE 313",
+   "courseName": "HİDROLOJİ",
+   "section": 1,
+   "studentCount": 1,
+   "instructorIds": [
+    "H117"
+   ],
+   "instructor": "Kaan Güven",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0176",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "ENVE 301",
+   "courseName": "TEMEL İŞLEMLER",
+   "section": 1,
+   "studentCount": 6,
+   "instructorIds": [
+    "H075"
+   ],
+   "instructor": "Erkan Uysal",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0177",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 3,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "ENVE 437",
+   "courseName": "ATIKSULARIN ARITILMASI",
+   "section": 1,
+   "studentCount": 2,
+   "instructorIds": [
+    "H093"
+   ],
+   "instructor": "Murat Gündüz",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0178",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "YDO 204",
+   "courseName": "TECHNICAL FOREIGN LANGUAGE - I",
+   "section": 1,
+   "studentCount": 3,
+   "instructorIds": [
+    "H063"
+   ],
+   "instructor": "Vildan Karaca",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0179",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 4,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "ENVE 305",
+   "courseName": "SU KALİTESİ KONTROLÜ",
+   "section": 1,
+   "studentCount": 47,
+   "instructorIds": [
+    "H075"
+   ],
+   "instructor": "Erkan Uysal",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0180",
+   "roomId": "MUH-A-K3-34",
+   "weekday": 4,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "ENVE 321",
+   "courseName": "SU GETİRME VE KANALİZASYON",
+   "section": 1,
+   "studentCount": 4,
+   "instructorIds": [
+    "H102"
+   ],
+   "instructor": "Gökhan Tekin",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0181",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MENG 309",
+   "courseName": "AKIŞKANLAR MEKANİĞİ - I",
+   "section": 1,
+   "studentCount": 143,
+   "instructorIds": [
+    "H085"
+   ],
+   "instructor": "Oğuz Tuna",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0182",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 1,
+   "start": "12:35",
+   "end": "15:10",
+   "courseCode": "MENG 203",
+   "courseName": "MALZEME - I",
+   "section": 2,
+   "studentCount": 92,
+   "instructorIds": [
+    "H036"
+   ],
+   "instructor": "Ferhat Aksoy",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0183",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "MENG 325",
+   "courseName": "ISI TRANSFERİ",
+   "section": 1,
+   "studentCount": 59,
+   "instructorIds": [
+    "H070"
+   ],
+   "instructor": "Mehmet Çınar",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0184",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 325",
+   "courseName": "ISI TRANSFERİ",
+   "section": 3,
+   "studentCount": 61,
+   "instructorIds": [
+    "H070"
+   ],
+   "instructor": "Mehmet Çınar",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0185",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "KIM 117",
+   "courseName": "GENEL KİMYA",
+   "section": 2,
+   "studentCount": 119,
+   "instructorIds": [
+    "H115"
+   ],
+   "instructor": "Bora Yazıcı",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0186",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 3,
+   "studentCount": 92,
+   "instructorIds": [
+    "H010"
+   ],
+   "instructor": "Tolga Gezer",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0187",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "MENG 207",
+   "courseName": "MUKAVEMET - I",
+   "section": 1,
+   "studentCount": 114,
+   "instructorIds": [
+    "H139"
+   ],
+   "instructor": "Yiğit Doğru",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0188",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MENG 303",
+   "courseName": "MAKİNA ELEMANLARI - I",
+   "section": 3,
+   "studentCount": 92,
+   "instructorIds": [
+    "H120"
+   ],
+   "instructor": "Mert Varol",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0189",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 311",
+   "courseName": "OTOMATİK KONTROL",
+   "section": 2,
+   "studentCount": 93,
+   "instructorIds": [
+    "H124"
+   ],
+   "instructor": "Rana Sönmez",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0190",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "MENG 307",
+   "courseName": "ÖLÇME TEKNİĞİ",
+   "section": 1,
+   "studentCount": 40,
+   "instructorIds": [
+    "H120"
+   ],
+   "instructor": "Mert Varol",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0191",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "KMUH 255",
+   "courseName": "KİMYASAL REAKSİYON MÜHENDİSLİĞİ",
+   "section": 1,
+   "studentCount": 104,
+   "instructorIds": [
+    "H062"
+   ],
+   "instructor": "Berna Kurt",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0192",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 3,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MENG 309",
+   "courseName": "AKIŞKANLAR MEKANİĞİ - I",
+   "section": 2,
+   "studentCount": 79,
+   "instructorIds": [
+    "H045"
+   ],
+   "instructor": "Irmak Çınar",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0193",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "MENG 305",
+   "courseName": "TALAŞLI İMALAT VE TAKIM TEZGAHLARI",
+   "section": 2,
+   "studentCount": 21,
+   "instructorIds": [
+    "H099"
+   ],
+   "instructor": "Zeynep Sarı",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0194",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 3,
+   "studentCount": 90,
+   "instructorIds": [
+    "H011"
+   ],
+   "instructor": "Dilan Önal",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0195",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 3,
+   "studentCount": 92,
+   "instructorIds": [
+    "H010"
+   ],
+   "instructor": "Tolga Gezer",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0196",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 4,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "EEEN 213",
+   "courseName": "ELEKTRİK ELEKTRONİK MÜHENDİSLİĞİNİN TEMELLERİ",
+   "section": 2,
+   "studentCount": 39,
+   "instructorIds": [
+    "H119"
+   ],
+   "instructor": "Halil Başaran",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0197",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MENG 311",
+   "courseName": "OTOMATİK KONTROL",
+   "section": 1,
+   "studentCount": 85,
+   "instructorIds": [
+    "H124"
+   ],
+   "instructor": "Rana Sönmez",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0198",
+   "roomId": "MUH-A-K3-35",
+   "weekday": 5,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MENG 311",
+   "courseName": "OTOMATİK KONTROL",
+   "section": 3,
+   "studentCount": 102,
+   "instructorIds": [
+    "H124"
+   ],
+   "instructor": "Rana Sönmez",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0199",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "CENG 309",
+   "courseName": "İŞARET İŞLEME",
+   "section": 1,
+   "studentCount": 116,
+   "instructorIds": [
+    "H077"
+   ],
+   "instructor": "Tuba Oktay",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0200",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 1,
+   "start": "12:35",
+   "end": "15:10",
+   "courseCode": "CENG 241",
+   "courseName": "BİLİMSEL HESAPLAMA",
+   "section": 1,
+   "studentCount": 122,
+   "instructorIds": [
+    "H116"
+   ],
+   "instructor": "Serkan Gezer",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0201",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "CENG 221",
+   "courseName": "SAYISAL SİSTEMLER",
+   "section": 1,
+   "studentCount": 135,
+   "instructorIds": [
+    "H077"
+   ],
+   "instructor": "Tuba Oktay",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0202",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 1,
+   "start": "18:40",
+   "end": "20:15",
+   "courseCode": "MENG 321",
+   "courseName": "İSTATİSTİK",
+   "section": 2,
+   "studentCount": 47,
+   "instructorIds": [
+    "H113"
+   ],
+   "instructor": "Elif Yazıcı",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0203",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "CENG 313",
+   "courseName": "VERİTABANI YÖNETİMİ VE MODELLEMESİ",
+   "section": 1,
+   "studentCount": 119,
+   "instructorIds": [
+    "H044"
+   ],
+   "instructor": "Feride Başaran",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0204",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 2,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "CENG 241",
+   "courseName": "BİLİMSEL HESAPLAMA",
+   "section": 2,
+   "studentCount": 122,
+   "instructorIds": [
+    "H116"
+   ],
+   "instructor": "Serkan Gezer",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0205",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "CENG 403",
+   "courseName": "VERİ İLETİŞİMİ VE BİLGİSAYAR AĞLARI",
+   "section": 1,
+   "studentCount": 129,
+   "instructorIds": [
+    "H009"
+   ],
+   "instructor": "Figen Kaplanoğlu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0206",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "CENG 140",
+   "courseName": "BİLGİSAYAR MÜHENDİSLİĞİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 68,
+   "instructorIds": [
+    "H047"
+   ],
+   "instructor": "Yasemin Işık",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0207",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 3,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 8,
+   "studentCount": 91,
+   "instructorIds": [
+    "H087"
+   ],
+   "instructor": "Erkan Ünal",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0208",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 3,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 473",
+   "courseName": "CNC PROGRAMLAMA",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H067"
+   ],
+   "instructor": "Zeynep Altay",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0209",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 9,
+   "studentCount": 102,
+   "instructorIds": [
+    "H066"
+   ],
+   "instructor": "Kaan Sezer",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0210",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 8,
+   "studentCount": 81,
+   "instructorIds": [
+    "H059"
+   ],
+   "instructor": "Sevgi Uslu",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0211",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "CENG 307",
+   "courseName": "WEB TABANLI TEKNOLOJİLER",
+   "section": 1,
+   "studentCount": 72,
+   "instructorIds": [
+    "H081"
+   ],
+   "instructor": "Ahmet Ceylan",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0212",
+   "roomId": "MUH-A-K3-39",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MAT 237",
+   "courseName": "LİNEER CEBİR",
+   "section": 2,
+   "studentCount": 107,
+   "instructorIds": [
+    "H004"
+   ],
+   "instructor": "Hande Ekinci",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0213",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "EEEN 344",
+   "courseName": "CONTROL THEORY",
+   "section": 5,
+   "studentCount": 2,
+   "instructorIds": [
+    "H026"
+   ],
+   "instructor": "Mehmet Coşkun",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0214",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "16:05",
+   "courseCode": "ENVE 213",
+   "courseName": "AKIŞKANLAR MEKANİĞİ",
+   "section": 1,
+   "studentCount": 9,
+   "instructorIds": [
+    "H068"
+   ],
+   "instructor": "Ferhat Ekinci",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0215",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 2,
+   "start": "08:00",
+   "end": "10:35",
+   "courseCode": "ENVE 203",
+   "courseName": "ÇEVRE KİMYASI - I",
+   "section": 1,
+   "studentCount": 8,
+   "instructorIds": [
+    "H117"
+   ],
+   "instructor": "Kaan Güven",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0216",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "KRY 401",
+   "courseName": "KARİYER PLANLAMA",
+   "section": 12,
+   "studentCount": 4,
+   "instructorIds": [
+    "H087"
+   ],
+   "instructor": "Erkan Ünal",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0217",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "ENVE 101",
+   "courseName": "ÇEVRE MÜHENDİSLİĞİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 14,
+   "instructorIds": [
+    "H093"
+   ],
+   "instructor": "Murat Gündüz",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0218",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "ENVE 423",
+   "courseName": "KATI ATIK DEPOLAMA SAHASI İŞLETİMİ",
+   "section": 1,
+   "studentCount": 2,
+   "instructorIds": [
+    "H093"
+   ],
+   "instructor": "Murat Gündüz",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0219",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "TENG 484",
+   "courseName": "TECHNISCHE DEUTSCHE - I",
+   "section": 1,
+   "studentCount": 8,
+   "instructorIds": [
+    "H083"
+   ],
+   "instructor": "Kerem Kaplanoğlu",
+   "departmentCode": "251",
+   "department": "TEKSTİL MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0220",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 3,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "EEEN 344",
+   "courseName": "CONTROL THEORY",
+   "section": 5,
+   "studentCount": 2,
+   "instructorIds": [
+    "H026"
+   ],
+   "instructor": "Mehmet Coşkun",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0221",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "ENVE 201",
+   "courseName": "MUKAVEMET",
+   "section": 1,
+   "studentCount": 7,
+   "instructorIds": [
+    "H102"
+   ],
+   "instructor": "Gökhan Tekin",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0222",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 4,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "FENG 201",
+   "courseName": "TERMODİNAMİK",
+   "section": 2,
+   "studentCount": 6,
+   "instructorIds": [
+    "H063"
+   ],
+   "instructor": "Vildan Karaca",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0223",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "15:10",
+   "courseCode": "IENG 417",
+   "courseName": "TEDARİKÇİ ZİNCİRLERİNİN YÖNETİMİ",
+   "section": 1,
+   "studentCount": 35,
+   "instructorIds": [
+    "H015"
+   ],
+   "instructor": "Emre Karaca",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0224",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "ELK 112",
+   "courseName": "ELEKTROKİMYA",
+   "section": 2,
+   "studentCount": 14,
+   "instructorIds": [
+    "H001"
+   ],
+   "instructor": "Deniz Kalkan",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0225",
+   "roomId": "MUH-A-K3-40",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "ELK 533",
+   "courseName": "İLERİ GÜÇ ELEKTRONİĞİ",
+   "section": 1,
+   "studentCount": 8,
+   "instructorIds": [
+    "H008"
+   ],
+   "instructor": "Gamze Toprak",
+   "departmentCode": "1181",
+   "department": "ELEKTRİK - ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "FEN BİLİMLERİ ENSTİTÜSÜ"
+  },
+  {
+   "id": "L0226",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "11:30",
+   "courseCode": "MENG 408",
+   "courseName": "METALLER İÇİN YÜZEY İŞLEMLERİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H036"
+   ],
+   "instructor": "Ferhat Aksoy",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0227",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "IENG 107",
+   "courseName": "ENDÜSTRİ MÜHENDİSLİĞİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 91,
+   "instructorIds": [
+    "H024"
+   ],
+   "instructor": "Gökhan Doğru",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0228",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 392",
+   "courseName": "ELEKTRİK MAKİNALARI - I",
+   "section": 3,
+   "studentCount": 46,
+   "instructorIds": [
+    "H131"
+   ],
+   "instructor": "Ufuk Güven",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0229",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 1,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 4,
+   "studentCount": 71,
+   "instructorIds": [
+    "H026"
+   ],
+   "instructor": "Mehmet Coşkun",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0230",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 2,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "IENG 446",
+   "courseName": "SATINALMA VE PAZARLAMA",
+   "section": 1,
+   "studentCount": 35,
+   "instructorIds": [
+    "H074"
+   ],
+   "instructor": "Umut Kılıç",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0231",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 9,
+   "studentCount": 52,
+   "instructorIds": [
+    "H109"
+   ],
+   "instructor": "Bora Bozkurt",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0232",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 2,
+   "start": "18:40",
+   "end": "21:05",
+   "courseCode": "EEEN 203",
+   "courseName": "DEVRE ANALİZİ - I",
+   "section": 3,
+   "studentCount": 95,
+   "instructorIds": [
+    "H002"
+   ],
+   "instructor": "Taner Erkan",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0233",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 2,
+   "start": "21:10",
+   "end": "22:45",
+   "courseCode": "KRY 401",
+   "courseName": "KARİYER PLANLAMA",
+   "section": 7,
+   "studentCount": 29,
+   "instructorIds": [
+    "H119"
+   ],
+   "instructor": "Halil Başaran",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0234",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "IENG 208",
+   "courseName": "MÜHENDİSLİK EKONOMİSİ",
+   "section": 1,
+   "studentCount": 82,
+   "instructorIds": [
+    "H057"
+   ],
+   "instructor": "Halil Kalkan",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0235",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 3,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 301",
+   "courseName": "ELEKTROMANYETİK DALGALAR",
+   "section": 4,
+   "studentCount": 65,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0236",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 4,
+   "studentCount": 71,
+   "instructorIds": [
+    "H026"
+   ],
+   "instructor": "Mehmet Coşkun",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0237",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 2,
+   "studentCount": 63,
+   "instructorIds": [
+    "H100"
+   ],
+   "instructor": "Bora Önal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0238",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 455",
+   "courseName": "ELEKTRİK TESİSLERİNİN PROJELENDİRİLMESİ",
+   "section": 1,
+   "studentCount": 22,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0239",
+   "roomId": "MUH-A-K3-41",
+   "weekday": 5,
+   "start": "14:25",
+   "end": "16:05",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 2,
+   "studentCount": 63,
+   "instructorIds": [
+    "H100"
+   ],
+   "instructor": "Bora Önal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0240",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "11:30",
+   "courseCode": "ENVE 425",
+   "courseName": "ÇEVRE SAĞLIĞI",
+   "section": 1,
+   "studentCount": 40,
+   "instructorIds": [
+    "H087"
+   ],
+   "instructor": "Erkan Ünal",
+   "departmentCode": "257",
+   "department": "ÇEVRE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0241",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 1,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 1,
+   "studentCount": 94,
+   "instructorIds": [
+    "H061"
+   ],
+   "instructor": "Murat Ünal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0242",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 2,
+   "studentCount": 62,
+   "instructorIds": [
+    "H026"
+   ],
+   "instructor": "Mehmet Coşkun",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0243",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "KMUH 354",
+   "courseName": "AYIRMA İŞLEMLERİ",
+   "section": 1,
+   "studentCount": 107,
+   "instructorIds": [
+    "H041"
+   ],
+   "instructor": "Merve Uslu",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0244",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "13:20",
+   "courseCode": "IENG 208",
+   "courseName": "MÜHENDİSLİK EKONOMİSİ",
+   "section": 2,
+   "studentCount": 63,
+   "instructorIds": [
+    "H028"
+   ],
+   "instructor": "Taner Varol",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0245",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "KMUH 357",
+   "courseName": "KİMYA MÜHENDİSLİĞİ TERMODİNAMİĞİ II",
+   "section": 1,
+   "studentCount": 87,
+   "instructorIds": [
+    "H088"
+   ],
+   "instructor": "Ebru Sezer",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0246",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "KMUH 305",
+   "courseName": "OCCUPATIONAL FOREIGN LANGUAGE",
+   "section": 1,
+   "studentCount": 79,
+   "instructorIds": [
+    "H041"
+   ],
+   "instructor": "Merve Uslu",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0247",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 451",
+   "courseName": "ROBOTİK SİSTEMLER",
+   "section": 1,
+   "studentCount": 24,
+   "instructorIds": [
+    "H061"
+   ],
+   "instructor": "Murat Ünal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0248",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 11,
+   "studentCount": 53,
+   "instructorIds": [
+    "H137"
+   ],
+   "instructor": "Mehmet Gezer",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0249",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "KMUH 404",
+   "courseName": "KİMYA MÜHENDİSLİĞİNDE PROSES TASARIMI I",
+   "section": 1,
+   "studentCount": 73,
+   "instructorIds": [
+    "H016"
+   ],
+   "instructor": "Hande Yalın",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0250",
+   "roomId": "MUH-A-K3-43",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:05",
+   "courseCode": "KRY 401",
+   "courseName": "KARİYER PLANLAMA",
+   "section": 14,
+   "studentCount": 51,
+   "instructorIds": [
+    "H087"
+   ],
+   "instructor": "Erkan Ünal",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0251",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 1,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "FENG 329",
+   "courseName": "PROSES KONTROL",
+   "section": 1,
+   "studentCount": 16,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0252",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:05",
+   "courseCode": "FENG 209",
+   "courseName": "REAKSİYON KİNETİĞİ",
+   "section": 1,
+   "studentCount": 21,
+   "instructorIds": [
+    "H134"
+   ],
+   "instructor": "Oğuz Ekinci",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0253",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 431",
+   "courseName": "MİKRODALGA UYGULAMALARI",
+   "section": 2,
+   "studentCount": 13,
+   "instructorIds": [
+    "H050"
+   ],
+   "instructor": "Yiğit Eren",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0254",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 1,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "EEEN 459",
+   "courseName": "ENERJİ İLETİMİ",
+   "section": 2,
+   "studentCount": 26,
+   "instructorIds": [
+    "H107"
+   ],
+   "instructor": "Figen Mutlu",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0255",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FENG 410",
+   "courseName": "GIDA TOKSİKOLOJİSİ",
+   "section": 1,
+   "studentCount": 8,
+   "instructorIds": [
+    "H134"
+   ],
+   "instructor": "Oğuz Ekinci",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0256",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "FENG 301",
+   "courseName": "GIDA MÜHENDİSLİĞİ TEMEL İŞLEMLERİ - I",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H038"
+   ],
+   "instructor": "Hakan Gündüz",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0257",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "FENG 207",
+   "courseName": "GIDA BİYOKİMYASI",
+   "section": 1,
+   "studentCount": 22,
+   "instructorIds": [
+    "H104"
+   ],
+   "instructor": "Taner Sönmez",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0258",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 353",
+   "courseName": "ALTERNATİF ENERJİ KAYNAKLARI",
+   "section": 2,
+   "studentCount": 10,
+   "instructorIds": [
+    "H040"
+   ],
+   "instructor": "Bora Doğru",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0259",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "FENG 301",
+   "courseName": "GIDA MÜHENDİSLİĞİ TEMEL İŞLEMLERİ - I",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H038"
+   ],
+   "instructor": "Hakan Gündüz",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0260",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "FENG 325",
+   "courseName": "ET TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 11,
+   "instructorIds": [
+    "H097"
+   ],
+   "instructor": "Tolga Akın",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0261",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 3,
+   "start": "17:50",
+   "end": "20:15",
+   "courseCode": "EEEN 111",
+   "courseName": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİNE GİRİŞ I",
+   "section": 4,
+   "studentCount": 14,
+   "instructorIds": [
+    "H007"
+   ],
+   "instructor": "Onur Uysal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0262",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 4,
+   "start": "09:50",
+   "end": "11:30",
+   "courseCode": "MENG 453",
+   "courseName": "ENERJİ DÖNÜŞÜM PRENSİPLERİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H045"
+   ],
+   "instructor": "Irmak Çınar",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0263",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "FENG 420",
+   "courseName": "MEŞRUBAT TEKNOLOJİSİ",
+   "section": 1,
+   "studentCount": 13,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0264",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "ELK 112",
+   "courseName": "ELEKTROKİMYA",
+   "section": 1,
+   "studentCount": 23,
+   "instructorIds": [
+    "H001"
+   ],
+   "instructor": "Deniz Kalkan",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0265",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 350",
+   "courseName": "GÜÇ SİSTEMLERİ ANALİZİ",
+   "section": 2,
+   "studentCount": 14,
+   "instructorIds": [
+    "H008"
+   ],
+   "instructor": "Gamze Toprak",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0266",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 5,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "FENG 481",
+   "courseName": "GIDA MÜHENDİSLİĞİNDE EKONOMİK VE SOSYAL YAKLAŞIMLAR",
+   "section": 1,
+   "studentCount": 21,
+   "instructorIds": [
+    "H060"
+   ],
+   "instructor": "Nihat Önal",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0267",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 5,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "FENG 479",
+   "courseName": "READING AND SPEAKING IN FOREING LANGUAGE (ENGLISH)",
+   "section": 1,
+   "studentCount": 6,
+   "instructorIds": [
+    "H053"
+   ],
+   "instructor": "Erkan Bilgin",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0268",
+   "roomId": "MUH-A-K3-44",
+   "weekday": 5,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "FENG 320",
+   "courseName": "GIDA MUHAFAZA TEKNİKLERİ",
+   "section": 1,
+   "studentCount": 11,
+   "instructorIds": [
+    "H019"
+   ],
+   "instructor": "Dilan Kılıç",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0269",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 203",
+   "courseName": "MALZEME - I",
+   "section": 1,
+   "studentCount": 83,
+   "instructorIds": [
+    "H032"
+   ],
+   "instructor": "Pınar Oktay",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0270",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 1,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "MENG 103",
+   "courseName": "MAKİNE MÜHENDİSLİĞİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 102,
+   "instructorIds": [
+    "H095"
+   ],
+   "instructor": "Pınar Polat",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0271",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 3,
+   "studentCount": 84,
+   "instructorIds": [
+    "H095"
+   ],
+   "instructor": "Pınar Polat",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0272",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 1,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "MENG 325",
+   "courseName": "ISI TRANSFERİ",
+   "section": 2,
+   "studentCount": 69,
+   "instructorIds": [
+    "H072"
+   ],
+   "instructor": "Mert Çınar",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0273",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "20:15",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 5,
+   "studentCount": 47,
+   "instructorIds": [
+    "H095"
+   ],
+   "instructor": "Pınar Polat",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0274",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 3,
+   "studentCount": 84,
+   "instructorIds": [
+    "H095"
+   ],
+   "instructor": "Pınar Polat",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0275",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "12:25",
+   "courseCode": "MAT 219",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 4,
+   "studentCount": 82,
+   "instructorIds": [
+    "H095"
+   ],
+   "instructor": "Pınar Polat",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0276",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 4,
+   "studentCount": 79,
+   "instructorIds": [
+    "H140"
+   ],
+   "instructor": "Berna Altay",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0277",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "MENG 111",
+   "courseName": "BİLGİSAYAR DESTEKLİ MODELLEME",
+   "section": 1,
+   "studentCount": 80,
+   "instructorIds": [
+    "H079"
+   ],
+   "instructor": "Figen Uslu",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0278",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MENG 203",
+   "courseName": "MALZEME - I",
+   "section": 3,
+   "studentCount": 39,
+   "instructorIds": [
+    "H032"
+   ],
+   "instructor": "Pınar Oktay",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0279",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 3,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MENG 313",
+   "courseName": "MEKANİZMA TEKNİĞİ",
+   "section": 1,
+   "studentCount": 83,
+   "instructorIds": [
+    "H128"
+   ],
+   "instructor": "Ufuk Zengin",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0280",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "13:20",
+   "courseCode": "MENG 415",
+   "courseName": "BİLGİSAYAR DESTEKLİ TASARIM - I",
+   "section": 1,
+   "studentCount": 37,
+   "instructorIds": [
+    "H079"
+   ],
+   "instructor": "Figen Uslu",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0281",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 3,
+   "start": "13:30",
+   "end": "16:05",
+   "courseCode": "CENG 417",
+   "courseName": "YAPAY ZEKA",
+   "section": 1,
+   "studentCount": 72,
+   "instructorIds": [
+    "H031"
+   ],
+   "instructor": "Halil Mutlu",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0282",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 3,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MENG 207",
+   "courseName": "MUKAVEMET - I",
+   "section": 3,
+   "studentCount": 86,
+   "instructorIds": [
+    "H135"
+   ],
+   "instructor": "Onur Karaca",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0283",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 4,
+   "studentCount": 71,
+   "instructorIds": [
+    "H118"
+   ],
+   "instructor": "İlker Eren",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0284",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 4,
+   "studentCount": 79,
+   "instructorIds": [
+    "H140"
+   ],
+   "instructor": "Berna Altay",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0285",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MENG 325",
+   "courseName": "ISI TRANSFERİ",
+   "section": 3,
+   "studentCount": 61,
+   "instructorIds": [
+    "H070"
+   ],
+   "instructor": "Mehmet Çınar",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0286",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 4,
+   "start": "18:40",
+   "end": "21:05",
+   "courseCode": "MENG 313",
+   "courseName": "MEKANİZMA TEKNİĞİ",
+   "section": 3,
+   "studentCount": 86,
+   "instructorIds": [
+    "H128"
+   ],
+   "instructor": "Ufuk Zengin",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0287",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MENG 313",
+   "courseName": "MEKANİZMA TEKNİĞİ",
+   "section": 2,
+   "studentCount": 59,
+   "instructorIds": [
+    "H128"
+   ],
+   "instructor": "Ufuk Zengin",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0288",
+   "roomId": "MUH-A-K3-45",
+   "weekday": 5,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "IENG 104",
+   "courseName": "MÜHENDİSLER İÇİN GENEL EKONOMİ",
+   "section": 3,
+   "studentCount": 41,
+   "instructorIds": [
+    "H028"
+   ],
+   "instructor": "Taner Varol",
+   "departmentCode": "244",
+   "department": "MAKİNE MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0289",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 1,
+   "start": "08:55",
+   "end": "12:25",
+   "courseCode": "MENG 107",
+   "courseName": "TEKNİK RESİM",
+   "section": 1,
+   "studentCount": 130,
+   "instructorIds": [
+    "H127"
+   ],
+   "instructor": "Ahmet Oral",
+   "departmentCode": "249",
+   "department": "GIDA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0290",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 1,
+   "start": "13:30",
+   "end": "16:55",
+   "courseCode": "KMUH 103",
+   "courseName": "TEKNİK RESİM",
+   "section": 1,
+   "studentCount": 76,
+   "instructorIds": [
+    "H127"
+   ],
+   "instructor": "Ahmet Oral",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0291",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 3,
+   "studentCount": 68,
+   "instructorIds": [
+    "H061"
+   ],
+   "instructor": "Murat Ünal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0292",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 1,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "MAT 356",
+   "courseName": "OLASILIK",
+   "section": 2,
+   "studentCount": 93,
+   "instructorIds": [
+    "H003"
+   ],
+   "instructor": "Cem Bozkurt",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0293",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "10:35",
+   "courseCode": "KRY 401",
+   "courseName": "KARİYER PLANLAMA",
+   "section": 6,
+   "studentCount": 98,
+   "instructorIds": [
+    "H119"
+   ],
+   "instructor": "Halil Başaran",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0294",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 2,
+   "start": "10:45",
+   "end": "13:20",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 2,
+   "studentCount": 82,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0295",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 2,
+   "start": "13:30",
+   "end": "15:10",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 5,
+   "studentCount": 66,
+   "instructorIds": [
+    "H087"
+   ],
+   "instructor": "Erkan Ünal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0296",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 3,
+   "studentCount": 68,
+   "instructorIds": [
+    "H061"
+   ],
+   "instructor": "Murat Ünal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0297",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 2,
+   "start": "18:40",
+   "end": "20:15",
+   "courseCode": "IENG 487",
+   "courseName": "İŞ SAĞLIĞI VE GÜVENLİĞİ - I",
+   "section": 6,
+   "studentCount": 66,
+   "instructorIds": [
+    "H087"
+   ],
+   "instructor": "Erkan Ünal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0298",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "11:30",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 2,
+   "studentCount": 82,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0299",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 3,
+   "start": "12:35",
+   "end": "15:10",
+   "courseCode": "EEEN 301",
+   "courseName": "ELEKTROMANYETİK DALGALAR",
+   "section": 2,
+   "studentCount": 107,
+   "instructorIds": [
+    "H138"
+   ],
+   "instructor": "Tuba Duman",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0300",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 3,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "EEEN 344",
+   "courseName": "KONTROL TEORİSİ",
+   "section": 2,
+   "studentCount": 62,
+   "instructorIds": [
+    "H026"
+   ],
+   "instructor": "Mehmet Coşkun",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0301",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 4,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "CENG 409",
+   "courseName": "SİSTEM ANALİZİ VE TASARIMI",
+   "section": 1,
+   "studentCount": 66,
+   "instructorIds": [
+    "H091"
+   ],
+   "instructor": "Deniz Gezer",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0302",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 4,
+   "start": "13:30",
+   "end": "16:55",
+   "courseCode": "CENG 280",
+   "courseName": "PROGRAMLAMA TEMELLERİ VE ALGORİTMA TASARIMI",
+   "section": 1,
+   "studentCount": 74,
+   "instructorIds": [
+    "H055"
+   ],
+   "instructor": "Berna Yazıcı",
+   "departmentCode": "255",
+   "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0303",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 4,
+   "studentCount": 50,
+   "instructorIds": [
+    "H111"
+   ],
+   "instructor": "Kaan Işık",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0304",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 4,
+   "start": "20:20",
+   "end": "21:55",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 4,
+   "studentCount": 50,
+   "instructorIds": [
+    "H111"
+   ],
+   "instructor": "Kaan Işık",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0305",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 5,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "EEEN 346",
+   "courseName": "MİKROİŞLEMCİLER",
+   "section": 1,
+   "studentCount": 102,
+   "instructorIds": [
+    "H082"
+   ],
+   "instructor": "Serkan Erkan",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0306",
+   "roomId": "MUH-A-K3-49",
+   "weekday": 5,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 346",
+   "courseName": "MİKROİŞLEMCİLER",
+   "section": 2,
+   "studentCount": 91,
+   "instructorIds": [
+    "H082"
+   ],
+   "instructor": "Serkan Erkan",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0307",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "EEEN 360",
+   "courseName": "FPGA İLE SAYISAL TASARIM",
+   "section": 1,
+   "studentCount": 24,
+   "instructorIds": [
+    "H069"
+   ],
+   "instructor": "Deniz Ceylan",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0308",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 352",
+   "courseName": "MAKİNE ÖĞRENMESİNE GİRİŞ",
+   "section": 1,
+   "studentCount": 20,
+   "instructorIds": [
+    "H013"
+   ],
+   "instructor": "Rana Yüce",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0309",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "17:45",
+   "courseCode": "EEEN 412",
+   "courseName": "DOĞRUSAL DEVRE TASARIMI",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H042"
+   ],
+   "instructor": "Serkan Bozkurt",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0310",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 1,
+   "start": "17:50",
+   "end": "20:15",
+   "courseCode": "EEEN 352",
+   "courseName": "MAKİNE ÖĞRENMESİNE GİRİŞ",
+   "section": 2,
+   "studentCount": 12,
+   "instructorIds": [
+    "H013"
+   ],
+   "instructor": "Rana Yüce",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0311",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 1,
+   "start": "20:20",
+   "end": "22:45",
+   "courseCode": "EEEN 360",
+   "courseName": "FPGA İLE SAYISAL TASARIM",
+   "section": 2,
+   "studentCount": 13,
+   "instructorIds": [
+    "H069"
+   ],
+   "instructor": "Deniz Ceylan",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0312",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "MUHF 402",
+   "courseName": "DİSİPLİNLERARASI MÜHENDİSLİK PROJESİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H042"
+   ],
+   "instructor": "Serkan Bozkurt",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0313",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 2,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "IENG 438",
+   "courseName": "HALKLA İLİŞKİLER",
+   "section": 1,
+   "studentCount": 54,
+   "instructorIds": [
+    "H129"
+   ],
+   "instructor": "Figen Gündüz",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0314",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "EEEN 412",
+   "courseName": "DOĞRUSAL DEVRE TASARIMI",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H042"
+   ],
+   "instructor": "Serkan Bozkurt",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0315",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 3,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "EEEN 319",
+   "courseName": "ELEKTRİK TESİSLERİ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H027"
+   ],
+   "instructor": "Merve Gezer",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0316",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 356",
+   "courseName": "GÜNEŞ ENERJİSİ VE UYGULAMALARI",
+   "section": 1,
+   "studentCount": 29,
+   "instructorIds": [
+    "H021"
+   ],
+   "instructor": "Aslı Önal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0317",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 3,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 356",
+   "courseName": "GÜNEŞ ENERJİSİ VE UYGULAMALARI",
+   "section": 2,
+   "studentCount": 26,
+   "instructorIds": [
+    "H021"
+   ],
+   "instructor": "Aslı Önal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0318",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 3,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "EEEN 319",
+   "courseName": "ELEKTRİK TESİSLERİ",
+   "section": 2,
+   "studentCount": 27,
+   "instructorIds": [
+    "H027"
+   ],
+   "instructor": "Merve Gezer",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0319",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "EEEN 350",
+   "courseName": "GÜÇ SİSTEMLERİ ANALİZİ",
+   "section": 1,
+   "studentCount": 21,
+   "instructorIds": [
+    "H008"
+   ],
+   "instructor": "Gamze Toprak",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0320",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "EEEN 419",
+   "courseName": "ENDÜSTRİYEL ELEKTRONİĞE GİRİŞ",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H027"
+   ],
+   "instructor": "Merve Gezer",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0321",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 354",
+   "courseName": "OPTOELEKTRONİK",
+   "section": 1,
+   "studentCount": 22,
+   "instructorIds": [
+    "H021"
+   ],
+   "instructor": "Aslı Önal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0322",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 354",
+   "courseName": "OPTOELEKTRONİK",
+   "section": 2,
+   "studentCount": 17,
+   "instructorIds": [
+    "H021"
+   ],
+   "instructor": "Aslı Önal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0323",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 4,
+   "start": "19:30",
+   "end": "21:55",
+   "courseCode": "EEEN 419",
+   "courseName": "ENDÜSTRİYEL ELEKTRONİĞE GİRİŞ",
+   "section": 2,
+   "studentCount": 25,
+   "instructorIds": [
+    "H027"
+   ],
+   "instructor": "Merve Gezer",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0324",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 5,
+   "start": "08:00",
+   "end": "10:35",
+   "courseCode": "ELK 548",
+   "courseName": "KABLOSUZ SENSÖR AĞLARI VE UYGULAMALARI",
+   "section": 1,
+   "studentCount": 11,
+   "instructorIds": [
+    "H007"
+   ],
+   "instructor": "Onur Uysal",
+   "departmentCode": "1181",
+   "department": "ELEKTRİK - ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "FEN BİLİMLERİ ENSTİTÜSÜ"
+  },
+  {
+   "id": "L0325",
+   "roomId": "MUH-A-K3-50",
+   "weekday": 5,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MUHF 402",
+   "courseName": "DİSİPLİNLERARASI MÜHENDİSLİK PROJESİ",
+   "section": 2,
+   "studentCount": 26,
+   "instructorIds": [
+    "H042"
+   ],
+   "instructor": "Serkan Bozkurt",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0326",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 1,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 1,
+   "studentCount": 102,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0327",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 392",
+   "courseName": "ELEKTRİK MAKİNALARI - I",
+   "section": 2,
+   "studentCount": 77,
+   "instructorIds": [
+    "H106"
+   ],
+   "instructor": "Nihat Oktay",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0328",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 1,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 3,
+   "studentCount": 55,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0329",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 2,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "KIM 117",
+   "courseName": "GENEL KİMYA",
+   "section": 3,
+   "studentCount": 73,
+   "instructorIds": [
+    "H006"
+   ],
+   "instructor": "Ahmet Okur",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0330",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 1,
+   "studentCount": 102,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0331",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 111",
+   "courseName": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİNE GİRİŞ I",
+   "section": 1,
+   "studentCount": 69,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0332",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 2,
+   "start": "17:00",
+   "end": "18:35",
+   "courseCode": "MAT 231",
+   "courseName": "MÜHENDİSLİK MATEMATİĞİ",
+   "section": 3,
+   "studentCount": 55,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0333",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 3,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "EEEN 301",
+   "courseName": "ELEKTROMANYETİK DALGALAR",
+   "section": 1,
+   "studentCount": 69,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0334",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 3,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "MAT 225",
+   "courseName": "DİFERANSİYEL DENKLEMLER",
+   "section": 1,
+   "studentCount": 61,
+   "instructorIds": [
+    "H073"
+   ],
+   "instructor": "Ufuk Gündüz",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0335",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 3,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 301",
+   "courseName": "ELEKTROMANYETİK DALGALAR",
+   "section": 3,
+   "studentCount": 79,
+   "instructorIds": [
+    "H033"
+   ],
+   "instructor": "Nihat Dinç",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0336",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "FIZ 111",
+   "courseName": "GENEL FİZİK - I",
+   "section": 5,
+   "studentCount": 87,
+   "instructorIds": [
+    "H020"
+   ],
+   "instructor": "Serkan Akın",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0337",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 4,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "CENG 415",
+   "courseName": "EVRİMSEL HESAPLAMA",
+   "section": 1,
+   "studentCount": 30,
+   "instructorIds": [
+    "H037"
+   ],
+   "instructor": "Ülkü Çakır",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0338",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 4,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "CENG 193",
+   "courseName": "BİLGİSAYAR - I",
+   "section": 1,
+   "studentCount": 72,
+   "instructorIds": [
+    "H013"
+   ],
+   "instructor": "Rana Yüce",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0339",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 4,
+   "start": "17:00",
+   "end": "19:25",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 3,
+   "studentCount": 66,
+   "instructorIds": [
+    "H100"
+   ],
+   "instructor": "Bora Önal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0340",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 5,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "EEEN 205",
+   "courseName": "SAYISAL SİSTEMLER - I",
+   "section": 2,
+   "studentCount": 64,
+   "instructorIds": [
+    "H111"
+   ],
+   "instructor": "Kaan Işık",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0341",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 5,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "EEEN 205",
+   "courseName": "SAYISAL SİSTEMLER - I",
+   "section": 1,
+   "studentCount": 71,
+   "instructorIds": [
+    "H007"
+   ],
+   "instructor": "Onur Uysal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0342",
+   "roomId": "MUH-A-K3-51",
+   "weekday": 5,
+   "start": "19:30",
+   "end": "21:05",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 3,
+   "studentCount": 66,
+   "instructorIds": [
+    "H100"
+   ],
+   "instructor": "Bora Önal",
+   "departmentCode": "248",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ (İ.Ö.)",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0343",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 1,
+   "start": "08:00",
+   "end": "10:35",
+   "courseCode": "ING 113",
+   "courseName": "ADVANCED ENGLISH - I",
+   "section": 2,
+   "studentCount": 110,
+   "instructorIds": [
+    "H101"
+   ],
+   "instructor": "Sevgi Sezer",
+   "departmentCode": "253",
+   "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0344",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 1,
+   "start": "11:40",
+   "end": "14:15",
+   "courseCode": "KMUH 356",
+   "courseName": "ISI AKTARIMI",
+   "section": 1,
+   "studentCount": 84,
+   "instructorIds": [
+    "H038"
+   ],
+   "instructor": "Hakan Gündüz",
+   "departmentCode": "259",
+   "department": "KİMYA MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0345",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 1,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "MAT 356",
+   "courseName": "OLASILIK",
+   "section": 1,
+   "studentCount": 145,
+   "instructorIds": [
+    "H003"
+   ],
+   "instructor": "Cem Bozkurt",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0346",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 2,
+   "start": "09:50",
+   "end": "12:25",
+   "courseCode": "EEEN 353",
+   "courseName": "ALTERNATİF ENERJİ KAYNAKLARI",
+   "section": 1,
+   "studentCount": 17,
+   "instructorIds": [
+    "H040"
+   ],
+   "instructor": "Bora Doğru",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0347",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 2,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 5,
+   "studentCount": 148,
+   "instructorIds": [
+    "H141"
+   ],
+   "instructor": "Sevgi Polat",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0348",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 2,
+   "start": "14:25",
+   "end": "16:55",
+   "courseCode": "CENG 193",
+   "courseName": "BİLGİSAYAR - I",
+   "section": 2,
+   "studentCount": 68,
+   "instructorIds": [
+    "H082"
+   ],
+   "instructor": "Serkan Erkan",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0349",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 3,
+   "start": "08:00",
+   "end": "09:40",
+   "courseCode": "MENG 101",
+   "courseName": "TEKNİK RESİM - I",
+   "section": 1,
+   "studentCount": 77,
+   "instructorIds": [
+    "H099"
+   ],
+   "instructor": "Zeynep Sarı",
+   "departmentCode": "243",
+   "department": "MAKİNE MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0350",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 3,
+   "start": "10:45",
+   "end": "13:20",
+   "courseCode": "EEEN 111",
+   "courseName": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİNE GİRİŞ I",
+   "section": 2,
+   "studentCount": 65,
+   "instructorIds": [
+    "H007"
+   ],
+   "instructor": "Onur Uysal",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0351",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 4,
+   "start": "08:55",
+   "end": "11:30",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 1,
+   "studentCount": 71,
+   "instructorIds": [
+    "H111"
+   ],
+   "instructor": "Kaan Işık",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0352",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 4,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "MAT 113",
+   "courseName": "GENEL MATEMATİK - I",
+   "section": 5,
+   "studentCount": 148,
+   "instructorIds": [
+    "H141"
+   ],
+   "instructor": "Sevgi Polat",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0353",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 4,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "EEEN 215",
+   "courseName": "ELEKTRONİK - II",
+   "section": 1,
+   "studentCount": 71,
+   "instructorIds": [
+    "H111"
+   ],
+   "instructor": "Kaan Işık",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0354",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 5,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "GSB 101",
+   "courseName": "BEDEN EĞİTİMİ - I",
+   "section": 1,
+   "studentCount": 42,
+   "instructorIds": [
+    "H030"
+   ],
+   "instructor": "Kerem Varol",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0355",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 6,
+   "start": "12:35",
+   "end": "14:15",
+   "courseCode": "GSM 101",
+   "courseName": "MÜZİK - I",
+   "section": 1,
+   "studentCount": 17,
+   "instructorIds": [
+    "H071"
+   ],
+   "instructor": "Ferhat Okur",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  },
+  {
+   "id": "L0356",
+   "roomId": "MUH-A-Z-28",
+   "weekday": 6,
+   "start": "15:20",
+   "end": "16:55",
+   "courseCode": "GSR 101",
+   "courseName": "RESİM - I",
+   "section": 1,
+   "studentCount": 24,
+   "instructorIds": [
+    "H110"
+   ],
+   "instructor": "Derya Gezer",
+   "departmentCode": "247",
+   "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+   "unit": "MÜHENDİSLİK FAKÜLTESİ"
+  }
+ ]
+}
