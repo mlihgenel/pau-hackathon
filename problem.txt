@@ -1,0 +1,27 @@
+üniversite kammpüsünde yaşanan sorunlar için bir hackathon var.
+mock ekranlara izin veriliyor.
+temel sorunu çözümünü istiyorlar
+sorun ve bunun çzöümü lazım.
+
+4 saatimiz var.
+fikir ve implementasyon olarak ilerleyeceğiz.
+hatta yapılan uygulama içerisnde ai entegre edilirse bunun daha iyi olacağını ve ek puan alacağımızı söylediler.
+mesela ai algoritmaları, llm olaiblir, hatat arka tarafta çalışan bi agent olursa bizim için daha iyi olur
+
+Puanlama kısmı=> inovasyon-teknoloji/ai- uygulanabilirkij-ürünleştirme-sunum
+şeklinde olacak.
+
+şimdi fakültelerde temilik personelleri var. 
+ve akademişsyen odalarını temizliyorlar. 
+ancak hangi akademişyenin hangi zamanda hangi odada olduğunu bilemiyorlar ve devamlı şekilde bunu sorara öğrenmek zorunda kalıyorlar. 
+ayrıca akadmeisyenler de odalarında oldukları zamanlarda müsait olmayınca temizlenmesini istemedikleri zamanlar oluyorç 
+
+odalar akademisyenler yokken ve müsaitken temizlenmeli. 
+akademisyenler istemedikleri zaman temizlenmeisne gerek yok gibi bir işaret koymalı. 
+aynı otel odalarındaki temizleyebilirsiniz kapı tutacağı gibi düüşnebilitsin. 
+
+burada bizim amacımız akademisyenler ile temizlik/idari personeller arasındaki iletişimi bir arayüzle kolaylaştırmak. bununla birlikte artık temizliçinin/personelin devamlı odasında mı diye sormamıza gerek kalmayacak. 
+Bununla birlikte akdemistyen de müsait değilse rahatsız edilmeyecekç 
+
+ek olarak personeller mesela sınıf temizliğini de yapıyorlar ve devamlı fakültede hangi saatlerde hangi sınıf boş diye bakmak ve temizlendikten sonra diğer arkadaşlarına haber vermesi de sıkıntılı ve  zor olacağı için bunu da otomaitkleştirmeye çalışmamız lazım. 
+
