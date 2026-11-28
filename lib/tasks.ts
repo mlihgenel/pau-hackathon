@@ -1,6 +1,6 @@
 // Görev yaşam döngüsü. emit() ÇAĞIRMAZ: transition()/recordFeedback() yayılacak olayı döner, route yayar.
 import type { AgentEvent, AppState, Feedback, SimTime, StatusOverride, Task, TaskType } from "./types";
-import { hhmmDative, needsCleaning, personalStatus, roomAvailability } from "./availability";
+import { hhmmDative, needsCleaning, neutralizeNote, personalStatus, roomAvailability } from "./availability";
 import { isOpenTask, privacyLeakFor, validateAssignment, validateDefer } from "./rules";
 import { addFlag, addNotification, nextId } from "./store";
 import { DAY, dayIndex, endOfDay, fmtHHMM, startOfDay, TASK_MIN } from "./time";
@@ -14,6 +14,8 @@ const OCCUPIED_MIN = 60;
 const BLOCKED_MIN = 30;
 /** Planlı görev en fazla bu kadar dakika erken atanabilir (daha erken atamada ayrı görev açılır). */
 const PLANNED_EARLY_MIN = 30;
+/** Personel boştayken bu kadar dakika başlanmayan atanmış görev iptal edilir, oda yeniden planlanır, yönetici bilgilenir. */
+export const UNSTARTED_MIN = 60;
 
 const roomOf = (s: AppState, id: string) => s.rooms.find((r) => r.id === id);
 const userOf = (s: AppState, id: string | null) => (id ? s.users.find((u) => u.id === id) : undefined);
@@ -41,9 +43,11 @@ export function mergeNotes(s: AppState, instructions: string, notes: string[]): 
     const txt = (n ?? "").trim();
     if (!txt) continue;
     const leak = privacyLeakFor(s, txt);
-    const piece = leak ? SANITIZED_NOTE : `Not: ${txt}`;
+    // Not hocanın sözü olarak etiketlenir; komut gibi görünen not (prompt injection) genel bir uyarıya indirgenir.
+    const shown = leak ? SANITIZED_NOTE : neutralizeNote(txt);
+    const piece = leak ? SANITIZED_NOTE : `Hocanın notu: ${shown}`;
     if (leak) sanitized++;
-    if (has(leak ? SANITIZED_NOTE : txt)) continue;
+    if (has(shown)) continue;
     out = out ? `${out}${/[.!?]$/.test(out) ? "" : "."} ${piece}` : piece;
   }
   return { text: out, sanitized };
@@ -211,6 +215,7 @@ const taskBase = (k: Task): SimTime => k.startedAt ?? k.assignedAt ?? k.createdA
  */
 export function revalidateOpenTasks(s: AppState, t: SimTime): string[] {
   const out: string[] = [];
+  const unstarted: string[] = [];
   for (const task of s.tasks) {
     if (task.status !== "assigned" && task.status !== "in_progress") continue;
     const room = roomOf(s, task.roomId);
@@ -235,6 +240,10 @@ export function revalidateOpenTasks(s: AppState, t: SimTime): string[] {
     let why: string | null = null;
     if (unavailable) why = "oda artık uygun değil";
     else if (!needsCleaning(s, room, t)) why = "oda zaten temizlendi";
+    else if (unstartedTooLong(s, task, t)) {
+      why = `${UNSTARTED_MIN} dk içinde başlanmadı`;
+      unstarted.push(room.code);
+    }
     else if (av.windowEnd !== null && av.windowEnd - t < TASK_MIN[task.taskType]) {
       const fitsFromBase = taskBase(task) + TASK_MIN[task.taskType] <= av.windowEnd;
       if (!(s.settings.autoCompleteOnJump && fitsFromBase)) why = "pencere yetmiyor";
@@ -247,6 +256,52 @@ export function revalidateOpenTasks(s: AppState, t: SimTime): string[] {
       task.windowEnd = av.windowEnd;
     }
   }
+  if (unstarted.length) notifyAdmins(s, `Başlanmayan görevler iptal edildi, yeniden planlanacak: ${unstarted.join(", ")}`);
+  return out;
+}
+
+function notifyAdmins(s: AppState, text: string, payload?: unknown): void {
+  for (const a of s.users.filter((u) => u.role === "admin")) addNotification(s, a.id, text, { kind: "info", payload });
+}
+
+/**
+ * Atanmış görev, personel boşta olduğu hâlde UNSTARTED_MIN dakikadır başlanmadı mı?
+ * Personelin sürmekte olan işi varsa sıradaki görev beklemede sayılmaz; süre atamadan ya da personelin son bitirdiği
+ * (done/occupied/blocked) işten itibaren ölçülür.
+ */
+function unstartedTooLong(s: AppState, task: Task, t: SimTime): boolean {
+  if (task.status !== "assigned" || task.assignedAt === null || !task.staffId) return false;
+  let since = task.assignedAt;
+  for (const k of s.tasks) {
+    if (k.staffId !== task.staffId) continue;
+    if (k.status === "in_progress") return false;
+    if (k.doneAt !== null && k.doneAt <= t && k.doneAt > since) since = k.doneAt;
+  }
+  return t - since >= UNSTARTED_MIN;
+}
+
+/**
+ * Gün devri: önceki günden kalan açık görevleri kapatır (yoksa oda ve personel kapasitesi kalıcı kilitlenir).
+ * - assigned → cancelled.
+ * - in_progress → cancelled, startedAt korunur ("başlandı ama bitirildi doğrulanmadı"). Oda temizlenmiş sayılmaz,
+ *   kirli kalır ve yeniden planlanır; yöneticiye bildirim gider.
+ */
+export function closeStaleTasks(s: AppState, t: SimTime): string[] {
+  const out: string[] = [];
+  const unverified: string[] = [];
+  const today = dayIndex(t);
+  for (const task of s.tasks) {
+    if (!isOpenTask(task) || dayIndex(taskBase(task)) >= today) continue;
+    const code = codeOf(s, task.roomId);
+    const started = task.status === "in_progress";
+    task.status = "cancelled";
+    const why = started ? "dünkü temizlik bitirildi olarak işaretlenmedi (doğrulanmadı)" : "dünkü görev başlanmadan kapatıldı";
+    if (task.staffId) addNotification(s, task.staffId, `${code}: ${why}`, { payload: { taskId: task.id } });
+    if (started) unverified.push(code);
+    out.push(`${code}: ${why} (${nameOf(s, task.staffId)})`);
+  }
+  if (unverified.length)
+    notifyAdmins(s, `Dünden bitirilmemiş görevler doğrulanmadı, odalar yeniden planlanacak: ${unverified.join(", ")}`);
   return out;
 }
 
@@ -335,21 +390,36 @@ export function syncPlannedTasks(s: AppState, t: SimTime): string[] {
   return out;
 }
 
-/** Saat atlatılırken, atlanan sürede bitmesi gereken açık görevleri "simülasyon" olarak tamamlar. */
+/** Simülasyonda personelin atamadan sonra odaya varma süresi. */
+const SIM_WALK_MIN = 5;
+/**
+ * Simülasyonun bitişi fark etme gecikmesi (personelin "Bitti"ye geç basması): başlamamış görevde 5 dk, personelin
+ * kendisi başlattığı görevde 10 dk (o süre içinde personel kendisi bitirebilir).
+ */
+const SIM_LAG_MIN = { unstarted: 5, started: 10 } as const;
+
+/**
+ * Saat atlatılırken personelin butona bastığını simüle eder (otomatik tamamlama açıksa).
+ * - Başlamamış görev atamadan SIM_WALK_MIN dk sonra (planlı görevde en erken scheduledFor'da) başlamış sayılır;
+ *   pencereye sığması için gerekirse daha erken. Bitiş = startedAt + TASK_MIN (gerçekçi süre).
+ * - Simülasyon bitişten SIM_LAG_MIN sonra (iş pencereye sığıyorsa en geç pencere sonunda) devreye girer;
+ *   t1'e kadar devreye giremeyen görev olduğu gibi kalır.
+ */
 export function autoCompleteForJump(s: AppState, t0: SimTime, t1: SimTime): string[] {
   if (!s.settings.autoCompleteOnJump || t1 <= t0) return [];
   const out: string[] = [];
   for (const task of s.tasks) {
     if (!isOpenTask(task)) continue;
-    const base = taskBase(task);
     const need = TASK_MIN[task.taskType];
-    const byWork = base + need + 10;
-    const deadline = task.windowEnd !== null ? Math.min(task.windowEnd, byWork) : byWork;
-    if (deadline > t1) continue;
-    const doneAt = Math.max(t0 + 1, base + 1, Math.min(deadline, t1) - 5);
-    if (doneAt > t1) continue;
+    const base = Math.max(task.assignedAt ?? task.createdAt, task.scheduledFor ?? -Infinity);
+    const startedAt =
+      task.startedAt ?? Math.max(base, Math.min(base + SIM_WALK_MIN, (task.windowEnd ?? Infinity) - need));
+    const doneAt = startedAt + need;
+    const lag = doneAt + (task.startedAt !== null ? SIM_LAG_MIN.started : SIM_LAG_MIN.unstarted);
+    const trigger = task.windowEnd !== null && doneAt <= task.windowEnd ? Math.min(lag, task.windowEnd) : lag;
+    if (trigger > t1) continue;
     task.status = "done";
-    task.startedAt ??= Math.min(doneAt, Math.max(t0, base, doneAt - need));
+    task.startedAt = startedAt;
     task.doneAt = doneAt;
     task.simulated = true;
     const room = roomOf(s, task.roomId);
@@ -392,6 +462,9 @@ export function recordFeedback(
   if (!roomId) return { ok: false, code: "NO_ROOM", message: "Geri bildirim için bir oda gerekli (kullanıcının ofisi yok)." };
   const room = roomOf(s, roomId);
   if (!room) return { ok: false, code: "UNKNOWN_ROOM", message: `Oda bulunamadı: "${roomId}".` };
+  // Yalnızca odanın sakini (akademisyen) geri bildirim verebilir: başkası odayı "kirli" yapıp yöneticiye şikâyet düşüremez.
+  if (user.role !== "academic" || !user.roomIds.includes(room.id))
+    return { ok: false, code: "NOT_YOUR_ROOM", message: `${room.code} için geri bildirimi yalnızca odanın sakini verebilir.` };
 
   let taskId: string | null = input.taskId ?? null;
   if (taskId) {
@@ -455,6 +528,9 @@ export function applyStatus(s: AppState, input: StatusInput): StatusResult {
   const user = userOf(s, input.userId);
   if (!user) return { ok: false, error: `Kullanıcı bulunamadı: ${input.userId}` };
   const offices = user.roomIds.filter((rid) => roomOf(s, rid)?.type === "office");
+  // Durum yalnızca ofisi olan akademisyene ait olabilir: personel/yönetici override'ı hiçbir odayı etkilemez, anlamsız kayıt bırakır.
+  if (user.role !== "academic" || offices.length === 0)
+    return { ok: false, error: "Durum yalnızca ofisi olan akademisyenler için ayarlanabilir" };
   const label = offices.map((rid) => codeOf(s, rid)).join(", ") || "Kullanıcı";
   const ev = (text: string, sys: string[]): AgentEvent => ({
     type: "status_changed",
@@ -472,7 +548,6 @@ export function applyStatus(s: AppState, input: StatusInput): StatusResult {
   const note = input.note ?? null;
   if (input.items.length === 0 && !note) return { ok: false, error: "En az bir durum ya da not gerekli" };
   if (note && !noteCarriesInfo(note)) return { ok: false, error: "Not boş: metin, acil işareti ya da görev tipi gerekli" };
-  if (note && offices.length === 0) return { ok: false, error: "Not bırakmak için bir ofis gerekli" };
   for (const i of input.items)
     if (!Number.isFinite(i.from) || !Number.isFinite(i.until) || i.until <= i.from)
       return { ok: false, error: "until, from'dan büyük olmalı" };

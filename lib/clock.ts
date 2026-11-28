@@ -1,6 +1,6 @@
 // Simüle saat: advanceTo(s, t1). emit() ÇAĞIRMAZ; dönen olayları route yayar.
 import type { AgentEvent, AppState, SimTime } from "./types";
-import { autoCompleteForJump, revalidateOpenTasks, syncPlannedTasks } from "./tasks";
+import { autoCompleteForJump, closeStaleTasks, revalidateOpenTasks, syncPlannedTasks } from "./tasks";
 import { at, DAY, dayIndex, fmtHHMM, weekdayOf } from "./time";
 
 export const MORNING_PLAN_TIME = "09:00";
@@ -16,9 +16,11 @@ export type AdvanceResult =
 export function boundaryEvents(s: AppState, t0: SimTime, t1: SimTime): AgentEvent[] {
   const evs: AgentEvent[] = [];
   const seen = new Set<string>();
+  // Tekilleştirme anahtarı zaman + metin: çok günlü atlamada her günün aynı metinli olayı (ör. sabah planı) ayrı sayılır.
   const push = (type: AgentEvent["type"], at_: SimTime, text: string) => {
-    if (at_ <= t0 || at_ > t1 || seen.has(text)) return;
-    seen.add(text);
+    const key = `${at_}|${text}`;
+    if (at_ <= t0 || at_ > t1 || seen.has(key)) return;
+    seen.add(key);
     evs.push({ type, at: at_, text });
   };
   const code = (roomId: string) => s.rooms.find((r) => r.id === roomId)?.code ?? roomId;
@@ -64,7 +66,8 @@ export function advanceTo(s: AppState, t1: SimTime): AdvanceResult {
   const events = boundaryEvents(s, t0, t1);
   const completed = autoCompleteForJump(s, t0, t1);
   s.simNow = t1;
-  const cancelled = revalidateOpenTasks(s, t1);
+  // Gün devri: dünden kalan açık görevler kapatılır (otomatik tamamlamadan sonra; bitebilecek olan önce biter).
+  const cancelled = [...(dayIndex(t1) > dayIndex(t0) ? closeStaleTasks(s, t1) : []), ...revalidateOpenTasks(s, t1)];
   const planned = syncPlannedTasks(s, t1);
   const systemActions = [...completed, ...cancelled, ...planned];
 

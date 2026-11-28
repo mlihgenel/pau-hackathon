@@ -608,8 +608,9 @@ describe("11. Olumsuz geri bildirim → oda tekrar sıraya girer", () => {
     const p = buildPerception(S());
     expect(p.candidates[0]?.code, "A-101 en yüksek skorlu aday olmalı").toBe("A-101");
     expect(p.candidates[0].breakdown.some((b) => b.label.includes("Olumsuz geri bildirim"))).toBe(true);
-    if (fb.ok && fb.event) await runCoordinator([fb.event]);
-    // Bir personel işini bitirir → bir sonraki çalıştırmada A-101 ona atanır
+    const fbLog = fb.ok && fb.event ? await runCoordinator([fb.event]) : null;
+    // Bir personel işini bitirir → A-101 en geç bir sonraki çalıştırmada atanır
+    // (11b'ye göre 👎 alan oda acil sayılır ve çoğunlukla geri bildirim çalıştırmasında hemen atanır)
     const busy = S().tasks.find((x) => x.status === "assigned" && room(codeOf(x.roomId)).floor === 1)!;
     await act(busy.id, "start", busy.staffId!);
     await jump(T("09:45"));
@@ -617,7 +618,7 @@ describe("11. Olumsuz geri bildirim → oda tekrar sıraya girer", () => {
     const re = openIn("A-101");
     expect(re, "A-101 yeniden atanmalı").toBeTruthy();
     expect(re!.id).not.toBe(k.id);
-    expect(done.log?.actions.some((a) => (a.input as { room_id?: string }).room_id === "r-a101")).toBe(true);
+    expect([fbLog, done.log].some((l) => l?.actions.some((a) => (a.input as { room_id?: string }).room_id === "r-a101"))).toBe(true);
     expect(invariants("geri bildirim")).toEqual([]);
   });
 

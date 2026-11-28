@@ -501,7 +501,7 @@ describe("fix 4/5: snapshot ve personel görünümü", () => {
     expect(snap.overrides).toEqual([]);
     expect(snap.notes).toEqual([]);
     expect(snap.rules).toEqual([]);
-    expect(snap.users.find((u) => u.id === "u-ayse")!.name).toBe("");
+    expect(snap.users.some((u) => u.role === "academic")).toBe(false); // kimlikler de ad içerdiği için akademisyenler hiç yok (S16b)
     expect(snap.users.find((u) => u.id === "s-ali")!.name).toBe("Ali");
     expect(snap.agentLogs[0]).toMatchObject({ trigger: "A-205 durumu güncellendi", actions: [], summary: "", systemActions: ["A-205 → Ali atandı"] });
     expect(snap.notifications.every((n) => n.userId.startsWith("s-"))).toBe(true);
@@ -687,7 +687,7 @@ describe("fix 13: hoca notu talimata bir kez ve gizlilik denetimiyle eklenir", (
   it("sızdıran not genel uyarıya dönüşür; tekrar eklenmez; boş not eklenmez", () => {
     expect(mergeNotes(s, "Çöpleri boşalt.", ["Toplantıdayım, masaya dokunmayın"])).toEqual({ text: `Çöpleri boşalt. ${SANITIZED_NOTE}`, sanitized: 1 });
     expect(mergeNotes(s, `Çöp. ${SANITIZED_NOTE}`, ["Derse gidiyorum"]).text).toBe(`Çöp. ${SANITIZED_NOTE}`);
-    expect(mergeNotes(s, "Not: Kâğıtlara dokunmayın", ["Kâğıtlara dokunmayın", ""]).text).toBe("Not: Kâğıtlara dokunmayın");
+    expect(mergeNotes(s, "Hocanın notu: Kâğıtlara dokunmayın", ["Kâğıtlara dokunmayın", ""]).text).toBe("Hocanın notu: Kâğıtlara dokunmayın");
     s.simNow = T("09:30");
     s.notes.push({ id: "n1", userId: "u-ayse", roomId: "r-a205", text: "Ayşe'nin kitaplarına dokunmayın", from: T("08:00"), until: T("18:00"), taskType: null, urgent: false });
     const r = assign("r-a205");

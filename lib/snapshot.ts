@@ -121,18 +121,15 @@ export function buildSnapshot(s: AppState): Snapshot {
 }
 
 /**
- * Personel görünümü (GET /api/state?view=staff): gerekçe, override, not, ders, kural, geri bildirim ve akademisyen adları
- * ayıklanır. Oda durumu yalnızca publicLabel ile gelir; hoca notları yalnızca görev talimatına eklenmiş haliyle görünür.
+ * Personel görünümü (GET /api/state?view=staff): gerekçe, override, not, ders, kural, geri bildirim ve akademisyenler
+ * (ad ve kimlik) ayıklanır. Oda durumu yalnızca publicLabel ile gelir; hoca notları yalnızca görev talimatına eklenmiş haliyle görünür.
  */
 export function buildStaffSnapshot(s: AppState): Snapshot {
   const staffIds = new Set(s.users.filter((u) => u.role === "staff").map((u) => u.id));
+  // Akademisyenler personel görünümüne hiç girmez: kimlikleri bile ad içeriyor (u-ayse…), personel ekranı onlara ihtiyaç duymaz.
   const users: User[] = s.users
-    .filter((u) => u.role === "staff" || u.role === "academic")
-    .map((u) =>
-      u.role === "staff"
-        ? { id: u.id, name: u.name, role: u.role, roomIds: [], ...(u.floor !== undefined ? { floor: u.floor } : {}) }
-        : { id: u.id, name: "", role: u.role, roomIds: [] },
-    );
+    .filter((u) => u.role === "staff")
+    .map((u) => ({ id: u.id, name: u.name, role: u.role, roomIds: [], ...(u.floor !== undefined ? { floor: u.floor } : {}) }));
   const rooms: RoomView[] = roomViews(s).map((r) => ({
     ...r,
     availability: { ...r.availability, reason: r.availability.publicLabel, notes: [] },

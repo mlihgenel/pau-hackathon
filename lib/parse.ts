@@ -31,7 +31,10 @@ Durumlar: DND = rahatsız etmeyin / odadayım, temizlenmesin. CLEAN_OK = temizle
 SKIP = bugün temizliğe gerek yok.
 - Saatler 24 saat biçiminde (HH:MM). Mesai 08:00-18:00. "gün sonu" = 18:00. "öğleden sonra" = 13:00-17:00.
 - "13'e kadar" ifadesinde başlangıç şimdiki saattir.
-- "Şimdi temizlenebilir" gibi bitişi söylenmeyen CLEAN_OK için şimdiden itibaren 1 saatlik aralık üret.
+- "Şimdi / şu an temizlenebilir" gibi ŞİMDİ başlayan ve bitişi söylenmeyen CLEAN_OK için şimdiden itibaren 1 saatlik aralık üret.
+- "X'ten sonra temizlenebilir", "X'ten itibaren temizlenebilir" ya da bir DND'nin ardından gelen "sonra temizlenebilir" gibi
+  ileri bir saatte başlayan ve bitişi söylenmeyen CLEAN_OK için o saatten 18:00'e (mesai sonu) kadar aralık üret.
+  Ör. "14'e kadar rahatsız etmeyin, sonra temizlenebilir" → DND şimdi-14:00, CLEAN_OK 14:00-18:00.
 - "Bugün gerek yok" gibi SKIP için şimdiden 18:00'e kadar aralık üret.
 - "X'te dersim var, o zaman temizlensin": verilen ders programındaki o dersin başlangıç-bitiş saatleri CLEAN_OK olur.
 - Metinde açıkça ya da dolaylı olarak söylenmeyen zamanlar için aralık üretme.

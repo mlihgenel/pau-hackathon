@@ -2,7 +2,7 @@
 // Hocanın temizlik sonrası 👍/👎 geri bildirimi. Olumsuzsa yöneticiye bildirim + ajan olayı, oda yeniden kirli sayılır.
 import { z } from "zod";
 import { emit } from "@/lib/events";
-import { getState } from "@/lib/store";
+import { getState, persistSoon } from "@/lib/store";
 import { recordFeedback } from "@/lib/tasks";
 
 const Body = z.object({
@@ -23,5 +23,6 @@ export async function POST(req: Request) {
   const r = recordFeedback(getState(), parsed.data);
   if (!r.ok) return Response.json({ ok: false, code: r.code, error: r.message }, { status: r.code === "NOT_FOUND" ? 404 : 400 });
   if (r.event) emit(r.event);
+  else persistSoon(); // olaysız mutasyon (ör. olumlu geri bildirim) de kalıcı olsun
   return Response.json({ ok: true, feedback: r.feedback, event: r.event ?? null, message: r.message });
 }

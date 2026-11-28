@@ -2,7 +2,7 @@
 // Gizlilik: algılamada akademisyen adı TUTULMAZ (sakinler yalnızca kimlikle, gerekçelerde "Sakin N").
 import type { AgentEvent, AppState, Availability, Room, SimTime, Task, TaskType } from "./types";
 import { at, DAY_END, DAY_START, dayIndex, dayToDate, endOfDay, fmtHHMM, fmtTR, hhmmToMin, minuteOfDay, startOfDay, TASK_MIN, weekdayOf } from "./time";
-import { occupantsOf, needsCleaning, roomAvailability } from "./availability";
+import { neutralizeNote, occupantsOf, needsCleaning, roomAvailability } from "./availability";
 import { isOverdueOffice, MAX_QUEUE, OVERDUE_DAYS } from "./rules";
 
 export { OVERDUE_DAYS };
@@ -23,7 +23,11 @@ export interface Candidate {
   status: Availability; why: string; publicLabel: string;
   windowEnd: SimTime | null; minutesLeft: number;
   score: number; breakdown: ScorePart[];
-  notes: string[]; urgent: boolean; suggestedType: TaskType;
+  notes: string[];
+  /** Acil: hocanın acil notu YA DA bugün olumsuz geri bildirim (rework). Sıranın önüne geçer, meşgul personele de verilebilir. */
+  urgent: boolean;
+  rework?: boolean;                       // bugün 👎 aldı (yeniden temizlik)
+  suggestedType: TaskType;
   plannedTaskId: string | null;
 }
 
@@ -54,6 +58,7 @@ export const isOpen = (t: Task) => OPEN.includes(t.status);
  * Kuyruk ve kat kuralı (greedy ile hasWork aynı kuralı kullanır):
  * penceresi QUEUE_WINDOW_MIN dakikadan uzun ve acil olmayan bir oda, açık görevi olan personele kuyruklanmaz
  * ve o katta personel varken başka kattan personele verilmez; personel boşalınca (olayla) atanır.
+ * Durumu bilinmeyen (UNKNOWN) oda yalnızca boştaki personele verilir; acilse 1 görevli personele de (MAX_QUEUE yine geçerli).
  */
 export const QUEUE_WINDOW_MIN = 60;
 
@@ -73,7 +78,7 @@ export function canTake(
   staff: Pick<StaffInfo, "floor">[],
 ): boolean {
   if (st.openTasks >= MAX_QUEUE) return false;
-  if (c.status === "UNKNOWN" && st.openTasks > 0) return false; // bilinmeyen oda yalnızca boştaki personele
+  if (c.status === "UNKNOWN" && st.openTasks > 0 && !c.urgent) return false; // bilinmeyen oda yalnızca boştaki personele (acil hariç)
   const pressing = c.urgent || c.minutesLeft <= QUEUE_WINDOW_MIN;
   if (st.openTasks > 0 && !pressing) return false;
   if (st.floor !== c.floor && !pressing && staff.some((x) => x.floor === c.floor)) return false;
@@ -133,10 +138,15 @@ function staffInfo(s: AppState): StaffInfo[] {
 
 // ---------------------------------------------------------------- Skor
 
+/** Oda bugün olumsuz geri bildirim aldı mı? (recordFeedback odayı yeniden kirli sayar) */
+function reworkToday(s: AppState, roomId: string, t: SimTime): boolean {
+  return s.feedback.some((f) => f.roomId === roomId && !f.positive && f.ts >= startOfDay(t));
+}
+
 function scoreRoom(s: AppState, room: Room, t: SimTime, status: Availability, minutesLeft: number, urgent: boolean) {
   const parts: ScorePart[] = [];
   // Olumsuz geri bildirim (bugün): oda yeniden kirli sayılır (recordFeedback); öne alınır.
-  if (s.feedback.some((f) => f.roomId === room.id && !f.positive && f.ts >= startOfDay(t)))
+  if (reworkToday(s, room.id, t))
     parts.push({ label: "Olumsuz geri bildirim: yeniden temizlik", points: 20 });
   if (room.type === "office") {
     const d = daysSinceClean(room, t);
@@ -243,16 +253,17 @@ export function buildPerception(s: AppState, t: SimTime = s.simNow, events: Agen
     const minutesLeft = Math.max(0, end - t);
     if (minutesLeft < TASK_MIN.light) continue;
     const { score, breakdown } = scoreRoom(s, room, t, av.status, minutesLeft, av.urgent);
+    const rework = reworkToday(s, room.id, t);
     candidates.push({
       roomId: room.id, code: room.code, type: room.type, floor: room.floor, x: room.x, y: room.y,
       status: av.status, why: anonymizeReason(s, room.id, av.reason), publicLabel: av.publicLabel,
       windowEnd: av.windowEnd, minutesLeft, score, breakdown,
-      notes: av.notes, urgent: av.urgent, suggestedType: suggestType(minutesLeft, av.taskTypeHint),
+      notes: av.notes, urgent: av.urgent || rework, rework, suggestedType: suggestType(minutesLeft, av.taskTypeHint),
       plannedTaskId: planned?.id ?? null,
     });
   }
-  // AVAILABLE adaylar her zaman UNKNOWN'lardan önce; sonra skor, kalan süre, kod.
-  const rank = (c: Candidate) => (c.status === "UNKNOWN" ? 1 : 0);
+  // Acil adaylar (durumu ne olursa olsun) en önde; sonra AVAILABLE, en son UNKNOWN; sonra skor, kalan süre, kod.
+  const rank = (c: Candidate) => (c.urgent ? 0 : c.status === "UNKNOWN" ? 2 : 1);
   candidates.sort((a, b) => rank(a) - rank(b) || b.score - a.score || a.minutesLeft - b.minutesLeft || a.code.localeCompare(b.code));
 
   const today = dayIndex(t);
@@ -278,9 +289,20 @@ export function buildPerception(s: AppState, t: SimTime = s.simNow, events: Agen
   return { now: t, events: scrubbed, staff, candidates, openTasks, overdue, hasWork };
 }
 
-/** LLM'e verilen kompakt görünüm (İngilizce anahtar, Türkçe değer). Akademisyen adı içermez. */
+/**
+ * Gecikmiş ofis sakinleri için takma kimlikler (occ-1, occ-2…): kullanıcı kimlikleri ad içerdiği için (u-hakan) LLM'e
+ * gerçek kimlik gitmez. Aynı algılamadan her zaman aynı eşleme çıkar; ajan notify'da takma kimliği geri çevirir.
+ */
+export function occupantAliases(p: Pick<Perception, "overdue">): Map<string, string> {
+  const byUser = new Map<string, string>();
+  for (const o of p.overdue) for (const id of o.occupants) if (!byUser.has(id)) byUser.set(id, `occ-${byUser.size + 1}`);
+  return byUser;
+}
+
+/** LLM'e verilen kompakt görünüm (İngilizce anahtar, Türkçe değer). Akademisyen adı ve kimliği içermez. */
 export function perceptionForLLM(p: Perception) {
   const hhmm = (x: SimTime | null) => (x == null ? null : fmtHHMM(x));
+  const alias = occupantAliases(p);
   return {
     now: fmtTR(p.now),
     tomorrow: dayToDate(dayIndex(p.now) + 1),
@@ -296,9 +318,11 @@ export function perceptionForLLM(p: Perception) {
     })),
     candidates: p.candidates.map((c) => ({
       room_id: c.roomId, code: c.code, type: c.type, floor: c.floor, status: c.status, why: c.why,
-      window_end: hhmm(c.windowEnd) ?? "18:00", minutes_left: c.minutesLeft,
+      // UNKNOWN odada bilinen bir pencere yok: sahte "18:00'e kadar uygun" gerekçesine yol açmasın diye null.
+      window_end: c.status === "UNKNOWN" ? null : hhmm(c.windowEnd) ?? "18:00", minutes_left: c.minutesLeft,
       score: c.score, score_breakdown: c.breakdown.map((b) => `${b.label}: ${b.points > 0 ? "+" : ""}${b.points}`),
-      notes: c.notes, urgent: c.urgent, suggested_type: c.suggestedType,
+      notes: c.notes.map(neutralizeNote), urgent: c.urgent, rework_requested: c.rework === true,
+      suggested_type: c.suggestedType,
       planned_task_id: c.plannedTaskId,
       distance_by_staff: Object.fromEntries(p.staff.map((x) => [x.id, distance(x.pos, c)])),
     })),
@@ -309,7 +333,7 @@ export function perceptionForLLM(p: Perception) {
     })),
     overdue: p.overdue.map((o) => ({
       room_id: o.roomId, code: o.code, days_since_clean: o.days,
-      occupant_ids: o.occupants,
+      occupant_ids: o.occupants.map((id) => alias.get(id) ?? id),
       already_notified_today: o.notifiedToday,
       tomorrow_windows: o.tomorrowWindows,
       tomorrow_busy: o.tomorrowBusy,

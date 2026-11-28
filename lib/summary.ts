@@ -29,7 +29,10 @@ Sana günün verileri JSON olarak verilir. Türkçe, kısa ve resmi bir günlük
 - ozet: TEK paragraf, 2-4 cümle. Kapsama, temizlenen alan sayısı, boşa giden ziyaretler ve geciken ofisleri anlat.
 - oneriler: 1-3 kısa, uygulanabilir öneri; her biri tek cümle. "Öneri:" diye başlama, arayüz ekler.
 - Yalnızca verilen sayıları kullan; sayı uydurma, hesaplama yapma, yuvarlama yapma. Veride olmayan bir sayıyı yazma.
+- gecikme_esigi_gun bir eşiktir: geciken ofisler bu kadar gün YA DA DAHA UZUN süredir temizlenmemiştir. "Eşiği aşarak",
+  "X günden fazla" gibi ifadeler kullanma; "X gün ya da daha uzun süredir" de.
 - Akademisyenlerin adlarını ya da nerede olduklarını yazma; oda kodlarını kullanabilirsin.
+- Türkçe karakterleri (ç, ğ, ı, ö, ş, ü) her zaman doğru kullan.
 - Emoji kullanma.`;
 
 function summaryFacts(s: AppState, m: Metrics) {

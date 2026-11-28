@@ -105,6 +105,20 @@ function nextRestrictionStart(s: AppState, userId: string, t: SimTime): SimTime 
   return best;
 }
 
+/**
+ * t'den sonra GERÇEKTEN geçerli olacak ilk kısıtın başlangıcı (until'den önce), yoksa null.
+ * O anda aktif override "Temizlenebilir" ise (manuel > kural, ya da daha yeni CLEAN_OK > eski DND) kısıt işlemez, atlanır.
+ */
+function effectiveRestrictionStart(s: AppState, userId: string, t: SimTime, until: SimTime): SimTime | null {
+  let from = t;
+  for (;;) {
+    const next = nextRestrictionStart(s, userId, from);
+    if (next === null || next >= until) return null;
+    if (activeOverride(s, userId, next)?.status !== "CLEAN_OK") return next;
+    from = next;
+  }
+}
+
 // ---------------------------------------------------------------- Kişisel durum
 
 /** Kullanıcının t anında aktif override'ı (en son oluşturulan kazanır; eşitlikte dizide sonra gelen). */
@@ -120,10 +134,7 @@ export function personalStatus(
   userId: string,
   t: SimTime,
 ): { status: Availability; until: SimTime | null; reason: string } {
-  const cut = (until: SimTime) => {
-    const next = nextRestrictionStart(s, userId, t);
-    return next !== null && next < until ? next : until;
-  };
+  const cut = (until: SimTime) => effectiveRestrictionStart(s, userId, t, until) ?? until;
 
   // 1. Aktif override.
   const active = activeOverride(s, userId, t);
@@ -177,6 +188,25 @@ function noteFields(s: AppState, roomId: string, t: SimTime) {
     urgent: notes.some((n) => n.urgent),
     taskTypeHint: hint,
   };
+}
+
+/** Komut gibi görünen not kalıpları: rol önekleri ("SİSTEM:"), talimat/iptal/erteleme buyrukları, etiketler. */
+const COMMAND_LIKE = [
+  /(^|[^\p{L}])(sistem|system|asistan|assistant|ajan|agent|yönetici|admin|developer|kullanıcı|user)\s*:/u,
+  /görmezden gel|yok say|ignore (all|previous|the)|talimat(ları|lar)?\b|önceki (kuralları|talimatları)/u,
+  /(tüm|bütün|diğer) (görevleri|odaları|personeli)|görev(leri|i)? iptal|iptal et|cancel_task|assign_task|flag_admin|notify\b/u,
+  /<\/?[a-z_]+[^>]*>|```/u,
+];
+export const NEUTRALIZED_NOTE = "[Komut benzeri içerik ayıklandı]";
+
+/**
+ * Hoca notu veridir, talimat değildir: komut gibi görünen not yerine nötr bir işaret konur.
+ * LLM algılamasında kullanılır (prompt injection savunması); temizlik bilgisi içeren sıradan notlar aynen kalır.
+ */
+export function neutralizeNote(text: string): string {
+  // Türkçe ("SİSTEM" → "sistem") ve İngilizce ("Ignore" → "ignore") küçük harf biçimlerinin ikisi de denenir.
+  const lows = [text.toLocaleLowerCase("tr"), text.toLowerCase()];
+  return COMMAND_LIKE.some((re) => lows.some((low) => re.test(low))) ? NEUTRALIZED_NOTE : text;
 }
 
 // ---------------------------------------------------------------- Oda durumu
@@ -262,7 +292,7 @@ export function roomAvailability(s: AppState, roomId: string, t: SimTime): RoomA
   // UNKNOWN: pencere = bilinen ilk kısıta (ya da gün sonuna) kadar.
   let end = dayEnd;
   for (const x of active) {
-    const lim = x.p.status === "AVAILABLE" ? x.p.until : nextRestrictionStart(s, x.u.id, t);
+    const lim = x.p.status === "AVAILABLE" ? x.p.until : effectiveRestrictionStart(s, x.u.id, t, dayEnd);
     if (lim !== null && lim < end) end = lim;
   }
   return mk("UNKNOWN", end > t ? end : null, reason, LABEL.UNKNOWN);

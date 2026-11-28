@@ -58,10 +58,13 @@ function defaultInstructions(c: Candidate, type: TaskType): string {
  */
 export function greedyReason(c: Candidate, nearest: boolean): string {
   const who = nearest ? "en yakın sensin" : "uygun personel sensin";
-  if (c.status === "UNKNOWN") return `Oda durumu bilinmiyor, önce kapıyı çal; ${who}.`;
+  if (c.status === "UNKNOWN") {
+    const urgent = c.rework ? " Yeniden temizlik istendi." : c.urgent ? " Acil not var." : "";
+    return `Oda durumu bilinmiyor, önce kapıyı çal; ${who}.${urgent}`;
+  }
   const what = c.type === "classroom" ? "Sınıf" : "Oda";
   const until = c.windowEnd != null ? `${hhmmDative(c.windowEnd)} kadar uygun` : "gün sonuna kadar uygun";
-  const urgent = c.urgent ? " Acil not var." : "";
+  const urgent = c.rework ? " Yeniden temizlik istendi." : c.urgent ? " Acil not var." : "";
   return `${what} ${until} (pencere ${c.minutesLeft} dk), ${who}.${urgent}`;
 }
 
@@ -71,7 +74,8 @@ function cost(st: StaffInfo, c: Candidate): number {
 
 /**
  * Adaylar skor sırasına göre; her biri için kuyruk/kat kuralına (canTake) uyan en düşük maliyetli personel.
- * UNKNOWN odalar yalnızca AVAILABLE adaylar bittikten sonra ve yalnızca boştaki (0 görevli) personele verilir.
+ * Acil adaylar (UNKNOWN olsa da) en önde ve 1 görevli personele de verilebilir; acil olmayan UNKNOWN odalar
+ * yalnızca AVAILABLE adaylar bittikten sonra ve yalnızca boştaki (0 görevli) personele verilir.
  * Ret gelirse sıradaki adaya geçilir.
  */
 export function runGreedy(s: AppState, p: Perception, apply: ApplyFn): { assigned: number; notified: number } {
@@ -104,8 +108,8 @@ export function runGreedy(s: AppState, p: Perception, apply: ApplyFn): { assigne
     return true;
   };
 
-  // 1. AVAILABLE (ve zamanı gelmiş planlı) adaylar: skor sırasıyla, her birine en düşük maliyetli uygun personel.
-  for (const c of p.candidates.filter((x) => x.status !== "UNKNOWN")) {
+  // 1. Acil ve AVAILABLE (ve zamanı gelmiş planlı) adaylar: algılama sırasıyla, her birine en düşük maliyetli uygun personel.
+  for (const c of p.candidates.filter((x) => x.status !== "UNKNOWN" || x.urgent)) {
     const pool = staff.filter((st) => canTake(st, c, staff));
     const ranked = pool
       .map((st, i) => ({ st, i, cost: cost(st, c) }))
@@ -113,8 +117,8 @@ export function runGreedy(s: AppState, p: Perception, apply: ApplyFn): { assigne
     for (const { st } of ranked) if (dead.has(c.roomId) || tryAssign(c, st, pool)) break;
   }
 
-  // 2. UNKNOWN adaylar: yalnızca boştaki personele, her birine kendisine en uygun (skor − maliyet) tek oda.
-  const unknowns = p.candidates.filter((x) => x.status === "UNKNOWN");
+  // 2. Acil olmayan UNKNOWN adaylar: yalnızca boştaki personele, her birine kendisine en uygun (skor − maliyet) tek oda.
+  const unknowns = p.candidates.filter((x) => x.status === "UNKNOWN" && !x.urgent);
   const taken = new Set<string>();
   for (const st of staff.filter((x) => x.openTasks === 0)) {
     const ranked = unknowns

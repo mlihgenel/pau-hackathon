@@ -1,6 +1,6 @@
 // Olay → ajan köprüsü. Debounce (art arda gelen olaylar tek çalıştırmada birleşir) + tek uçuş (aynı anda tek ajan).
 import type { AgentEvent, AppState } from "./types";
-import { getState } from "./store";
+import { getState, persistSoon } from "./store";
 import { runCoordinator } from "./agent";
 
 export const DEBOUNCE_MS = 1200;
@@ -13,6 +13,7 @@ const runs = (g.__kapikoluRuns ??= new WeakMap<AppState, Promise<void>>());
 export function emit(e: AgentEvent): void {
   const s = getState();
   s.agent.pending.push(e);
+  persistSoon(); // olayı doğuran mutasyon (route'ta) diske yazılsın
   if (s.agent.timer) clearTimeout(s.agent.timer);
   s.agent.timer = setTimeout(() => {
     if (getState() !== s) return; // durum sıfırlandı; eski zamanlayıcı yeni durumu tetiklemez
@@ -37,6 +38,7 @@ function flush(): Promise<void> {
       s.agent.running = false;
       s.agent.lastRunAt = s.simNow;
       if (runs.get(s) === run) runs.delete(s);
+      persistSoon(); // ajanın atamaları/günlüğü
       // Yalnızca hâlâ güncel olan durum için devam et (resetState sırasında durum nesnesi değişmiş olabilir).
       const cur = getState();
       if (cur === s ? s.agent.pending.length > 0 : cur.agent.pending.length > 0 && !cur.agent.running && !cur.agent.timer)

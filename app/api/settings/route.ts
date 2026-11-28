@@ -1,7 +1,7 @@
 // GET/POST /api/settings → Partial<Settings> günceller.
 import { connection } from "next/server";
 import { z } from "zod";
-import { getState } from "@/lib/store";
+import { getState, persistSoon } from "@/lib/store";
 
 const Body = z
   .object({
@@ -23,5 +23,6 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: `Geçersiz ayar: ${parsed.error.issues.map((i) => i.message).join("; ")}` }, { status: 400 });
   const s = getState();
   Object.assign(s.settings, parsed.data);
+  persistSoon();
   return Response.json({ ok: true, settings: s.settings });
 }

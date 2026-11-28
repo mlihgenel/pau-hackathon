@@ -21,18 +21,22 @@ export type Effort = (typeof EFFORTS)[number];
 const rawEffort = (process.env.AGENT_EFFORT ?? "").trim().toLowerCase();
 export const AGENT_EFFORT: Effort = (EFFORTS as readonly string[]).includes(rawEffort) ? (rawEffort as Effort) : "medium";
 
-/** Her çağrıya eklenir: refusal durumunda sunucu tarafında yedek modelle tekrar dener. */
-export const fallbackParams = (): { betas: ["server-side-fallback-2026-07-01"]; fallbacks: "default" } => ({
-  betas: ["server-side-fallback-2026-07-01"],
-  fallbacks: "default",
-});
+/** API anahtarı: ANTHROPIC_API_KEY ya da (.env'deki) CLAUDE_API_KEY. */
+export const apiKey = (): string | undefined =>
+  process.env.ANTHROPIC_API_KEY?.trim() || process.env.CLAUDE_API_KEY?.trim() || undefined;
+
+type FallbackParams = { betas: ["server-side-fallback-2026-07-01"]; fallbacks: "default" } | Record<string, never>;
+/** Her çağrıya eklenir: refusal durumunda sunucu tarafında yedek modelle tekrar dener.
+ *  Haiku modellerinde sunucu taraflı fallback yok, bu yüzden orada boş döner. */
+export const fallbackParams = (): FallbackParams =>
+  /haiku/i.test(MODEL) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
 
 const g = globalThis as unknown as { __anthropic?: Anthropic };
 // İstemci zaman aşımı en uzun çağrıyı kapsar; her çağrının kendi süre sınırı AbortSignal ile uygulanır.
 export const llm = (): Anthropic =>
-  (g.__anthropic ??= new Anthropic({ timeout: Math.max(LLM_TIMEOUT_MS, AGENT_TIMEOUT_MS), maxRetries: 1 }));
+  (g.__anthropic ??= new Anthropic({ apiKey: apiKey(), timeout: Math.max(LLM_TIMEOUT_MS, AGENT_TIMEOUT_MS), maxRetries: 1 }));
 
-export const llmConfigured = (): boolean => Boolean(process.env.ANTHROPIC_API_KEY);
+export const llmConfigured = (): boolean => Boolean(apiKey());
 
 /** SDK'nın yapılandırılmış çıktıyı çözemediği durum (kesik / şema dışı yanıt): bir "anlayamadım" durumudur, servis hatası değil. */
 export function isParseFailure(e: unknown): boolean {

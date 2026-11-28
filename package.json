@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:ai": "vitest run --config vitest.ai.config.ts",
+    "db:init": "tsx scripts/db-init.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
